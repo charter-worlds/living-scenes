@@ -1,0 +1,23 @@
+{
+  "name": "living-scenes",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "coverage": "node --experimental-test-coverage --test-coverage-include=packages/**/*.js --test-coverage-lines=90 --test --test-concurrency=1 test/*.test.js",
+    "demo": "node packages/cli/main.js examples/landing.json examples/visit.json --out godot/landing.json",
+    "check:godot": "node scripts/verify-godot.js",
+    "preview": "node examples/rehearse.js"
+  },
+  "devDependencies": {
+    "@ai-rpg-engine/core": "4.3.0",
+    "@ai-rpg-engine/modules": "4.3.0"
+  }
+}

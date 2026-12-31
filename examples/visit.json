@@ -1,0 +1,26 @@
+{
+  "tick": 14,
+  "flags": {
+    "moored": true,
+    "stairs_open": true
+  },
+  "people": {
+    "boatman": {
+      "knowledge": "briefed",
+      "heat": "pursued",
+      "scores": {
+        "trust": 30,
+        "fear": 0,
+        "greed": 30,
+        "loyalty": 0
+      }
+    },
+    "watchman": {
+      "knowledge": "briefed",
+      "heat": "pursued"
+    },
+    "porter": {
+      "knowledge": "stranger"
+    }
+  }
+}

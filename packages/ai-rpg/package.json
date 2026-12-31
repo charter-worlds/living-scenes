@@ -1,0 +1,12 @@
+{
+  "name": "@living-scenes/ai-rpg",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {
+    "@ai-rpg-engine/modules": "4.3.0",
+    "@living-scenes/director": "0.0.0",
+    "zod": "4.6.7"
+  }
+}

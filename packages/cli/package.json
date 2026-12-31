@@ -1,0 +1,14 @@
+{
+  "name": "@living-scenes/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./main.js",
+  "dependencies": {
+    "@living-scenes/director": "0.0.0",
+    "@living-scenes/ai-rpg": "0.0.0"
+  },
+  "bin": {
+    "living-scenes": "./main.js"
+  }
+}

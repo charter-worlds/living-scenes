@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "night-landing",
+  "tick": 14,
+  "layers": [
+    {
+      "id": "reeds",
+      "at": [
+        72,
+        256
+      ],
+      "kind": "sway",
+      "amplitude": 11,
+      "shelter": 0,
+      "period": 7.2,
+      "phase": 0.8306136710929035
+    },
+    {
+      "id": "rope",
+      "at": [
+        461,
+        204
+      ],
+      "kind": "sway",
+      "amplitude": 5.4,
+      "shelter": 0,
+      "period": 7.2,
+      "phase": 0.2505806301695639
+    },
+    {
+      "id": "lantern",
+      "at": [
+        753,
+        205
+      ],
+      "kind": "glow",
+      "amplitude": 0.12,
+      "shelter": 0.48,
+      "period": 7.2,
+      "phase": 0.9326478904517859
+    },
+    {
+      "id": "skiff",
+      "at": [
+        432,
+        455
+      ],
+      "kind": "bob",
+      "amplitude": 4.5,
+      "shelter": 0,
+      "period": 4.9,
+      "phase": 0.5990625
+    }
+  ],
+  "cues": [
+    {
+      "id": "timber",
+      "at": [
+        432,
+        455
+      ],
+      "caption": "A hull knocks against the steps below.",
+      "period": 4.9,
+      "phase": 0.34906250000000005
+    }
+  ],
+  "actions": [
+    {
+      "id": "descend",
+      "target": "steps",
+      "label": "Take the steps",
+      "at": [
+        449,
+        268
+      ],
+      "radius": 78
+    },
+    {
+      "id": "read",
+      "target": "board",
+      "label": "Read the shift times",
+      "at": [
+        530,
+        272
+      ],
+      "radius": 64
+    }
+  ],
+  "people": [
+    {
+      "id": "boatman",
+      "play": "hide_ticket"
+    },
+    {
+      "id": "watchman",
+      "play": "reach_for_whistle"
+    },
+    {
+      "id": "porter",
+      "play": "sort_linen"
+    }
+  ]
+}

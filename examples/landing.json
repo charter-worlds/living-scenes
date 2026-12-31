@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "id": "night-landing",
+  "zone": "lower-quay",
+  "fields": [
+    {
+      "id": "gust",
+      "period": 7.2,
+      "wavelength": 730,
+      "heading": 12
+    },
+    {
+      "id": "swell",
+      "period": 4.9,
+      "wavelength": 640,
+      "heading": 90,
+      "phase": 0.31
+    }
+  ],
+  "layers": [
+    {
+      "id": "reeds",
+      "kind": "sway",
+      "field": "gust",
+      "at": [
+        72,
+        256
+      ],
+      "amplitude": 11
+    },
+    {
+      "id": "rope",
+      "kind": "sway",
+      "field": "gust",
+      "at": [
+        461,
+        204
+      ],
+      "lag": 0.53,
+      "amplitude": 5.4,
+      "when": {
+        "moored": true
+      }
+    },
+    {
+      "id": "lantern",
+      "kind": "glow",
+      "field": "gust",
+      "at": [
+        753,
+        205
+      ],
+      "shelter": 0.48,
+      "amplitude": 0.12
+    },
+    {
+      "id": "skiff",
+      "kind": "bob",
+      "field": "swell",
+      "at": [
+        432,
+        455
+      ],
+      "amplitude": 4.5,
+      "when": {
+        "moored": true
+      }
+    }
+  ],
+  "cues": [
+    {
+      "id": "timber",
+      "caption": "A hull knocks against the steps below.",
+      "at": [
+        432,
+        455
+      ],
+      "field": "swell",
+      "lag": 1.225,
+      "when": {
+        "moored": true
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "descend",
+      "target": "steps",
+      "at": [
+        449,
+        268
+      ],
+      "radius": 78,
+      "label": "Take the steps",
+      "when": {
+        "moored": true,
+        "stairs_open": true
+      }
+    },
+    {
+      "id": "read",
+      "target": "board",
+      "at": [
+        530,
+        272
+      ],
+      "label": "Read the shift times",
+      "radius": 64
+    }
+  ],
+  "people": [
+    {
+      "id": "boatman",
+      "idle": "coil_line",
+      "rules": [
+        {
+          "play": "back_away",
+          "min": {
+            "fear": 60
+          }
+        },
+        {
+          "play": "hide_ticket",
+          "heat": "pursued",
+          "min": {
+            "trust": 25
+          },
+          "when": {
+            "moored": true
+          }
+        },
+        {
+          "play": "offer_hand",
+          "min": {
+            "trust": 25
+          },
+          "when": {
+            "moored": true
+          }
+        },
+        {
+          "play": "watch_stairs",
+          "heat": "pursued"
+        }
+      ]
+    },
+    {
+      "id": "watchman",
+      "idle": "check_ledger",
+      "rules": [
+        {
+          "play": "reach_for_whistle",
+          "heat": "pursued"
+        },
+        {
+          "play": "study_face",
+          "heat": "noticed"
+        }
+      ]
+    },
+    {
+      "id": "porter",
+      "idle": "sort_linen",
+      "rules": [
+        {
+          "play": "lower_eyes",
+          "heat": "pursued"
+        },
+        {
+          "play": "nod",
+          "min": {
+            "trust": 10
+          }
+        }
+      ]
+    }
+  ]
+}

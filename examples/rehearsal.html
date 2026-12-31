@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file: blob:; img-src 'self' file: data: blob:">
+<title>Night landing · Living Scenes</title>
+<style>
+:root{color-scheme:dark;--bg:#0d141a;--soft:#adbdc6;--paper:#eee6d4;--gold:#efbf76;--line:#35424c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1460px,94%);margin:auto;padding:1.65rem 0 3rem}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+header{margin-bottom:1.35rem}h1,h2,p{margin:0}h1,h2{font:normal 48px/1.1 Georgia,serif;letter-spacing:-.035em}h2{font-size:30px}
+.kicker,.role,small{font:600 11px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--gold)}
+h1{margin-top:.17em}button,select,.file{background:#111c24;min-height:40px;border:1px solid #50606a;border-radius:4px;padding:.5em .84em;color:inherit;font:500 14px/1.4 system-ui;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,.file:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+button:hover,.file:hover{border-color:var(--gold)}button[aria-pressed=true]{background:#f2e5ce;color:#101920;border-color:transparent}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,22%);gap:clamp(18px,2.25vw,44px);align-items:start}
+figure{margin:0;min-width:0}.screen{position:relative;aspect-ratio:16/9;background:#141f28;overflow:hidden;isolation:isolate}
+video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}canvas{touch-action:manipulation}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center}.file input{opacity:0;position:absolute;inset:0;cursor:pointer;max-width:100%}
+#hint{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#091118ef;border-color:#e0bb74;color:#ffdf9c;white-space:nowrap}
+#plateInfo{position:absolute;top:4%;left:3%;pointer-events:none;max-width:55%;font-size:13px;color:var(--soft)}
+.row{padding:.82em 0}.bar{gap:.55em;justify-content:flex-start}.bar button,.file{font-size:13px;min-height:36px}.spacer{flex:1}
+aside{padding-top:5px}aside h2{margin:.2em 0 .5em}aside p,footer,p.muted{font-size:14px;color:var(--soft)}
+.settings{margin:1.3em 0;display:grid;gap:1em}label{display:grid;gap:.3em;font-size:14px}select{width:100%}
+input{accent-color:var(--gold);cursor:pointer}input[type=range]{width:100%}
+.toggle{display:flex;align-items:center;gap:.5em}.toggle input{height:17px;width:17px;margin:0}
+.readouts{list-style:none;padding:0;margin:0}.readouts li,footer,.note{border-top:1px solid var(--line);padding:1em 0}.readouts li p{color:var(--paper);margin-top:.32em}
+#quick{display:none}
+.note{display:flex;gap:1em;align-items:baseline}.note p{max-width:68ch}.note small{white-space:nowrap}
+.record{font:normal clamp(19px,1.62vw,24px)/1.4 Georgia,serif;color:var(--paper)}
+#caption{color:var(--gold);font-size:13px}footer{margin-top:1.35em;font-size:13px}
+[hidden]{display:none!important}.solo .layout{grid-template-columns:1fr}.solo aside{display:none}.solo figure{max-width:1290px;width:100%;margin:auto}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.readouts{display:grid;gap:1em;grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){#quick{display:flex;gap:.5em;margin-bottom:.7em}#quick button{flex:1;min-height:44px;font-size:13px}main{padding-top:1rem}header{gap:1.1em}h1{font-size:37px}.note,.readouts,.settings{display:block}.note small{display:block;margin-bottom:.6em}.settings label{margin-bottom:1em}.bar{gap:.42em}.spacer{display:none}.bar button,.file{padding:.4em .64em}.note{padding-bottom:.5em}#plateInfo{font-size:11px}#hint{font-size:12px;min-height:32px}.layout{gap:.5em}}
+</style></head>
+<body>
+<main>
+<header><div><div class="kicker">Living Scenes &nbsp; / &nbsp; Quayside study</div><h1>The night landing</h1></div>
+<nav aria-label="View"><button id="plain" aria-pressed="false">Explore</button><button id="inspect" aria-pressed="true">Rehearse</button></nav></header>
+<div class="layout">
+<figure>
+<div class="screen">
+<video id="plate" muted playsinline loop preload="auto"></video>
+<canvas width="1600" height="900" tabindex="0" aria-label="Explore the landing. Use left and right arrows to move between nearby actions, then Enter."></canvas>
+<p id="plateInfo">Anchor view. Open a local 16∶9 video for the background.</p>
+<button id="hint" aria-live="polite" hidden></button>
+</div>
+<div class="row bar"><button id="pause">Pause</button><button id="reveal" aria-pressed="false">Show actions</button>
+<label class="toggle"><input id="still" type="checkbox">Reduce motion</label><div class="spacer"></div><label class="file">Open plate<input id="open" type="file" accept="video/*"></label></div>
+<div id="quick" hidden></div>
+<div class="note"><small id="place">Lower quay</small><div><p id="note" class="record" aria-live="polite">The public ferry stopped running at dusk.</p><p id="caption" role="status"></p></div></div>
+<p class="muted">Tap a detail, or focus the quay and use the arrow keys. Enter inspects it. Escape returns to the crossing.</p>
+</figure>
+<aside>
+<small>Scene controls</small><h2>Who knows?</h2>
+<p>The watchman and boatman get the watch bulletin. The porter usually doesn’t. Change what each man knows about the captain.</p>
+<div class="settings">
+<label><span>Heat &nbsp; <output id="level"></output></span><input id="heat" type="range" min="0" max="2" step="1" value="2"></label>
+<label>What the boatman remembers<select id="memory"><option value="help">You helped him</option><option value="none">No encounter</option><option value="threat">You attacked him</option></select></label>
+<label class="toggle"><input id="informed" type="checkbox">The porter was briefed</label>
+<label class="toggle"><input id="moored" type="checkbox" checked>Boat alongside</label>
+</div>
+<ol class="readouts" aria-live="polite"></ol>
+</aside>
+</div>
+<footer><span>AI RPG Engine · 36 precomputed visits</span><span>Local preview &nbsp; / &nbsp; No save writes</span></footer>
+</main>
+<script>
+"use strict";
+/* BIND */
+
+const $ = id => document.getElementById(id);
+const canvas = document.querySelector("canvas"), ctx = canvas.getContext("2d");
+const plate = $("plate"), hint = $("hint"), still = $("still"), note = $("note");
+const opening = note.textContent;
+const lines = {
+  hide_ticket: "He slips your ticket under the blotter and shows the watchman a blank page.",
+  offer_hand: "He braces a boot against the gunwale and holds out a hand.",
+  back_away: "He steps back, keeping the coil of rope between you.",
+  watch_stairs: "He counts the men on the steps a second time.",
+  coil_line: "He lays another turn of rope over his forearm.",
+  reach_for_whistle: "His thumb finds the whistle inside his cuff.",
+  study_face: "He lifts his lamp to get a better look at you.",
+  check_ledger: "He wets a pencil and starts a new column.",
+  lower_eyes: "He takes a sudden interest in a loose thread.",
+  sort_linen: "He sorts the sheets by the colour of the stitching.",
+  nod: "He tips his chin in greeting."
+};
+let packet, reachable, selected, paused = false, markers = false, url;
+let time = 0, last = 0, captionUntil = 0, drawing = false;
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+still.checked = motion.matches;
+function clearNote() {
+  $("place").textContent = "Lower quay";
+  note.textContent = opening;
+}
+function select(action) {
+  selected = action;
+  hint.hidden = !action;
+  hint.textContent = action?.label ?? "";
+  canvas.style.cursor = action ? "pointer" : "default";
+  invalidate();
+}
+function shortcuts() {
+  const quick = $("quick");
+  quick.hidden = !markers && $("plateInfo").hidden;
+  quick.replaceChildren();
+  for (const a of packet.actions) {
+    const button = document.createElement("button");
+    button.textContent = a.label;
+    button.onclick = () => { select(a); inspect(); };
+    quick.append(button);
+  }
+}
+function visit() {
+  const heat = [0, data.wake, data.high][$("heat").value];
+  const severity = ["Quiet", "Noticed", "Pursued"][$("heat").value];
+  $("level").textContent = severity + " · " + heat;
+  $("heat").setAttribute("aria-valuetext", $("level").textContent);
+  packet = data.choices[[heat, $("memory").value, $("informed").checked, $("moored").checked].join("/")];
+  reachable = new Set(packet.actions.map(a => a.target));
+  const list = document.querySelector(".readouts");
+  list.replaceChildren();
+  for (const person of packet.people) {
+    const row = document.createElement("li"), who = document.createElement("div"), line = document.createElement("p");
+    row.dataset.play = person.play;
+    who.className = "role";
+    who.textContent = person.id;
+    line.textContent = lines[person.play];
+    row.append(who, line);
+    list.append(row);
+  }
+  $("caption").textContent = "";
+  clearNote();
+  shortcuts();
+  select(null);
+}
+function inspect() {
+  if (!selected || !packet.actions.includes(selected) || !reachable.has(selected.target)) return;
+  const stairs = selected.id === "descend";
+  $("place").textContent = stairs ? "Below the wall" : "Lamp post";
+  note.textContent = stairs ?
+    "White baskets fill the stern. On the forward bench, someone has folded a dry blanket for the trip back." :
+    "Last ferry at dusk. Under the fares, in a different hand, someone has added every change of shift at the infirmary.";
+}
+function point(e) {
+  const box = canvas.getBoundingClientRect();
+  const p = [1600*(e.clientX-box.left)/box.width,900*(e.clientY-box.top)/box.height];
+  select(focus(packet.actions, p, reachable, selected?.id));
+}
+canvas.onpointermove = e => { if (e.pointerType !== "touch") point(e); };
+canvas.onclick = e => { point(e); inspect(); };
+canvas.onkeydown = e => {
+  const choices = packet.actions.filter(a => reachable.has(a.target));
+  if (!choices.length) return;
+  const i = choices.indexOf(selected);
+  if (e.key === "Enter" || e.key === " ") inspect();
+  else if (["ArrowLeft","ArrowRight"].includes(e.key)) {
+    const right = e.key === "ArrowRight";
+    const next = i < 0 ? (right ? 0 : choices.length - 1) : (i + (right ? 1 : -1) + choices.length) % choices.length;
+    select(choices[next]);
+  } else return;
+  e.preventDefault();
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { select(null); clearNote(); }
+});
+hint.onclick = inspect;
+for (const id of ["heat","memory","informed","moored"]) $(id).oninput = visit;
+for (const id of ["plain","inspect"]) $(id).onclick = () => {
+  document.body.classList.toggle("solo", id === "plain");
+  for (const key of ["plain","inspect"]) $(key).setAttribute("aria-pressed", String(key === id));
+};
+$("reveal").onclick = () => {
+  markers = !markers;
+  $("reveal").setAttribute("aria-pressed", String(markers));
+  $("reveal").textContent = markers ? "Hide actions" : "Show actions";
+  shortcuts();
+  invalidate();
+};
+function cord(x,y,swing,heave) {
+  // Two turns at the post. The fixed end stays put as the weight below pulls on the free span.
+  ctx.save();
+  ctx.translate(x,y);
+  const line = new Path2D();
+  line.moveTo(-19,-7);
+  line.bezierCurveTo(-17,3,21,6,15,-6);
+  line.bezierCurveTo(10,4,-15,3,-19,-1);
+  line.bezierCurveTo(-15,10,23,11,15,0);
+  line.bezierCurveTo(12,7,-4,5,-15,6);
+  line.quadraticCurveTo(-44,12,-54,25);
+  const dx = swing*3.4 + heave*1.3;
+  line.bezierCurveTo(-120+dx,104,-152+dx,285+heave*3,-285+dx,412+heave);
+  function stroke(width,colour,x,y,dash=[]) {
+    ctx.save(); ctx.translate(x,y); ctx.lineWidth=width; ctx.strokeStyle=colour;
+    ctx.setLineDash(dash); ctx.stroke(line); ctx.restore();
+  }
+  ctx.lineCap = "round";
+  ctx.save();
+  ctx.beginPath(); ctx.rect(-200,-30,300,170); ctx.clip();
+  stroke(17,"#0d0d1677",-5,8); stroke(10,"#08091288",-3,6);
+  ctx.restore();
+  stroke(12,"#11141b",0,1);
+  stroke(10,"#392a25",0,0);
+  stroke(7,"#775544",1,-1);
+  stroke(3,"#a3825e",2,-2);
+  ctx.lineCap="butt";
+  stroke(9,"#140e1666",0,0,[2,5]);
+  stroke(2.5,"#e8c98caa",2,-2,[3,4]);
+  ctx.restore();
+}
+function lamp(x,y,amount) {
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  const light = ctx.createRadialGradient(x,y,6,x,y,172);
+  light.addColorStop(0,"#ffd885"); light.addColorStop(.32,"#c78546a6"); light.addColorStop(1,"#b85b1700");
+  ctx.globalAlpha = .115 + 1.6*amount;
+  ctx.fillStyle = light;
+  ctx.fillRect(x-172,y-172,344,344);
+  ctx.restore();
+}
+function timetable(x,y) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.transform(1,.24,0,.97,0,0);
+  ctx.fillStyle="#15141bcc"; ctx.fillRect(-26,-14,53,41);
+  const metal = ctx.createLinearGradient(-22,-20,12,20);
+  metal.addColorStop(0,"#f2d493"); metal.addColorStop(.24,"#b8955f"); metal.addColorStop(1,"#745136");
+  ctx.fillStyle=metal; ctx.fillRect(-24,-19,48,39);
+  ctx.strokeStyle="#3c2f27"; ctx.lineWidth=1.5; ctx.strokeRect(-21,-16,42,33);
+  ctx.fillStyle="#392921"; ctx.fillRect(-10,-12,20,3);
+  for (let i=0;i<5;i++) {
+    ctx.fillRect(-16,-6+4*i,9+(7*i)%9,1.5); ctx.fillRect(8,-6+4*i,8,1.5);
+  }
+  ctx.restore();
+}
+function grass(x,y,angle) {
+  ctx.save();
+  ctx.translate(x,y); ctx.rotate(angle*Math.PI/180);
+  for (let i=0;i<13;i++) {
+    const tip = (i-6)*3.6;
+    ctx.beginPath(); ctx.moveTo(tip*.24,1);
+    ctx.quadraticCurveTo(tip*.45,-15-(i%5)*4,tip,-9-(i%4)*6);
+    ctx.lineWidth = i%2 ? .9 : 1.4;
+    ctx.strokeStyle = ["#ac9558","#695c35","#d2b574","#514327"][i%4];
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function paint() {
+  ctx.clearRect(0,0,1600,900);
+  if (!$("plateInfo").hidden) {
+    ctx.fillStyle = "#24323b";
+    for (let x=0;x<=1600;x+=50) ctx.fillRect(x,0,1,900);
+    for (let y=0;y<=900;y+=50) ctx.fillRect(0,y,1600,1);
+  }
+  const layers = Object.fromEntries(packet.layers.map(l=>[l.id,l]));
+  const value = l => sample(l,time,still.checked);
+  if (layers.rope) cord(...layers.rope.at,value(layers.rope),value(layers.skiff));
+  grass(...layers.reeds.at,value(layers.reeds));
+  timetable(...packet.actions.find(a=>a.id==="read").at);
+  lamp(...layers.lantern.at,value(layers.lantern));
+  for (const a of packet.actions) {
+    if (!(markers || selected === a || !$("plateInfo").hidden)) continue;
+    ctx.save(); ctx.translate(...a.at);
+    ctx.beginPath(); ctx.arc(0,0,a.radius*.84,0,2*Math.PI);
+    ctx.lineWidth=5; ctx.strokeStyle="#1119228c"; ctx.stroke();
+    ctx.lineWidth=selected===a?3:1.7; ctx.strokeStyle="#ffe1a9"; ctx.stroke();
+    if (innerWidth > 600 && (markers || !$("plateInfo").hidden)) {
+      ctx.font="500 27px system-ui"; ctx.textAlign="center";
+      const w=ctx.measureText(a.label).width+36;
+      ctx.fillStyle="#091118eb"; ctx.fillRect(-w/2,-128,w,49);
+      ctx.fillStyle="#ffe6b1"; ctx.fillText(a.label,0,-94);
+    }
+    ctx.restore();
+  }
+}
+function invalidate() {
+  if (drawing) return;
+  drawing = true;
+  requestAnimationFrame(frame);
+}
+function frame(now) {
+  drawing = false;
+  const before = time;
+  if (last && !paused && !document.hidden) time += (now-last)/1000;
+  last = now;
+  const turn = (cue,t) => Math.floor(t/cue.period+cue.phase);
+  for (const cue of packet.cues) if (turn(cue,before)<turn(cue,time)) {
+    $("caption").textContent = cue.caption;
+    captionUntil = time+2.5;
+  }
+  if (time>captionUntil && $("caption").textContent) $("caption").textContent = "";
+  paint();
+  if (!paused && !document.hidden) invalidate();
+}
+function playback() {
+  last = 0;
+  if (paused || still.checked || document.hidden) plate.pause();
+  else plate.play().catch(()=>{});
+  $("pause").textContent = paused ? "Resume" : "Pause";
+  invalidate();
+}
+$("pause").onclick = () => { paused = !paused; playback(); };
+still.oninput = playback;
+motion.onchange = () => { still.checked = motion.matches; playback(); };
+document.addEventListener("visibilitychange", playback);
+plate.onloadeddata = () => { $("plateInfo").hidden = true; shortcuts(); playback(); };
+plate.onerror = () => { $("plateInfo").hidden = false; shortcuts(); invalidate(); };
+$("open").onchange = () => {
+  const file = $("open").files[0];
+  if (!file) return;
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(file);
+  plate.src = url;
+};
+window.addEventListener("resize",invalidate);
+visit();
+plate.src = "water.mp4";
+playback();
+</script></body></html>
