@@ -1499,7 +1499,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "192417c459454d35defb872938752d83e1c2f1a9c2e28f6cb62fadc0b01fff14",
+          "hash": "ff7048e7a586d00839a7cc8ad80ad4719c5c5d30862036b9685075b0b4be604a",
           "importNames": [
             {
               "form": "import",
@@ -1563,7 +1563,7 @@
           "path": "site/package.json"
         },
         {
-          "hash": "f8adc21b15ddf030234ba638cfce68081f37df70e644e62bd0f5f85fa71a57fa",
+          "hash": "8d1f284bf621c9c6c66262e5313b0cc6e0111e1b2c4fd59d39072cc304d07ad5",
           "path": "site/public/favicon.svg"
         },
         {
@@ -1571,7 +1571,7 @@
           "path": "site/public/media/hall.png"
         },
         {
-          "hash": "f48b20c2108562aedbed9fccaa794c00d8be2301591a6a58b02ab6c5733b26e5",
+          "hash": "84f2ed03369e7d37e92d62673c9f7a376d7b4a1988a4ba84390c363dcdbb7595",
           "path": "site/public/media/icon.png"
         },
         {
@@ -1730,7 +1730,7 @@
           "path": "site/src/content/i18n/en.json"
         },
         {
-          "hash": "d564a7a3feccc1a6ed76a3d6b0ee16df3ead55fbda1488cf860e08eccc23c2e9",
+          "hash": "f0832c912c37064ddeaa04effa192117c7cbad56fc2e7a895dc7cb740d380868",
           "importOrder": [
             "site/src/styles/showcase.css",
             "site/src/site-config.ts"
@@ -1772,7 +1772,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "9b725bde03ed8876d7b4031dce517e422ac54a469e33794678c66701ae565de0",
+          "hash": "554fbcea86bd38e113bda3327988a833f637398201856b1faebdf5942059d3be",
           "path": "site/src/styles/showcase.css"
         },
         {
@@ -2954,7 +2954,7 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "1faff8ac0e1be00c2ff3333d7af291e0e39b4518",
+    "commit": "dd36d99bfbf886b6907abc26de72a711b0d78791",
     "tracked": 138
   },
   "landings": [

@@ -12,6 +12,7 @@ export default defineConfig({
       title: 'Living Scenes',
       logo: { src: './src/assets/logo.png', replacesTitle: false },
       description: 'Direct wind, props and sound cues in Godot with repeatable, seekable motion and three playable scenes.',
+      favicon: '/favicon.svg',
       disable404Route: true,
       components: {
         Search: './src/components/Search.astro',

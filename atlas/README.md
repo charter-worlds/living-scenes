@@ -1,6 +1,6 @@
 # living-scenes: how it works
 
-Mapped at 2027-01-01 from commit 1faff8a by Atlas 1.29.0.
+Mapped at 2027-01-01 from commit dd36d99 by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,14 +8,9 @@ Direct wind, props and sound cues in Godot with repeatable, seekable motion and 
 
 12 parts, in GDScript (24 files), JavaScript (22 files), Astro (3 files), CSS (3 files), Python (2 files), TypeScript (2 files), HTML (1 file) and shell (1 file). Work enters through 6 doors; the busiest is Verify, which reaches 6 parts. It publishes to npm. It deploys a site to GitHub Pages. People run living-scenes. People import @charter-worlds/living-scenes. People run the game.
 
-## What changed since 2027-01-01 (23d3f4a)
+## What changed since 2027-01-01 (1faff8a)
 
-- Publish (.github/workflows/publish.yml) is no longer a door.
-- Publish (.github/workflows/release.yml) is a new door. It starts by hand. It runs scripts/build.js, scripts/smoke.mjs and test/.
-- examples/lamp.json is now also read by .github/workflows/release.yml.
-- examples/tick.json is now also read by .github/workflows/release.yml.
-- package.json is now also read by .github/workflows/release.yml.
-- 1 file moved, across 1 part.
+Nothing structural changed since 2027-01-01; 5 files changed content.
 
 ## What comes in
 
