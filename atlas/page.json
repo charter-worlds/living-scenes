@@ -71,35 +71,59 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 5,
+      "changed": 14,
       "moved": 0,
-      "parts": 1,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Verify now also runs scripts/check-artifact.mjs.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "scripts/check-artifact.mjs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish now also runs scripts/check-artifact.mjs.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "scripts/check-artifact.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "package.json is now also read by scripts/check-artifact.mjs.",
+        "subjects": [
+          "package.json",
+          "scripts/check-artifact.mjs"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-01; 5 files changed content.",
+        "sentence": "1 file added and 14 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1faff8ac0e1be00c2ff3333d7af291e0e39b4518",
-      "generatedAt": "2027-01-01T11:10:23.590Z"
+      "commit": "dd36d99bfbf886b6907abc26de72a711b0d78791",
+      "generatedAt": "2027-01-01T11:26:14.789Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "dd36d99bfbf886b6907abc26de72a711b0d78791",
+  "commit": "44bf58c6e1466e209069ac3d1c42b1e5366cf9d7",
   "defaultBranch": "release/living-scenes-010",
-  "derived": "12 parts, in GDScript (24 files), JavaScript (22 files), Astro (3 files), CSS (3 files), Python (2 files), TypeScript (2 files), HTML (1 file) and shell (1 file). Work enters through 6 doors; the busiest is Verify, which reaches 6 parts. It publishes to npm. It deploys a site to GitHub Pages. People run living-scenes. People import @charter-worlds/living-scenes. People run the game.",
+  "derived": "12 parts, in GDScript (24 files), JavaScript (23 files), Astro (3 files), CSS (3 files), Python (2 files), TypeScript (2 files), HTML (1 file) and shell (1 file). Work enters through 6 doors; the busiest is Verify, which reaches 6 parts. It publishes to npm. It deploys a site to GitHub Pages. People run living-scenes. People import @charter-worlds/living-scenes. People run the game.",
   "doors": [
     {
       "checks": [],
@@ -114,7 +138,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "site",
@@ -144,14 +168,17 @@
       ],
       "runs": [
         "scripts/build.js",
+        "scripts/check-artifact.mjs",
         "scripts/smoke.mjs",
         "site/astro.config.mjs",
         "site/src/",
         "test/"
       ],
-      "runsCount": 5,
-      "runsMore": 9,
-      "sends": [],
+      "runsCount": 6,
+      "runsMore": 10,
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
       "stages": [],
       "triggers": [
         "on a pull request",
@@ -171,10 +198,11 @@
           "lead": "on a tag push",
           "runs": [
             "scripts/build.js",
+            "scripts/check-artifact.mjs",
             "scripts/smoke.mjs",
             "test/"
           ],
-          "runsMore": 0,
+          "runsMore": 7,
           "when": "on a tag push"
         }
       ],
@@ -186,7 +214,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "test",
@@ -369,13 +397,13 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2027-01-01T11:26:14.789Z",
+  "generatedAt": "2027-01-01T11:50:32.768Z",
   "limits": [
     "3 writes and 6 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
     "4 writes and 4 reads go to a path their caller passes, not to this repository.",
-    "1 write and 3 reads go to a temporary directory, not to this repository.",
-    "8 commands are built at run time and not followed, 1 of them in tests.",
+    "2 writes and 5 reads go to a temporary directory, not to this repository.",
+    "12 commands are built at run time and not followed, 1 of them in tests.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",

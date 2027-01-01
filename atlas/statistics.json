@@ -173,7 +173,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -313,8 +313,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 2,
-        "lines": 116,
+        "commits": 3,
+        "lines": 127,
         "path": "atlas/README.md"
       },
       {
@@ -323,18 +323,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 2,
-        "lines": 500,
+        "commits": 3,
+        "lines": 557,
         "path": "atlas/page.json"
       },
       {
-        "commits": 2,
-        "lines": 1055,
+        "commits": 3,
+        "lines": 1086,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 2,
-        "lines": 3843,
+        "commits": 3,
+        "lines": 3855,
         "path": "atlas/structure.json"
       },
       {
@@ -743,8 +743,8 @@
         "path": "scripts/verify-wind.js"
       },
       {
-        "commits": 1,
-        "lines": 35,
+        "commits": 2,
+        "lines": 36,
         "path": "site/astro.config.mjs"
       },
       {
@@ -758,8 +758,8 @@
         "path": "site/package.json"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 2,
+        "lines": 9,
         "path": "site/public/favicon.svg"
       },
       {
@@ -768,7 +768,7 @@
         "path": "site/public/media/hall.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "site/public/media/icon.png"
       },
@@ -848,8 +848,8 @@
         "path": "site/src/content/i18n/en.json"
       },
       {
-        "commits": 1,
-        "lines": 171,
+        "commits": 2,
+        "lines": 176,
         "path": "site/src/pages/index.astro"
       },
       {
@@ -863,8 +863,8 @@
         "path": "site/src/styles/global.css"
       },
       {
-        "commits": 1,
-        "lines": 44,
+        "commits": 2,
+        "lines": 48,
         "path": "site/src/styles/showcase.css"
       },
       {
@@ -938,9 +938,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-01T11:26:14.789Z",
+  "generatedAt": "2027-01-01T11:50:32.768Z",
   "generatedFrom": {
-    "commit": "dd36d99bfbf886b6907abc26de72a711b0d78791"
+    "commit": "44bf58c6e1466e209069ac3d1c42b1e5366cf9d7"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -952,7 +952,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 35.75,
+    "appliedChangesetLimit": 36,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -961,16 +961,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2027-01-01T06:10:38-05:00",
-    "inScopeFiles": 143,
+    "headDate": "2027-01-01T06:28:05-05:00",
+    "inScopeFiles": 144,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 7,
+    "qualifyingCommits": 8,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T11:10:38.000Z",
+    "since": "2026-07-05T11:28:05.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

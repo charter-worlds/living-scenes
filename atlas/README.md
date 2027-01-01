@@ -1,21 +1,24 @@
 # living-scenes: how it works
 
-Mapped at 2027-01-01 from commit dd36d99 by Atlas 1.29.0.
+Mapped at 2027-01-01 from commit 44bf58c by Atlas 1.29.0.
 
 ## What this is
 
 Direct wind, props and sound cues in Godot with repeatable, seekable motion and three playable scenes. (written by a person)
 
-12 parts, in GDScript (24 files), JavaScript (22 files), Astro (3 files), CSS (3 files), Python (2 files), TypeScript (2 files), HTML (1 file) and shell (1 file). Work enters through 6 doors; the busiest is Verify, which reaches 6 parts. It publishes to npm. It deploys a site to GitHub Pages. People run living-scenes. People import @charter-worlds/living-scenes. People run the game.
+12 parts, in GDScript (24 files), JavaScript (23 files), Astro (3 files), CSS (3 files), Python (2 files), TypeScript (2 files), HTML (1 file) and shell (1 file). Work enters through 6 doors; the busiest is Verify, which reaches 6 parts. It publishes to npm. It deploys a site to GitHub Pages. People run living-scenes. People import @charter-worlds/living-scenes. People run the game.
 
-## What changed since 2027-01-01 (1faff8a)
+## What changed since 2027-01-01 (dd36d99)
 
-Nothing structural changed since 2027-01-01; 5 files changed content.
+- Verify now also runs scripts/check-artifact.mjs.
+- Publish now also runs scripts/check-artifact.mjs.
+- package.json is now also read by scripts/check-artifact.mjs.
+- 1 file added and 14 changed content, across 3 parts.
 
 ## What comes in
 
-1. **Verify.** On a pull request; on a push. Runs scripts/build.js, scripts/smoke.mjs, site/astro.config.mjs and 9 more.
-2. **Publish.** By hand. On a tag push, it runs scripts/build.js, scripts/smoke.mjs and test/.
+1. **Verify.** On a pull request; on a push. Runs scripts/build.js, scripts/check-artifact.mjs, scripts/smoke.mjs and 10 more.
+2. **Publish.** By hand. On a tag push, it runs scripts/build.js, scripts/check-artifact.mjs, scripts/smoke.mjs and 7 more.
 3. **Documentation.** By hand. On main, it runs site/astro.config.mjs and site/src/.
 4. **the game** (what Godot runs). Starts godot/sounding_house/main.tscn.
 5. **@charter-worlds/living-scenes** (the package people import). Loads dist/director/index.js, built from a source this map cannot place.
@@ -23,9 +26,10 @@ Nothing structural changed since 2027-01-01; 5 files changed content.
 
 ## What happens through Verify
 
-1. The workflow runs scripts/build.js and scripts/smoke.mjs in scripts, site/astro.config.mjs and site/src/ in the site, and test/ in test.
+1. The workflow runs scripts/build.js, scripts/check-artifact.mjs and scripts/smoke.mjs in scripts, site/astro.config.mjs and site/src/ in the site, and test/ in test.
 2. That reaches ai-rpg (1 file), director (4 files) and examples (2 files).
 3. It writes to dist/, which is not tracked.
+4. It uploads coverage to Codecov.
 
 ## Who reads the results
 
@@ -33,7 +37,7 @@ Verify writes only to dist/, which is not tracked.
 
 ## The other doors
 
-**Publish** runs scripts/build.js, scripts/smoke.mjs and test/ on a tag push, reaches ai-rpg, director and examples, writes to dist/, which is not tracked, and publishes to npm on a tag push.
+**Publish** runs scripts/build.js, scripts/check-artifact.mjs, scripts/smoke.mjs and 7 more on a tag push, reaches ai-rpg, director and examples, writes to dist/, which is not tracked, and publishes to npm on a tag push.
 
 **Documentation** runs site/astro.config.mjs and site/src/ on main, and deploys the site when run by hand with publish true.
 
@@ -96,8 +100,8 @@ Read those in order to follow one run of the game end to end. This path follows 
 - 3 writes and 6 reads use paths built at run time and are not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
 - 4 writes and 4 reads go to a path their caller passes, not to this repository.
-- 1 write and 3 reads go to a temporary directory, not to this repository.
-- 8 commands are built at run time and not followed, 1 of them in tests.
+- 2 writes and 5 reads go to a temporary directory, not to this repository.
+- 12 commands are built at run time and not followed, 1 of them in tests.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

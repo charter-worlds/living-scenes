@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6fd4dfe0cb7ba374feae912d2e7b226c4d229df16898d511383167b717ed9658",
+          "hash": "0ea2357748b55ac3425310936e8f995ef98697773b085d19394acc2d0d6aca35",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -17,7 +17,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "f4d63a9f1a0a1633d70decfbb635dda656f9753cb1d7c0a59dfabb7e30ed2e6f",
+          "hash": "e5ede46fe978d738660cb89f27bb867a8c0ef0a5a9cad66a048abd5b7ae32ff4",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -1224,7 +1224,7 @@
           "path": ".gitattributes"
         },
         {
-          "hash": "a9a59a8e62f026248f2d13cd7d0e6d3cf40b3db6009b79d79f6a08bb6969174e",
+          "hash": "c1899f6ae0e1a200ab67d70a01209958fa0204852472c1f851dbec682bd0e2ee",
           "path": ".gitignore"
         },
         {
@@ -1244,39 +1244,39 @@
           "path": "LICENSE"
         },
         {
-          "hash": "593fface64f54b895dc1bbac2eeab69acd2e72e68f75298a2f6fad75bc2c01a6",
+          "hash": "4979ea39539887b81171d90d88f06819cd1aca3666c31beb4f509e5089d508ca",
           "path": "README.es.md"
         },
         {
-          "hash": "26bf32d646173c0a4f215744f39764639376913d7f95fcd2473ecd56a397f435",
+          "hash": "327d42ce93ed6d766487f550efc1444dfe5c9bc1e7a72ff1d83fa4cc12fcb5f9",
           "path": "README.fr.md"
         },
         {
-          "hash": "b7d8c2bd13216c37ee4c8d4a6c4a04517a34e71486c5b749abb066b52e38a95c",
+          "hash": "6c4d023e5a62358e310de13c439c81b0632c44aab861be18354319a0cdc47b98",
           "path": "README.hi.md"
         },
         {
-          "hash": "36add4a0bc4703865b28d6c4a1223602fadc8b4b2143d78b53d15ca66a4baa35",
+          "hash": "545336eebc42f46d41bc5ba82dcd2c93e56ea75e9b86f7cbb704129c5927c44a",
           "path": "README.it.md"
         },
         {
-          "hash": "c238cba1dfab704444dc1cc26f825bd6db9b1cf749f6de218c116a05cff90de1",
+          "hash": "665b7abf856f1ff9815848bf5c7471e5abdae41c8e3b8d66d3269a2406e32895",
           "path": "README.ja.md"
         },
         {
-          "hash": "83683c38402d3ff1c3403afe8b8a0e689554762746e0fd6022f29ee233e6d94d",
+          "hash": "9c7518de384ff61f053f100f6eb81a9f1eb092ed78e3901229a8d2f9f314d222",
           "path": "README.md"
         },
         {
-          "hash": "ad3a50e8a7f678782a2b4218bbb42d3f8aa41469de114cf01c116b9a77fa1c91",
+          "hash": "e359a2a152875bf5237e58a3988a7787228f8f25b7d63dd8e6b365d753cbcce7",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "d5610b9369b0c2945c6c5d04ca3c8bc33409fd8bb73db5c16c87c87569d32378",
+          "hash": "0ee7e78bba0a795483a61ffbcf56fa2aab0ad797db67fa85c84edfb4bd8653c8",
           "path": "README.zh.md"
         },
         {
-          "hash": "994a3080822ec0e884d3f6562b1f042acab2c25d3f32d19f82d0fb88c0d12a9f",
+          "hash": "a1161bd9e300b3a3e4674e5b95c294db1b6fc507de500bc2540a5016e1971f0e",
           "path": "SCORECARD.md"
         },
         {
@@ -1284,7 +1284,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "9ddaea82d6ce2ece6eeb3bcfb55ef0c69cfed3cce4e04c572459b8d0c3abf3b8",
+          "hash": "391e04a8d2e9d273ff1517969d3f916a3f3d058dd3880203563bd62acf8e76b8",
           "path": "SHIP_GATE.md"
         },
         {
@@ -1292,7 +1292,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "2dcbb499a5cb48ed2ebe262eaa6c42a1fc8cf8b98ed431789fb51da84c49518b",
+          "hash": "504b47b21eabbb8db5897da3e2bb8412163eeff1dc7b356b7fee0333bf6233df",
           "path": "package.json"
         },
         {
@@ -1313,7 +1313,7 @@
     },
     {
       "dynamicReads": 1,
-      "dynamicSpawns": 7,
+      "dynamicSpawns": 11,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 1,
       "entryPoints": [],
@@ -1350,6 +1350,20 @@
         {
           "hash": "c03a84fdeb2c4d3ff63d74e37c3694cb02a5b7a52d369cb930adf8d34169a3bd",
           "path": "scripts/build.js"
+        },
+        {
+          "failurePaths": [
+            {
+              "kind": "catch",
+              "line": 41
+            },
+            {
+              "kind": "throw",
+              "line": 44
+            }
+          ],
+          "hash": "b8703edf499b8ba821a08260c842a7bf9bae422d15fd613d5802eadc706f81bc",
+          "path": "scripts/check-artifact.mjs"
         },
         {
           "entry": "run",
@@ -1477,15 +1491,15 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 3,
+          "reads": 5,
           "where": [
             "temp"
           ],
-          "writes": 1
+          "writes": 2
         }
       ],
-      "outsideReads": 3,
-      "outsideWrites": 1,
+      "outsideReads": 5,
+      "outsideWrites": 2,
       "role": "code",
       "testedBy": 0,
       "unresolvedSites": 0
@@ -2210,7 +2224,7 @@
           "dir": "",
           "job": "verify",
           "programs": [
-            "npx"
+            "npm"
           ],
           "step": "8"
         }
@@ -2246,6 +2260,22 @@
               "version": "24"
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "coverage",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
         }
       ],
       "landings": [],
@@ -2261,14 +2291,15 @@
       ],
       "name": "Verify",
       "permissions": [
-        "contents:read"
+        "contents:read",
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "site",
@@ -2317,6 +2348,11 @@
         },
         {
           "job": "verify",
+          "path": "scripts/check-artifact.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
           "path": "scripts/smoke.mjs",
           "runKind": "executes"
         },
@@ -2343,7 +2379,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 5,
+      "runsCount": 6,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2391,7 +2427,10 @@
       ],
       "uses": [
         "actions/checkout",
-        "actions/setup-node"
+        "actions/download-artifact",
+        "actions/setup-node",
+        "actions/upload-artifact",
+        "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
     },
@@ -2679,7 +2718,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "test",
@@ -2730,6 +2769,18 @@
         },
         {
           "job": "publish",
+          "path": "scripts/check-artifact.mjs",
+          "runKind": "executes",
+          "when": {
+            "event": "push",
+            "inputs": {
+              "confirm": true
+            },
+            "tags": true
+          }
+        },
+        {
+          "job": "publish",
           "path": "scripts/smoke.mjs",
           "runKind": "executes",
           "when": {
@@ -2755,7 +2806,7 @@
           }
         }
       ],
-      "runsCount": 3,
+      "runsCount": 4,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2954,8 +3005,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "dd36d99bfbf886b6907abc26de72a711b0d78791",
-    "tracked": 138
+    "commit": "44bf58c6e1466e209069ac3d1c42b1e5366cf9d7",
+    "tracked": 139
   },
   "landings": [
     {
@@ -3474,6 +3525,11 @@
         {
           "by": ".github/workflows/release.yml",
           "confidence": "config"
+        },
+        {
+          "by": "scripts/check-artifact.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
         },
         {
           "by": "scripts/smoke.mjs",
