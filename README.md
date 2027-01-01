@@ -2,7 +2,31 @@
 
 The last public ferry left at dusk. A line still pulls against a post. Somewhere below the wall a hull knocks against the steps. The timetable has a second set of crossings, all at the change of shift at the infirmary.
 
-This private toolkit rehearses small details like these in a fixed-camera game. Give it the facts of a visit and it selects the visible props, environmental cues, actions and performances. The host game owns time, knowledge, movement and consequences.
+This private toolkit rehearses small details like these in a game. Give it the facts of a visit and it selects the visible props, environmental cues, actions and performances. The host game owns time, knowledge, movement and consequences.
+
+## See it in Godot
+
+Open `godot/project.godot` in Godot 4.7 and press F5. You can also launch any example directly from the repository root. The examples draw their own scenery and use checked-in motion data. No Node installation, generator, private art, or network connection is needed to play them.
+
+| Scene | Command | What to try |
+| --- | --- | --- |
+| [The Sounding House](godot/sounding_house/README.md) | `godot --path godot res://sounding_house/main.tscn` | A drops the ram on the bell. B braces the same rail with a shield. |
+| [Last Post](godot/last_post/README.md) | `godot --path godot res://last_post/main.tscn` | T pauses the gust between the flag and vane. Press 4 to reverse the camera. |
+| [One lamp](godot/lamp.gd) | `godot --path godot res://lamp.tscn` | Space releases the moving pivot and restores its rest pose. |
+
+## Make a prop move
+
+Open [lamp.json](examples/lamp.json) and change `amplitude` from 9 to 20 degrees. Compile the source with a [visit](examples/tick.json) containing only `{"tick":0}`. Use Node 24.2 or newer with npm workspaces. The full workspace also supplies the optional RPG integration for `--world`.
+
+```sh
+npm ci --ignore-scripts
+node packages/cli/main.js examples/lamp.json examples/tick.json --out godot/lamp.json
+godot --path godot res://lamp.tscn
+```
+
+The lamp draws below the origin of its Node2D. Sway rotates that origin's axes while its position stays fixed. To use your own artwork, replace `draw_lamp` with a Sprite2D child below the same pivot. The [stage](godot/addons/living_scenes/stage.gd) binds the packet's `lamp` ID to the pivot. On unmount the stage restores the original transform.
+
+Run `npm run check:scenes` for the Godot examples, motion comparisons and strike timing checks. Restore the original lamp amplitude and regenerate its packet before running fixture tests.
 
 ## Try the night landing
 
@@ -99,7 +123,7 @@ node packages/cli/main.js examples/outer-harbor.json examples/outer-visit.json -
 | sway | Rotate in degrees about the pivot | Rotate in degrees about the original local Z axis |
 | glow | Multiply the original RGB tint | Multiply the original energy of a Light3D |
 
-The host can set `stage.motion_scale` from zero to one to vary wind strength. Set `stage.set_process(false)` when the host owns playback. Drive water, cloth and `stage.seek(seconds)` from one clock for repeatable scrubbing. Seeking emits no timed cues. Keep interaction coordinates in the host’s 2D room plane.
+The host can set `stage.motion_scale` from zero to one to vary wind strength. Set `stage.set_process(false)` when the host owns playback. Use [`stage.advance(delta)`](docs/host-clock.md) to move forward with cues and `stage.seek(seconds)` to scrub. Use separate parent and child pivots for translation and rotation. Seeking emits no timed cues. Keep interaction coordinates in the host’s 2D room plane.
 
 ### Signals
 

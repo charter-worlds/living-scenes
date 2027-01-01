@@ -75,3 +75,4 @@ export function forgeLayers(project, zone) {
   }));
 }
 export { Wind, bakeWind, windSample } from "./wind.js";
+export { Suspension, suspendedPose } from "./suspension.js";

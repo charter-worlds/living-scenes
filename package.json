@@ -16,7 +16,9 @@
     "check:godot": "node scripts/verify-godot.js",
     "bake:wind": "node scripts/bake-ridge.js",
     "check:wind": "node scripts/verify-wind.js",
-    "preview": "node examples/rehearse.js"
+    "preview": "node examples/rehearse.js",
+    "check:foundry": "node scripts/verify-foundry.js",
+    "check:scenes": "npm run check:godot && npm run check:wind && npm run check:foundry"
   },
   "devDependencies": {
     "@ai-rpg-engine/core": "4.3.0",
