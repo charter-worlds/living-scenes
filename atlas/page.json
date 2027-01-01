@@ -1,0 +1,467 @@
+{
+  "authored": [
+    ".github/",
+    "docs/",
+    "root",
+    "site/"
+  ],
+  "breaks": [
+    {
+      "doors": 2,
+      "importedBy": [
+        "ai-rpg",
+        "cli",
+        "examples",
+        "scripts"
+      ],
+      "importedByTests": [
+        "test"
+      ],
+      "kind": "part",
+      "name": "director",
+      "partLabel": "director"
+    },
+    {
+      "doors": 2,
+      "importedBy": [
+        "cli",
+        "examples"
+      ],
+      "importedByTests": [
+        "test"
+      ],
+      "kind": "part",
+      "name": "ai-rpg",
+      "partLabel": "ai-rpg"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [
+        "test"
+      ],
+      "kind": "part",
+      "name": "examples",
+      "partLabel": "examples"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [
+        "test"
+      ],
+      "kind": "part",
+      "name": "scripts",
+      "partLabel": "scripts"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "site",
+      "partLabel": "the site"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "test",
+      "partLabel": "test"
+    }
+  ],
+  "changes": {
+    "fileCounts": {
+      "added": 2,
+      "assigned": 0,
+      "changed": 3,
+      "moved": 0,
+      "parts": 3,
+      "removed": 0,
+      "unassigned": 0
+    },
+    "items": [
+      {
+        "kind": "import-added",
+        "sentence": "test now imports scripts.",
+        "subjects": [
+          "test",
+          "scripts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "scripts/verified-archive.mjs is now read by .github/workflows/release.yml.",
+        "subjects": [
+          "scripts/verified-archive.mjs",
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "counts",
+        "sentence": "2 files added and 3 changed content, across 3 parts.",
+        "subjects": []
+      }
+    ],
+    "since": {
+      "commit": "44bf58c6e1466e209069ac3d1c42b1e5366cf9d7",
+      "generatedAt": "2027-01-01T11:50:32.768Z"
+    },
+    "unchanged": false
+  },
+  "changesTogether": [],
+  "changesTogetherNote": [
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+  ],
+  "changesTogetherWithTests": 0,
+  "commit": "90a3e95868f7df42e42b2890f1fabc5e2ad0764f",
+  "defaultBranch": "release/living-scenes-010",
+  "derived": "12 parts, in JavaScript (25 files), GDScript (24 files), Astro (3 files), CSS (3 files), Python (2 files), TypeScript (2 files), HTML (1 file) and shell (1 file). Work enters through 6 doors; the busiest is Verify, which reaches 6 parts. It publishes a package to npm, chosen at run time. It deploys a site to GitHub Pages. People run living-scenes. People run the game.",
+  "doors": [
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/ci.yml",
+      "id": ".github/workflows/ci.yml",
+      "landings": [],
+      "name": "Verify",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 4
+        },
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 7
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 8
+        },
+        {
+          "boundary": "ai-rpg",
+          "depth": 1,
+          "files": 1
+        },
+        {
+          "boundary": "director",
+          "depth": 1,
+          "files": 4
+        },
+        {
+          "boundary": "examples",
+          "depth": 1,
+          "files": 2
+        }
+      ],
+      "runs": [
+        "scripts/build.js",
+        "scripts/check-artifact.mjs",
+        "scripts/smoke.mjs",
+        "site/astro.config.mjs",
+        "site/src/",
+        "test/"
+      ],
+      "runsCount": 6,
+      "runsMore": 11,
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request",
+        "on a push"
+      ],
+      "untracked": "dist/, which is not tracked"
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/release.yml",
+      "held": [
+        {
+          "checks": [],
+          "checksMore": 0,
+          "lead": "on a tag push",
+          "runs": [
+            "scripts/build.js",
+            "scripts/check-artifact.mjs",
+            "scripts/smoke.mjs",
+            "test/"
+          ],
+          "runsMore": 8,
+          "when": "on a tag push"
+        }
+      ],
+      "id": ".github/workflows/release.yml",
+      "landings": [],
+      "name": "Publish",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 4
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 8
+        },
+        {
+          "boundary": "ai-rpg",
+          "depth": 1,
+          "files": 1
+        },
+        {
+          "boundary": "director",
+          "depth": 1,
+          "files": 4
+        },
+        {
+          "boundary": "examples",
+          "depth": 1,
+          "files": 2
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "publishes a package to npm, chosen at run time, on a tag push"
+      ],
+      "stages": [],
+      "triggers": [
+        "by hand"
+      ],
+      "untracked": "dist/, which is not tracked"
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/pages.yml",
+      "held": [
+        {
+          "checks": [],
+          "checksMore": 0,
+          "lead": "on main",
+          "runs": [
+            "site/astro.config.mjs",
+            "site/src/"
+          ],
+          "runsMore": 0,
+          "when": "on main"
+        }
+      ],
+      "id": ".github/workflows/pages.yml",
+      "landings": [],
+      "name": "Documentation",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 7
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "deploys the site when run by hand with publish true"
+      ],
+      "stages": [],
+      "triggers": [
+        "by hand"
+      ]
+    },
+    {
+      "app": "game",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "godot/project.godot",
+      "id": "godot/project.godot#the game",
+      "kind": "command",
+      "landings": [],
+      "name": "the game",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "godot",
+          "depth": 0,
+          "files": 11
+        }
+      ],
+      "runs": [
+        "godot/sounding_house/main.tscn"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "package.json",
+      "id": "package.json#@charter-worlds/living-scenes",
+      "kind": "package",
+      "landings": [],
+      "name": "@charter-worlds/living-scenes",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unplaced": "dist/director/index.js",
+      "unpublished": true
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "package.json",
+      "id": "package.json#living-scenes",
+      "kind": "command",
+      "landings": [],
+      "name": "living-scenes",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unplaced": "dist/cli/main.js"
+    }
+  ],
+  "duplicates": [],
+  "duplicatesLead": null,
+  "duplicatesNote": [],
+  "edges": [
+    {
+      "from": "ai-rpg",
+      "fromTests": false,
+      "to": "director"
+    },
+    {
+      "from": "examples",
+      "fromTests": false,
+      "to": "ai-rpg"
+    },
+    {
+      "from": "examples",
+      "fromTests": false,
+      "to": "director"
+    },
+    {
+      "from": "scripts",
+      "fromTests": false,
+      "to": "director"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "to": "ai-rpg"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "to": "director"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "to": "examples"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "to": "scripts"
+    }
+  ],
+  "engine": "1.29.0",
+  "generated": [],
+  "generatedAt": "2027-01-01T11:53:57.308Z",
+  "limits": [
+    "3 writes and 8 reads use paths built at run time and are not named here.",
+    "1 write goes to places this repository does not track, so it is not listed as generated.",
+    "5 writes and 4 reads go to a path their caller passes, not to this repository.",
+    "2 writes and 5 reads go to a temporary directory, not to this repository.",
+    "12 commands are built at run time and not followed, 1 of them in tests.",
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+  ],
+  "mainDoor": ".github/workflows/ci.yml",
+  "partLabels": {
+    ".github": ".github",
+    "ai-rpg": "ai-rpg",
+    "cli": "cli",
+    "director": "director",
+    "docs": "docs",
+    "examples": "examples",
+    "godot": "godot",
+    "root": "the repository root",
+    "scripts": "scripts",
+    "site": "the site",
+    "test": "test",
+    "tools": "tools"
+  },
+  "parts": 12,
+  "readers": [],
+  "repo": "charter-worlds/living-scenes",
+  "sequences": [],
+  "spawnTested": [
+    "cli"
+  ],
+  "startDoor": ".github/workflows/ci.yml",
+  "startHere": [
+    ".github/workflows/ci.yml",
+    "scripts/check-artifact.mjs",
+    "scripts/verified-archive.mjs"
+  ],
+  "summary": "Direct wind, props and sound cues in Godot with repeatable, seekable motion and three playable scenes.",
+  "summaryFrom": "person",
+  "testFiles": 9,
+  "testedBy": {
+    "ai-rpg": 3,
+    "cli": 1,
+    "director": 5,
+    "examples": 3,
+    "godot": 0,
+    "scripts": 1,
+    "tools": 1
+  },
+  "testedCodeParts": 7,
+  "unnamedWrites": 3,
+  "unread": [],
+  "unreadFiles": 0,
+  "unreadNote": [],
+  "untested": [
+    {
+      "part": "godot",
+      "partLabel": "godot",
+      "testedBy": 0
+    }
+  ],
+  "untestedNote": [
+    "cli is touched by tests only through a spawn: a test runs its files as a child process.",
+    "tools/test_fit_motion.py runs in no workflow.",
+    "verify.sh runs in no workflow."
+  ],
+  "written": 0
+}

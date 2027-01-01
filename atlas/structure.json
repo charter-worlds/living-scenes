@@ -1,0 +1,3942 @@
+{
+  "boundaries": [
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "d6e268319f187b1a32e376bae73da6164905491a38d1bfdd22f084945b9f4db6",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "0a0cadd55ba88aa206b4a4944a144605670b3ad7755c1bcb38ab07b41d96e95b",
+          "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "9cc468af91cdc4f2ea76044cf767e760f9b9a0e24781c9cf328130330ba2908e",
+          "path": ".github/workflows/release.yml"
+        }
+      ],
+      "globs": [
+        ".github/**"
+      ],
+      "importConfidence": "full",
+      "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "fromEngine"
+          ],
+          "failurePaths": [
+            {
+              "in": "severity",
+              "kind": "throw",
+              "line": 7
+            },
+            {
+              "in": "fromEngine",
+              "kind": "throw",
+              "line": 25
+            },
+            {
+              "in": "fromEngine",
+              "kind": "throw",
+              "line": 28
+            }
+          ],
+          "hash": "3888606a56b61ec23fd6b2122720301e455bcb8e15edd962d2d90aa944d799fb",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "deriveNpcRelationshipPure"
+                },
+                {
+                  "name": "HEAT_KEY"
+                },
+                {
+                  "name": "HEAT_WAKE_THRESHOLD"
+                },
+                {
+                  "name": "HEAT_ESCALATION_THRESHOLD"
+                }
+              ],
+              "purl": "pkg:npm/%40ai-rpg-engine/modules",
+              "specifier": "@ai-rpg-engine/modules",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "Scene"
+                },
+                {
+                  "name": "direct"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/ai-rpg/package.json",
+              "purl": "pkg:npm/%40ai-rpg-engine/modules"
+            },
+            {
+              "manifest": "packages/ai-rpg/package.json",
+              "purl": "pkg:npm/%40living-scenes/director"
+            },
+            {
+              "manifest": "packages/ai-rpg/package.json",
+              "purl": "pkg:npm/zod"
+            }
+          ],
+          "path": "packages/ai-rpg/index.js"
+        },
+        {
+          "hash": "aaeb65081c2c7d7c17e95eecc8abba430bb7aff52cfcafbc2b81775a3c2122f9",
+          "path": "packages/ai-rpg/package.json"
+        }
+      ],
+      "globs": [
+        "packages/ai-rpg/**"
+      ],
+      "importConfidence": "full",
+      "name": "ai-rpg",
+      "origin": "authored",
+      "role": "code",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 3,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 2,
+      "entryPoints": [
+        "packages/cli/main.js"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "failurePaths": [
+            {
+              "in": "adapter",
+              "kind": "catch",
+              "line": 12
+            },
+            {
+              "in": "adapter",
+              "kind": "throw",
+              "line": 13
+            },
+            {
+              "in": "adapter",
+              "kind": "throw",
+              "line": 14
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 26
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 31
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 33
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 45
+            },
+            {
+              "kind": "catch",
+              "line": 50
+            }
+          ],
+          "hash": "a25e7b88d2004b2666140024e912c3849cfc902b1bce6f3355d2c6f3ae26d2a9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "direct"
+                },
+                {
+                  "name": "Scene"
+                },
+                {
+                  "name": "auditRoom"
+                },
+                {
+                  "name": "forgeLayers"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 11,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/ai-rpg",
+              "specifier": "@living-scenes/ai-rpg",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/director/index.js",
+            "packages/ai-rpg/index.js"
+          ],
+          "importsFiles": [
+            "packages/ai-rpg/index.js",
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cli/package.json",
+              "purl": "pkg:npm/%40living-scenes/ai-rpg"
+            },
+            {
+              "manifest": "packages/cli/package.json",
+              "purl": "pkg:npm/%40living-scenes/director"
+            }
+          ],
+          "path": "packages/cli/main.js"
+        },
+        {
+          "hash": "c86fd34fb1c2f00785ee7abcaed73876dbe52c85be15b5489b6be95ab7d680d9",
+          "path": "packages/cli/package.json"
+        }
+      ],
+      "globs": [
+        "packages/cli/**"
+      ],
+      "importConfidence": "full",
+      "name": "cli",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 1,
+          "where": [
+            "caller"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 1,
+      "role": "code",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 1,
+      "testedThroughSpawn": true,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "auditRoom",
+            "direct",
+            "focus",
+            "forgeLayers",
+            "sample"
+          ],
+          "failurePaths": [
+            {
+              "in": "direct",
+              "kind": "throw",
+              "line": 23
+            },
+            {
+              "in": "effects",
+              "kind": "throw",
+              "line": 31
+            },
+            {
+              "in": "sample",
+              "kind": "throw",
+              "line": 45
+            },
+            {
+              "in": "auditRoom",
+              "kind": "throw",
+              "line": 64
+            },
+            {
+              "in": "forgeLayers",
+              "kind": "throw",
+              "line": 71
+            }
+          ],
+          "hash": "1e1ca69fca994312c00c72b8bfdd2989518971ffe31c0809097ba1d8c2982a09",
+          "importOrder": [
+            "packages/director/schema.js",
+            "packages/director/wind.js",
+            "packages/director/suspension.js"
+          ],
+          "importsFiles": [
+            "packages/director/schema.js",
+            "packages/director/suspension.js",
+            "packages/director/wind.js"
+          ],
+          "path": "packages/director/index.js"
+        },
+        {
+          "hash": "f8c6d57450655aa96079c01f401a09d55752ed796dd7f8fce9614c1adc4372d8",
+          "path": "packages/director/package.json"
+        },
+        {
+          "hash": "a72d242c488c00f26a6b09e517bff8f07202bcd84a95222f4ff2ddd222ccca6b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/director/package.json",
+              "purl": "pkg:npm/zod"
+            }
+          ],
+          "path": "packages/director/schema.js"
+        },
+        {
+          "exports": [
+            "suspendedPose"
+          ],
+          "hash": "d8266b71b10443f21dd5fc5b332a40789f6290950235f1cb6993970a6c94ec2c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/director/package.json",
+              "purl": "pkg:npm/zod"
+            }
+          ],
+          "path": "packages/director/suspension.js"
+        },
+        {
+          "exports": [
+            "bakeWind",
+            "windSample"
+          ],
+          "failurePaths": [
+            {
+              "in": "bakeWind",
+              "kind": "throw",
+              "line": 43
+            },
+            {
+              "in": "windSample",
+              "kind": "throw",
+              "line": 80
+            },
+            {
+              "in": "windSample",
+              "kind": "throw",
+              "line": 82
+            }
+          ],
+          "hash": "5ddec180cb1adf86e3803b4c0c27d46dd25591a11f21d34a783210bccc511ffe",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/director/schema.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/director/package.json",
+              "purl": "pkg:npm/zod"
+            }
+          ],
+          "path": "packages/director/wind.js"
+        }
+      ],
+      "globs": [
+        "packages/director/**"
+      ],
+      "importConfidence": "full",
+      "name": "director",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 1,
+          "where": [
+            "caller"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 1,
+      "role": "code",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 5,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "a6302142977822a1a9f8851161c7991b367fb801a4a8ae91e68aabcb3e1d9520",
+          "path": "docs/host-clock.md"
+        },
+        {
+          "hash": "45795da0735a6b5e70c442308abb5a85410241574710a673690faed9f6ee469c",
+          "path": "docs/last-post.png"
+        },
+        {
+          "hash": "f48b20c2108562aedbed9fccaa794c00d8be2301591a6a58b02ab6c5733b26e5",
+          "path": "docs/mark.png"
+        },
+        {
+          "hash": "86a8c2e3915477a3172e82f670c2004f093b963593e3ddcebd79d8801a215940",
+          "path": "docs/resonance.md"
+        }
+      ],
+      "globs": [
+        "docs/**"
+      ],
+      "importConfidence": "full",
+      "name": "docs",
+      "origin": "authored",
+      "role": "data",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "landing"
+          ],
+          "hash": "7c8e9b89cf7972f209ca348941d80c851ba854e4c48b213fd8561638f9b64bd6",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "createTestEngine"
+                }
+              ],
+              "purl": "pkg:npm/%40ai-rpg-engine/core",
+              "specifier": "@ai-rpg-engine/core",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "createCognitionCore"
+                },
+                {
+                  "name": "getCognition"
+                },
+                {
+                  "name": "addMemory"
+                },
+                {
+                  "name": "HEAT_KEY"
+                },
+                {
+                  "name": "HEAT_ESCALATION_THRESHOLD"
+                }
+              ],
+              "purl": "pkg:npm/%40ai-rpg-engine/modules",
+              "specifier": "@ai-rpg-engine/modules",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "fromEngine"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/ai-rpg",
+              "specifier": "@living-scenes/ai-rpg",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/ai-rpg/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40ai-rpg-engine/core"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40ai-rpg-engine/modules"
+            },
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/ai-rpg"
+            }
+          ],
+          "path": "examples/engine.js"
+        },
+        {
+          "hash": "c8675a5f39ecd13bd021d0340799a6852d376a86dade4403a976d89a6ed561c3",
+          "path": "examples/lamp.json"
+        },
+        {
+          "hash": "c34bd6499713bb183835457afe290d6f044c776e742e26839b4cd5021f1132cd",
+          "path": "examples/landing.json"
+        },
+        {
+          "hash": "6f0e2c9deb4e1f755744f5e6af6872ffafa267cd0d8437b038af7c1c44ef66e5",
+          "path": "examples/outer-harbor.json"
+        },
+        {
+          "hash": "855aea124f8b8d272553ca89e6998f4cb3b90c2e8589d622ca5da1694ac6a64d",
+          "path": "examples/outer-visit.json"
+        },
+        {
+          "hash": "5b255b8493d3dd72eb817f6df8773eb1e5209234d94b0b254209261312f6684e",
+          "path": "examples/rehearsal.html"
+        },
+        {
+          "exports": [
+            "render",
+            "scenarios"
+          ],
+          "hash": "2b42ea1a94ed8f9ee0c38deff8c1904d3dffb9ebcced5cfd8e830ea5998b6d27",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "fromEngine"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/ai-rpg",
+              "specifier": "@living-scenes/ai-rpg",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "sample"
+                },
+                {
+                  "name": "focus"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "HEAT_WAKE_THRESHOLD"
+                },
+                {
+                  "name": "HEAT_ESCALATION_THRESHOLD"
+                }
+              ],
+              "purl": "pkg:npm/%40ai-rpg-engine/modules",
+              "specifier": "@ai-rpg-engine/modules",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "examples/engine.js",
+            "packages/ai-rpg/index.js",
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40ai-rpg-engine/modules"
+            },
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/ai-rpg"
+            },
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/director"
+            }
+          ],
+          "path": "examples/rehearse.js"
+        },
+        {
+          "hash": "c20af12b93d0b1c27336f07a3568aaa35d091d1b9ee5193375fe8aabd95100bc",
+          "path": "examples/ridge.json"
+        },
+        {
+          "hash": "ac1f492554319a7624f88fed8f443477eb17006edd3aaa534232886d0c60139f",
+          "path": "examples/tick.json"
+        },
+        {
+          "hash": "f15879285ece564af1111b45954e6c589b51c16b3000d8799c08a2103106525e",
+          "path": "examples/visit.json"
+        }
+      ],
+      "globs": [
+        "examples/**"
+      ],
+      "importConfidence": "full",
+      "name": "examples",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 0,
+          "where": [
+            "caller"
+          ],
+          "writes": 1
+        }
+      ],
+      "outsideWrites": 1,
+      "role": "code",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 3,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 5,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "godot/sounding_house/main.tscn"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "arr",
+            "binding",
+            "capture",
+            "pose"
+          ],
+          "hash": "397fe6460fec24a0f58b0605a2eb790be3e1139c4b5da7dc0e0e8db22ba314d8",
+          "path": "godot/addons/living_scenes/mesh_binding.gd"
+        },
+        {
+          "exports": [
+            "covers",
+            "end",
+            "ids",
+            "mount",
+            "offset",
+            "pose",
+            "start"
+          ],
+          "hash": "e598ae371aad8e17c12a5325c1c71ce59567321f0a461e97160fdf3f32756a28",
+          "path": "godot/addons/living_scenes/motion.gd"
+        },
+        {
+          "exports": [
+            "advance",
+            "cancel",
+            "seek",
+            "start"
+          ],
+          "hash": "3ba93d8bd3bfc5cc654007a4cd3c80965720ca743616d15e5d92451c87868c03",
+          "path": "godot/addons/living_scenes/resonance.gd"
+        },
+        {
+          "exports": [
+            "advance",
+            "focus_at",
+            "mount",
+            "request",
+            "seek",
+            "unmount"
+          ],
+          "hash": "b92882fdd80442bfb55b43b3d271dc10e8de56a54ab1463d7d52db243b7243fc",
+          "path": "godot/addons/living_scenes/stage.gd"
+        },
+        {
+          "exports": [
+            "mount",
+            "return_delay",
+            "sample"
+          ],
+          "hash": "7434d8754fde540c06eebcd4cb2e62c76b02a94b27a6ce60f194bc8f75d12fe2",
+          "path": "godot/addons/living_scenes/suspension.gd"
+        },
+        {
+          "exports": [
+            "advance",
+            "delay_for",
+            "direction",
+            "mount",
+            "pennant",
+            "play_start",
+            "position_of",
+            "sample",
+            "seek"
+          ],
+          "hash": "073e97b964636ee64444fa949917137ded0e1e29dfa829a1709c454a64da1f84",
+          "path": "godot/addons/living_scenes/wind.gd"
+        },
+        {
+          "hash": "c166e04e3af07bdf741d3376f5499e8794af6dbe1c463a6ca7a057463ef7e25d",
+          "path": "godot/finish/CREDITS.md"
+        },
+        {
+          "hash": "116a95fdd891c90f7ba9882a153ef859c8aaf4b69609ff168fb39c80c726233c",
+          "path": "godot/finish/bronze.png"
+        },
+        {
+          "hash": "9373d6e55bd2888217db5aeaf24e798589807eb9dbac55f18f4685cb09b54094",
+          "path": "godot/finish/grain.gdshaderinc"
+        },
+        {
+          "hash": "f2155ef2ce78d28fd32c1676d72ccf2c733b4cb56a1e39de91659a31ed53906c",
+          "path": "godot/finish/iron.png"
+        },
+        {
+          "hash": "8d3428037a7a6f79e7ac5ce9416732f69f2fd4b7e4fb9e11654a950bd005b8d8",
+          "path": "godot/finish/manifest.json"
+        },
+        {
+          "hash": "bb54cded8ac2f7d31d330062d812420940371f93fa49cde2ad825cb57fe43b48",
+          "path": "godot/finish/slate.png"
+        },
+        {
+          "exports": [
+            "apply",
+            "sheet"
+          ],
+          "hash": "e201b1c3e29b1269f5feb02edc346c4a53e6895243c614459345ef25e212367a",
+          "path": "godot/finish/surface.gd"
+        },
+        {
+          "hash": "546da7fbd9e7ddea0343943afd6a1bd79682523bb866b93d4a71ce0c1329cc07",
+          "path": "godot/finish/wood.png"
+        },
+        {
+          "exports": [
+            "backdrop",
+            "draw_lamp",
+            "patina"
+          ],
+          "hash": "0b4cfa62966c93802b2631c9ccc18c31dc74742a9e64fbf1d05f70073b350d5e",
+          "importsFiles": [
+            "godot/addons/living_scenes/stage.gd",
+            "godot/finish/surface.gd"
+          ],
+          "path": "godot/lamp.gd"
+        },
+        {
+          "hash": "3a2e717cbabae32b8d84e26396926b167b107c0285a7d1cb1fe8c75f432d170e",
+          "path": "godot/lamp.json"
+        },
+        {
+          "hash": "6cbe1ee6e51ffaec5012c5c474461c78b08cd8a27a8a55761e946f961ac0f5cb",
+          "importsFiles": [
+            "godot/lamp.gd"
+          ],
+          "path": "godot/lamp.tscn"
+        },
+        {
+          "hash": "e00a7d04c3a0470f840fbbadee9928ef56fd626568730df875bf4589278f5608",
+          "path": "godot/landing.json"
+        },
+        {
+          "hash": "6405a41cb5082ecf0c40701a4c62b6ceddbd57113642f67db6fa5d92441b3cc2",
+          "path": "godot/last_post/README.md"
+        },
+        {
+          "hash": "55b6e324421f22d7c5fd4d7f364d624a32dcf945e32f94913562dadc60b26757",
+          "path": "godot/last_post/blades.gdshader"
+        },
+        {
+          "exports": [
+            "begin",
+            "box",
+            "commit",
+            "line",
+            "pick",
+            "quad",
+            "rock",
+            "rod",
+            "tint",
+            "tri"
+          ],
+          "hash": "7b410e4d117acc069402f621c85caa5096dd440849d6fff663235e37875a6240",
+          "path": "godot/last_post/build.gd"
+        },
+        {
+          "hash": "344be22ae1b2fe0cded615ca11233932994c8e0a388175c06def8460289d95c2",
+          "path": "godot/last_post/clouds.gdshader"
+        },
+        {
+          "hash": "30c85a1463b59076b1dd834a788a45a0321e5e26dc13f37c448b48c95b1ec5d2",
+          "path": "godot/last_post/distance.gdshader"
+        },
+        {
+          "exports": [
+            "collar",
+            "compass",
+            "finish_station",
+            "foundation",
+            "mast",
+            "pier",
+            "wood"
+          ],
+          "hash": "9c826d60cb84c7510c6797afb37e284d484a01cc54c4fa779cc63ba28dc3f7a0",
+          "importOrder": [
+            "godot/last_post/build.gd",
+            "godot/finish/surface.gd"
+          ],
+          "importsFiles": [
+            "godot/finish/surface.gd",
+            "godot/last_post/build.gd"
+          ],
+          "path": "godot/last_post/fixtures.gd"
+        },
+        {
+          "exports": [
+            "build",
+            "sample"
+          ],
+          "hash": "da1d211b46b835e2886e66f417267b66b44a1458ea3d4f436bb708f93f80311f",
+          "path": "godot/last_post/grass.gd"
+        },
+        {
+          "exports": [
+            "check",
+            "comparison",
+            "jump",
+            "render_pose",
+            "stills",
+            "verify",
+            "view"
+          ],
+          "hash": "b768c482aa315d71ac546609673cdf2d96dac23db5f42a9851dff6910fa78e8b",
+          "importOrder": [
+            "godot/addons/living_scenes/wind.gd",
+            "godot/last_post/fixtures.gd",
+            "godot/last_post/range.gd",
+            "godot/last_post/panel.gd",
+            "godot/last_post/signal.gd",
+            "godot/last_post/grass.gd"
+          ],
+          "importsFiles": [
+            "godot/addons/living_scenes/wind.gd",
+            "godot/last_post/fixtures.gd",
+            "godot/last_post/grass.gd",
+            "godot/last_post/panel.gd",
+            "godot/last_post/range.gd",
+            "godot/last_post/signal.gd"
+          ],
+          "path": "godot/last_post/main.gd"
+        },
+        {
+          "hash": "83d61ff589ebab016f0bd0c6134a77d28562b412e9051157b1c184acd66f6e4a",
+          "importsFiles": [
+            "godot/last_post/main.gd"
+          ],
+          "path": "godot/last_post/main.tscn"
+        },
+        {
+          "exports": [
+            "init",
+            "text"
+          ],
+          "hash": "45788616a1d9c5dac37da58deeb6904029dd9080dd0d9450ec06e5b787ca074a",
+          "path": "godot/last_post/panel.gd"
+        },
+        {
+          "exports": [
+            "firs",
+            "line_height",
+            "make"
+          ],
+          "hash": "444ad945b1a846a58f5aba293db43629f5188b2bf52233be17ca51b2fcdf25ce",
+          "importsFiles": [
+            "godot/last_post/build.gd"
+          ],
+          "path": "godot/last_post/range.gd"
+        },
+        {
+          "exports": [
+            "build",
+            "corner",
+            "sample"
+          ],
+          "hash": "4ce7ba7a89e0354c4d0f0eb2dc29c30c08188d77ef519e51f0c3aa4db83ad35f",
+          "path": "godot/last_post/signal.gd"
+        },
+        {
+          "hash": "7799a7e4640b275996c3a3a91520c5d217bc1d9d96ee2e151f6062fe59e1b03a",
+          "path": "godot/last_post/sky.gdshader"
+        },
+        {
+          "hash": "836376799ef63ee148c609fc5ce17f7c3d8c4679cd08f4ff3be6fc9f5b68fc71",
+          "path": "godot/last_post/timber.gdshader"
+        },
+        {
+          "hash": "ab7f16e52e2cfd1d716a5b08343c6648749ca16f9928bc70cb77d9f300d28f36",
+          "path": "godot/last_post/weave.gdshader"
+        },
+        {
+          "hash": "87db78e61b82799bf00faa1160d0c88f5db3c0821b0cea7c57825ec7c5a3b0ab",
+          "path": "godot/project.godot"
+        },
+        {
+          "hash": "24ebf4fa0f40e1e8c088d0394efd8c0b840c275003f93ed43457767beb653d39",
+          "path": "godot/ridge.json"
+        },
+        {
+          "hash": "29dfd7d5432ffe1a7e8052b1694351828fe4e3da8fb00152c746e9d77d0410ea",
+          "path": "godot/sounding_house/README.md"
+        },
+        {
+          "exports": [
+            "advance",
+            "build",
+            "dispatch",
+            "emitter",
+            "follow",
+            "grain",
+            "halt",
+            "hearth",
+            "mode",
+            "pause",
+            "reflection",
+            "silence",
+            "struck",
+            "wave",
+            "winch"
+          ],
+          "hash": "54379a21f26d94c3b28c34d07ecb74206396300465effa912d346f360d4db65a",
+          "importsFiles": [
+            "godot/addons/living_scenes/resonance.gd"
+          ],
+          "path": "godot/sounding_house/acoustics.gd"
+        },
+        {
+          "exports": [
+            "make",
+            "rail",
+            "sample"
+          ],
+          "hash": "065bd18440e19da5128217f2a6762d0113447d493d743b8eb6a2fc721b68ad4c",
+          "importOrder": [
+            "godot/sounding_house/forge.gd",
+            "godot/addons/living_scenes/suspension.gd"
+          ],
+          "importsFiles": [
+            "godot/addons/living_scenes/suspension.gd",
+            "godot/sounding_house/forge.gd"
+          ],
+          "path": "godot/sounding_house/bell.gd"
+        },
+        {
+          "exports": [
+            "beam",
+            "cast_to",
+            "chain",
+            "collar",
+            "glow",
+            "hoop",
+            "lamp",
+            "pivot",
+            "point",
+            "rim",
+            "tick"
+          ],
+          "hash": "c4b0f3284480d91fd07ae0a526ef3aaf6bda5ed0a041382672ffe729bae521a8",
+          "importOrder": [
+            "godot/last_post/build.gd",
+            "godot/finish/surface.gd"
+          ],
+          "importsFiles": [
+            "godot/finish/surface.gd",
+            "godot/last_post/build.gd"
+          ],
+          "path": "godot/sounding_house/forge.gd"
+        },
+        {
+          "hash": "46fb55646c36b5feb964b221e3aeded8c09c2820c4c332676387fbe8b3c41456",
+          "path": "godot/sounding_house/glow.gdshader"
+        },
+        {
+          "exports": [
+            "arch",
+            "bench",
+            "deck",
+            "gallery",
+            "make",
+            "pit",
+            "press",
+            "reverse_wall",
+            "structure"
+          ],
+          "hash": "15ad4cdee5927e1f9320023e2a40a1ccc5fa827fc8e1f0356432bc9484625922",
+          "importsFiles": [
+            "godot/sounding_house/forge.gd"
+          ],
+          "path": "godot/sounding_house/hall.gd"
+        },
+        {
+          "entry": "_ready",
+          "entryRule": 1,
+          "exports": [
+            "advance",
+            "camera",
+            "choose",
+            "display",
+            "expect",
+            "film",
+            "jump",
+            "key",
+            "leave",
+            "sightline",
+            "stills",
+            "toggle",
+            "verify",
+            "view"
+          ],
+          "hash": "9de0f3eb7bb0f08aba269df14e3410c4d5ec87ad5e527d7a7deb9ea0ea56e32d",
+          "importOrder": [
+            "godot/sounding_house/hall.gd",
+            "godot/sounding_house/bell.gd",
+            "godot/sounding_house/acoustics.gd",
+            "godot/sounding_house/plate.gd"
+          ],
+          "importsFiles": [
+            "godot/sounding_house/acoustics.gd",
+            "godot/sounding_house/bell.gd",
+            "godot/sounding_house/hall.gd",
+            "godot/sounding_house/plate.gd"
+          ],
+          "path": "godot/sounding_house/main.gd",
+          "sequences": []
+        },
+        {
+          "hash": "c223f2cc038a9963244295e1efd39318d2995b61d5303d4b2db96e278d06dc2a",
+          "importsFiles": [
+            "godot/sounding_house/main.gd"
+          ],
+          "path": "godot/sounding_house/main.tscn"
+        },
+        {
+          "exports": [
+            "button",
+            "hit",
+            "init",
+            "label"
+          ],
+          "hash": "080ba8974fd485941e9bd1ab6730424712e610276e90de4d464cf788c363a738",
+          "path": "godot/sounding_house/plate.gd"
+        },
+        {
+          "hash": "c5b941f7c0cc2e6ae598596d2e2412d8e2ae67de662aae4627cac714d88eca4f",
+          "path": "godot/sounding_house/rig.json"
+        },
+        {
+          "hash": "94dd493b6968157bb80de534148d6859791e176ed9335518918542270540e825",
+          "path": "godot/sounding_house/wash.gdshader"
+        },
+        {
+          "exports": [
+            "check",
+            "exercise",
+            "test_bind",
+            "test_host_clock",
+            "test_motion",
+            "test_nested_pivots",
+            "test_rejected_room",
+            "test_spatial"
+          ],
+          "hash": "f92c40bcf826368d68e10833122f38e8924011d84ad05fd27f2662bb9cc66c24",
+          "importOrder": [
+            "godot/addons/living_scenes/stage.gd",
+            "godot/addons/living_scenes/motion.gd",
+            "godot/addons/living_scenes/mesh_binding.gd"
+          ],
+          "importsFiles": [
+            "godot/addons/living_scenes/mesh_binding.gd",
+            "godot/addons/living_scenes/motion.gd",
+            "godot/addons/living_scenes/stage.gd"
+          ],
+          "path": "godot/verify.gd"
+        },
+        {
+          "exports": [
+            "expect"
+          ],
+          "hash": "02aa1899513e6bdaa21f5374c6dac041c7f3a152e30b92a2405b0ec4f083e275",
+          "importsFiles": [
+            "godot/addons/living_scenes/resonance.gd"
+          ],
+          "path": "godot/verify_resonance.gd"
+        },
+        {
+          "exports": [
+            "expect"
+          ],
+          "hash": "980bf06b8add75d0184e4607c0f9ff565e9c64b6493d56931c8dbb941e33ad89",
+          "importsFiles": [
+            "godot/addons/living_scenes/wind.gd"
+          ],
+          "path": "godot/verify_wind.gd"
+        }
+      ],
+      "globs": [
+        "godot/**"
+      ],
+      "importConfidence": "full",
+      "name": "godot",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "674407c1d7279b69ff614eaab4dbd1259796574d219dd44ca1b0a8ac7a97f056",
+          "path": ".gitattributes"
+        },
+        {
+          "hash": "c1899f6ae0e1a200ab67d70a01209958fa0204852472c1f851dbec682bd0e2ee",
+          "path": ".gitignore"
+        },
+        {
+          "hash": "8cbc983176c14f1167bdfdbc2408effc1e6e23d55523ebdd064313aa1b03aae6",
+          "path": "ART.md"
+        },
+        {
+          "hash": "7ff0c5b6ee8d8080cc478c0f273b59d99c84f62768720f345e9de482a785af16",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "e10a7935ae020ca951dc131853c0d607b45d33a1de1900565ae20fa88170e520",
+          "path": "HANDBOOK.md"
+        },
+        {
+          "hash": "464ef434f6f405964700a988054233fd469128c631e60c8568fea316a8f5782f",
+          "path": "LICENSE"
+        },
+        {
+          "hash": "4979ea39539887b81171d90d88f06819cd1aca3666c31beb4f509e5089d508ca",
+          "path": "README.es.md"
+        },
+        {
+          "hash": "327d42ce93ed6d766487f550efc1444dfe5c9bc1e7a72ff1d83fa4cc12fcb5f9",
+          "path": "README.fr.md"
+        },
+        {
+          "hash": "6c4d023e5a62358e310de13c439c81b0632c44aab861be18354319a0cdc47b98",
+          "path": "README.hi.md"
+        },
+        {
+          "hash": "545336eebc42f46d41bc5ba82dcd2c93e56ea75e9b86f7cbb704129c5927c44a",
+          "path": "README.it.md"
+        },
+        {
+          "hash": "665b7abf856f1ff9815848bf5c7471e5abdae41c8e3b8d66d3269a2406e32895",
+          "path": "README.ja.md"
+        },
+        {
+          "hash": "9c7518de384ff61f053f100f6eb81a9f1eb092ed78e3901229a8d2f9f314d222",
+          "path": "README.md"
+        },
+        {
+          "hash": "e359a2a152875bf5237e58a3988a7787228f8f25b7d63dd8e6b365d753cbcce7",
+          "path": "README.pt-BR.md"
+        },
+        {
+          "hash": "0ee7e78bba0a795483a61ffbcf56fa2aab0ad797db67fa85c84edfb4bd8653c8",
+          "path": "README.zh.md"
+        },
+        {
+          "hash": "a1161bd9e300b3a3e4674e5b95c294db1b6fc507de500bc2540a5016e1971f0e",
+          "path": "SCORECARD.md"
+        },
+        {
+          "hash": "6539a02ac8bb25aaf00c208b3a5845a256d442b5f4133bc1c4782c3dc49afa0e",
+          "path": "SECURITY.md"
+        },
+        {
+          "hash": "391e04a8d2e9d273ff1517969d3f916a3f3d058dd3880203563bd62acf8e76b8",
+          "path": "SHIP_GATE.md"
+        },
+        {
+          "hash": "2a4cab8c63d14a7905052b277de69e5bec57643e69443219a346b3e8cb573f05",
+          "path": "package-lock.json"
+        },
+        {
+          "hash": "504b47b21eabbb8db5897da3e2bb8412163eeff1dc7b356b7fee0333bf6233df",
+          "path": "package.json"
+        },
+        {
+          "hash": "96c7d74f66ded6938744adeaa86cf5b8dd1a97e3c2054f6aea67f38b83b23b31",
+          "path": "verify.sh"
+        }
+      ],
+      "globs": [
+        "*"
+      ],
+      "importConfidence": "full",
+      "name": "root",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 1,
+      "testedByScript": true,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 3,
+      "dynamicSpawns": 11,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 1,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "1e5d5003ffc92cf259af0090e4654967f7218aca32a8f076ecfe209e10c5f8cd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "bakeWind"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/director"
+            }
+          ],
+          "path": "scripts/bake-ridge.js"
+        },
+        {
+          "hash": "c03a84fdeb2c4d3ff63d74e37c3694cb02a5b7a52d369cb930adf8d34169a3bd",
+          "path": "scripts/build.js"
+        },
+        {
+          "failurePaths": [
+            {
+              "kind": "catch",
+              "line": 42
+            },
+            {
+              "kind": "throw",
+              "line": 45
+            }
+          ],
+          "hash": "1032511387765af6ab9830e3a757b7923fdff60c78e547aa271b0320d3a47c84",
+          "importsFiles": [
+            "scripts/verified-archive.mjs"
+          ],
+          "path": "scripts/check-artifact.mjs"
+        },
+        {
+          "entry": "run",
+          "entryRule": 1,
+          "hash": "c39d9e688afb2af6c4bd99ab1452b21fefbfdd96875faa879b2c33eff10ef7a4",
+          "path": "scripts/smoke.mjs",
+          "sequences": []
+        },
+        {
+          "exports": [
+            "verifiedArchive"
+          ],
+          "failurePaths": [
+            {
+              "in": "verifiedArchive",
+              "kind": "throw",
+              "line": 8
+            },
+            {
+              "in": "verifiedArchive",
+              "kind": "throw",
+              "line": 12
+            },
+            {
+              "in": "verifiedArchive",
+              "kind": "throw",
+              "line": 15
+            }
+          ],
+          "hash": "ae08bcf6e2ad4cdab585f59955dc831ad1343c83751ba26909dd2d50fe403a9a",
+          "path": "scripts/verified-archive.mjs"
+        },
+        {
+          "failurePaths": [
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 12
+            }
+          ],
+          "hash": "6789cfd48f4e7bf1b93c7292c2f533397021b61b6c06735cf6767b7a692d528d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "suspendedPose"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/director"
+            }
+          ],
+          "path": "scripts/verify-foundry.js"
+        },
+        {
+          "failurePaths": [
+            {
+              "kind": "throw",
+              "line": 12
+            }
+          ],
+          "hash": "ad9ffe464239f639b8c17e92ba5729b65013e258f64228afc3e3378530e3b827",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "sample"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/director"
+            }
+          ],
+          "path": "scripts/verify-godot.js"
+        },
+        {
+          "failurePaths": [
+            {
+              "kind": "throw",
+              "line": 12
+            },
+            {
+              "kind": "throw",
+              "line": 26
+            }
+          ],
+          "hash": "efa301d0496f6d26f8b8a179ecb42284c69e64186ebcd41a40487995a8a5a6fb",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "bakeWind"
+                },
+                {
+                  "name": "windSample"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/director"
+            }
+          ],
+          "path": "scripts/verify-wind.js"
+        }
+      ],
+      "globs": [
+        "scripts/**"
+      ],
+      "importConfidence": "full",
+      "name": "scripts",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 0,
+          "where": [
+            "caller"
+          ],
+          "writes": 1
+        },
+        {
+          "reads": 5,
+          "where": [
+            "temp"
+          ],
+          "writes": 2
+        }
+      ],
+      "outsideReads": 5,
+      "outsideWrites": 3,
+      "role": "code",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "ff7048e7a586d00839a7cc8ad80ad4719c5c5d30862036b9685075b0b4be604a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
+          "path": "site/astro.config.mjs"
+        },
+        {
+          "hash": "ddf6a9ca6397cf4e76678d92f8baa9110d1c0510aeebbdf0a059c19f9f5b595b",
+          "path": "site/package-lock.json"
+        },
+        {
+          "hash": "f09e4fa7f77e42d63f025ce73afcbd0dd99186129b5542ae74da188c7974d187",
+          "path": "site/package.json"
+        },
+        {
+          "hash": "8d1f284bf621c9c6c66262e5313b0cc6e0111e1b2c4fd59d39072cc304d07ad5",
+          "path": "site/public/favicon.svg"
+        },
+        {
+          "hash": "6426bebb96dfd0b9d689a70f185f6917db29167cc3c1ad63d5fdb66c86efaa1a",
+          "path": "site/public/media/hall.png"
+        },
+        {
+          "hash": "84f2ed03369e7d37e92d62673c9f7a376d7b4a1988a4ba84390c363dcdbb7595",
+          "path": "site/public/media/icon.png"
+        },
+        {
+          "hash": "4340af6a495a25d82258bc12020599403f5ab96c6e223b97470acbd5acab8f56",
+          "path": "site/public/media/lamp.png"
+        },
+        {
+          "hash": "84c631ec4878284f3fc6c1e48ca7e11eb024d7b22f9c4bbc8b8661e55deed3a4",
+          "path": "site/public/media/simultaneous.mp4"
+        },
+        {
+          "hash": "a6b6d51f29c4ba1a562e09bfaccdff9669cc3dbb0b0da5549d09fbe562e74aeb",
+          "path": "site/public/media/simultaneous.png"
+        },
+        {
+          "hash": "8683d7cb0ad166ac7cc1e9a07a9c6153eb39b52177e33433be765aea790e2987",
+          "path": "site/public/media/simultaneous.webm"
+        },
+        {
+          "hash": "8a9582d1fc7e7d90ef602deaaf4fc73f60851fa5cb68125e0d6098bfdfae4221",
+          "path": "site/public/media/travel.mp4"
+        },
+        {
+          "hash": "45795da0735a6b5e70c442308abb5a85410241574710a673690faed9f6ee469c",
+          "path": "site/public/media/travel.png"
+        },
+        {
+          "hash": "d7b5c6d2f290e7d55fa2168df55f994a315f69a7fc0eafcb1678f93e66b15373",
+          "path": "site/public/media/travel.webm"
+        },
+        {
+          "hash": "f48b20c2108562aedbed9fccaa794c00d8be2301591a6a58b02ab6c5733b26e5",
+          "path": "site/src/assets/logo.png"
+        },
+        {
+          "hash": "c99fcb2deb18aefc10f5dea9998860b9647d00f8664789de57856de4b98a22b7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/MarkdownContent.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "wrapAccessibleTablesHtml"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/accessible-tables",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/components/MarkdownContent.astro"
+        },
+        {
+          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
+        },
+        {
+          "constantOnly": true,
+          "hash": "4bf1693343e151500b8d8d89ca11ececfc2d765ff643a3e051fe9352cab5e2e0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                },
+                {
+                  "name": "i18nLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                },
+                {
+                  "name": "i18nSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/content.config.ts"
+        },
+        {
+          "hash": "56616813f1f64a0b286cf9ef20a26b017813ea7dbef310a1b216a4a657f46023",
+          "path": "site/src/content/docs/handbook/getting-started.md"
+        },
+        {
+          "hash": "594a8b7851b11cc8399784155cdfb59f9c7a6bb48a3801d467f5cd7cb42b940a",
+          "path": "site/src/content/docs/handbook/index.md"
+        },
+        {
+          "hash": "a016a6d046c393e23332a559a5ab1cfcf7b9e80abe30eb30f0c9101628a52e24",
+          "path": "site/src/content/docs/handbook/reference.md"
+        },
+        {
+          "hash": "1d99e7508813eb2eeb235e2c69964af151f3efebf8a5dfb47dbd2250ae5f53ad",
+          "path": "site/src/content/i18n/en.json"
+        },
+        {
+          "hash": "f0832c912c37064ddeaa04effa192117c7cbad56fc2e7a895dc7cb740d380868",
+          "importOrder": [
+            "site/src/styles/showcase.css",
+            "site/src/site-config.ts"
+          ],
+          "importsFiles": [
+            "site/src/site-config.ts",
+            "site/src/styles/showcase.css"
+          ],
+          "path": "site/src/pages/index.astro"
+        },
+        {
+          "constantOnly": true,
+          "hash": "b176c7865dc95b6cf4bc16a2f446e87ffb3df8a9e7cf9dbd2c7af1e078bc6085",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/site-config.ts"
+        },
+        {
+          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "path": "site/src/styles/global.css"
+        },
+        {
+          "hash": "554fbcea86bd38e113bda3327988a833f637398201856b1faebdf5942059d3be",
+          "path": "site/src/styles/showcase.css"
+        },
+        {
+          "hash": "4836cccbbd4ab87dfe5ebc1edbf407f7cd4147febcc8936a6dd95ddfce5a500f",
+          "path": "site/src/styles/starlight-custom.css"
+        },
+        {
+          "hash": "b5b0a5b04a14cddd7713c5e1c82e86c79c17c2f86b170e26e9b170b3d5e01cd9",
+          "path": "site/tsconfig.json"
+        }
+      ],
+      "globs": [
+        "site/**"
+      ],
+      "importConfidence": "full",
+      "name": "site",
+      "origin": "authored",
+      "role": "site",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 1,
+      "dynamicSpawnsInTests": 1,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "98cb1e943e8aa5f22405824813f0ae555cd59b9c265b5d6fca1577bed56f7462",
+          "importsFiles": [
+            "examples/engine.js"
+          ],
+          "path": "test/cli.test.js",
+          "spawns": [
+            "packages/cli/main.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "8179d378d9ecf0ed21a84c715847145a69069f2962f4f1e38d85f8bfb13627dd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "direct"
+                },
+                {
+                  "name": "Scene"
+                },
+                {
+                  "name": "focus"
+                },
+                {
+                  "name": "sample"
+                },
+                {
+                  "name": "auditRoom"
+                },
+                {
+                  "name": "forgeLayers"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "fromEngine"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/ai-rpg",
+              "specifier": "@living-scenes/ai-rpg",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "HEAT_WAKE_THRESHOLD"
+                },
+                {
+                  "name": "HEAT_ESCALATION_THRESHOLD"
+                },
+                {
+                  "name": "HEAT_KEY"
+                },
+                {
+                  "name": "getCognition"
+                },
+                {
+                  "name": "addMemory"
+                },
+                {
+                  "name": "deriveNpcRelationshipPure"
+                },
+                {
+                  "name": "runWorldTick"
+                }
+              ],
+              "purl": "pkg:npm/%40ai-rpg-engine/modules",
+              "specifier": "@ai-rpg-engine/modules",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/director/index.js",
+            "packages/ai-rpg/index.js",
+            "examples/engine.js"
+          ],
+          "importsFiles": [
+            "examples/engine.js",
+            "packages/ai-rpg/index.js",
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40ai-rpg-engine/modules"
+            },
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/ai-rpg"
+            },
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/director"
+            }
+          ],
+          "path": "test/director.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "4d6d508921fa9f9668fb10cd429da8bc942e711ff8bc1e96bee9b06a2c1d292b",
+          "names": [
+            "godot/lamp.gd"
+          ],
+          "path": "test/finish.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "09d7baca725faaffec749eef66de114bf8c85eb369fb25754416cfca4b026692",
+          "names": [
+            "packages/cli/main.js"
+          ],
+          "path": "test/portable.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "9a2a4b6c5855f1084fbbdb5903b37e46918dda5130c9056946de0109975681af",
+          "importsFiles": [
+            "examples/rehearse.js"
+          ],
+          "path": "test/rehearse.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "686e77cf7264aae01b274113e8a7c90924390629847edaf2534025f476119394",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "suspendedPose"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/director"
+            }
+          ],
+          "path": "test/suspension.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "c09554f6c5d08dd2c6e0f51082d90e708a3429e9613dfaa151c8461dfc66b3fc",
+          "importsFiles": [
+            "scripts/verified-archive.mjs"
+          ],
+          "path": "test/verified-archive.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "82bfb38a07a35c768d1b59e11e80f68790d88f61c854c17882e81692fad6464a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "bakeWind"
+                },
+                {
+                  "name": "windSample"
+                }
+              ],
+              "purl": "pkg:npm/%40living-scenes/director",
+              "specifier": "@living-scenes/director",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/director/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40living-scenes/director"
+            }
+          ],
+          "path": "test/wind.test.js",
+          "testFramework": "node --test"
+        }
+      ],
+      "globs": [
+        "test/**"
+      ],
+      "importConfidence": "full",
+      "name": "test",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "b1e56e1ab7c80c682f0427eb5429b7c9198ea0e717bae6f1079989b712e6406e",
+          "path": "tools/SCENE-MOTION.md"
+        },
+        {
+          "exports": [
+            "anchors",
+            "bake",
+            "camera",
+            "digest",
+            "fit_points",
+            "main",
+            "measure",
+            "observations",
+            "project",
+            "project_controls",
+            "rotation",
+            "solve",
+            "track",
+            "within",
+            "world"
+          ],
+          "failurePaths": [
+            {
+              "in": "project_controls",
+              "kind": "raise",
+              "line": 122
+            },
+            {
+              "in": "project_controls",
+              "kind": "raise",
+              "line": 124
+            },
+            {
+              "in": "project_controls",
+              "kind": "raise",
+              "line": 128
+            },
+            {
+              "in": "measure",
+              "kind": "raise",
+              "line": 136
+            },
+            {
+              "in": "measure",
+              "kind": "raise",
+              "line": 144
+            },
+            {
+              "in": "measure",
+              "kind": "raise",
+              "line": 150
+            },
+            {
+              "in": "measure",
+              "kind": "raise",
+              "line": 160
+            },
+            {
+              "in": "observations",
+              "kind": "raise",
+              "line": 168
+            },
+            {
+              "in": "observations",
+              "kind": "raise",
+              "line": 177
+            },
+            {
+              "in": "fit_points",
+              "kind": "raise",
+              "line": 188
+            },
+            {
+              "in": "fit_points",
+              "kind": "raise",
+              "line": 193
+            },
+            {
+              "in": "fit_points",
+              "kind": "raise",
+              "line": 197
+            },
+            {
+              "in": "fit_points",
+              "kind": "raise",
+              "line": 203
+            },
+            {
+              "kind": "raise",
+              "line": 298
+            }
+          ],
+          "hash": "04a665845bb4a36cbfcdcfbc6d84aaa378fa4e2853c26fee4fea8af6719eaf3d",
+          "path": "tools/fit_motion.py"
+        },
+        {
+          "exports": [
+            "example",
+            "run"
+          ],
+          "hash": "04619c587781c06649f08de33d66448752053517432cbecf19480b9c2ea08b56",
+          "importsFiles": [
+            "tools/fit_motion.py"
+          ],
+          "path": "tools/test_fit_motion.py",
+          "pytestStyle": true,
+          "testFramework": "unittest"
+        }
+      ],
+      "globs": [
+        "tools/**"
+      ],
+      "importConfidence": "full",
+      "name": "tools",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 2,
+          "where": [
+            "caller"
+          ],
+          "writes": 3
+        }
+      ],
+      "outsideReads": 2,
+      "outsideWrites": 3,
+      "role": "code",
+      "testedBy": 1,
+      "unresolvedSites": 0
+    }
+  ],
+  "doors": [
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "site",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "4"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "5"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "6"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npx"
+          ],
+          "step": "7"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "8"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/ci.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "verify",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "coverage",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [
+        {
+          "job": "verify",
+          "path": "examples/lamp.json"
+        },
+        {
+          "job": "verify",
+          "path": "examples/tick.json"
+        }
+      ],
+      "name": "Verify",
+      "permissions": [
+        "contents:read",
+        "id-token:write"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 4
+        },
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 7
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 8
+        },
+        {
+          "boundary": "ai-rpg",
+          "depth": 1,
+          "enters": {
+            "file": "packages/ai-rpg/index.js",
+            "from": "test/director.test.js"
+          },
+          "files": 1
+        },
+        {
+          "boundary": "director",
+          "depth": 1,
+          "enters": {
+            "file": "packages/director/index.js",
+            "from": "test/director.test.js"
+          },
+          "files": 4
+        },
+        {
+          "boundary": "examples",
+          "depth": 1,
+          "enters": {
+            "file": "examples/engine.js",
+            "from": "test/cli.test.js"
+          },
+          "files": 2
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "verify",
+          "path": "scripts/build.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
+          "path": "scripts/check-artifact.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
+          "path": "scripts/smoke.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "test/",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 6,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "files": 8,
+          "job": "verify",
+          "runner": "node --test",
+          "step": "5",
+          "through": [
+            "npm run verify",
+            "npm test"
+          ]
+        },
+        {
+          "coverage": true,
+          "files": 8,
+          "job": "verify",
+          "runner": "node --test",
+          "step": "6",
+          "through": [
+            "npm run coverage"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "pull_request"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "untrackedLandings": [
+        "dist/"
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/download-artifact",
+        "actions/setup-node",
+        "actions/upload-artifact",
+        "codecov/codecov-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "site",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "event": "workflow_dispatch",
+            "inputs": {
+              "publish": true
+            }
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "build",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "environment": {
+            "name": "github-pages"
+          },
+          "name": "deploy",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Documentation",
+      "permissions": [
+        "contents:read",
+        "id-token:write",
+        "pages:write"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 7
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "build",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build",
+          "when": {
+            "branches": [
+              "main"
+            ]
+          }
+        },
+        {
+          "directory": true,
+          "job": "build",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build",
+          "when": {
+            "branches": [
+              "main"
+            ]
+          }
+        }
+      ],
+      "runsCount": 2,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/deploy-pages",
+        "actions/setup-node",
+        "actions/upload-pages-artifact"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "git",
+            "node",
+            "test"
+          ],
+          "step": "Check version and exact tag"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npm"
+          ],
+          "step": "4"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npx"
+          ],
+          "step": "5"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npm"
+          ],
+          "step": "6"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "node",
+            "npm"
+          ],
+          "step": "Verify the reviewed archive and publish that file"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/release.yml",
+      "gated": [
+        {
+          "jobs": [
+            "publish"
+          ],
+          "pushes": false,
+          "sends": [
+            "publishesTo:npm",
+            "packages:{\"chosenBy\":\"run\",\"registry\":\"npm\"}"
+          ],
+          "stages": [],
+          "when": {
+            "event": "push",
+            "inputs": {
+              "confirm": true
+            },
+            "tags": true
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "publish",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [
+        {
+          "job": "publish",
+          "path": "examples/lamp.json"
+        },
+        {
+          "job": "publish",
+          "path": "examples/tick.json"
+        },
+        {
+          "job": "publish",
+          "path": "package.json"
+        },
+        {
+          "job": "publish",
+          "path": "scripts/verified-archive.mjs"
+        }
+      ],
+      "name": "Publish",
+      "permissions": [
+        "contents:read",
+        "id-token:write"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 4
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 8
+        },
+        {
+          "boundary": "ai-rpg",
+          "depth": 1,
+          "enters": {
+            "file": "packages/ai-rpg/index.js",
+            "from": "test/director.test.js"
+          },
+          "files": 1
+        },
+        {
+          "boundary": "director",
+          "depth": 1,
+          "enters": {
+            "file": "packages/director/index.js",
+            "from": "test/director.test.js"
+          },
+          "files": 4
+        },
+        {
+          "boundary": "examples",
+          "depth": 1,
+          "enters": {
+            "file": "examples/engine.js",
+            "from": "test/cli.test.js"
+          },
+          "files": 2
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "publish",
+          "path": "scripts/build.js",
+          "runKind": "executes",
+          "when": {
+            "event": "push",
+            "inputs": {
+              "confirm": true
+            },
+            "tags": true
+          }
+        },
+        {
+          "job": "publish",
+          "path": "scripts/check-artifact.mjs",
+          "runKind": "executes",
+          "when": {
+            "event": "push",
+            "inputs": {
+              "confirm": true
+            },
+            "tags": true
+          }
+        },
+        {
+          "job": "publish",
+          "path": "scripts/smoke.mjs",
+          "runKind": "executes",
+          "when": {
+            "event": "push",
+            "inputs": {
+              "confirm": true
+            },
+            "tags": true
+          }
+        },
+        {
+          "directory": true,
+          "job": "publish",
+          "matched": true,
+          "path": "test/",
+          "runKind": "executes",
+          "when": {
+            "event": "push",
+            "inputs": {
+              "confirm": true
+            },
+            "tags": true
+          }
+        }
+      ],
+      "runsCount": 4,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "files": 8,
+          "job": "publish",
+          "runner": "node --test",
+          "step": "4",
+          "through": [
+            "npm run verify",
+            "npm test"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "untrackedLandings": [
+        "dist/"
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "app": "game",
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "godot/project.godot",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "the game",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "godot",
+          "depth": 0,
+          "files": 11
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "godot/sounding_house/main.tscn",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "package.json",
+      "kind": "package",
+      "landings": [],
+      "mentions": [],
+      "name": "@charter-worlds/living-scenes",
+      "permissions": [],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unplaced": "dist/director/index.js",
+      "unpublished": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "package.json",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "living-scenes",
+      "permissions": [],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unplaced": "dist/cli/main.js",
+      "uses": [],
+      "usesWorkflowToken": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "ai-rpg",
+      "kind": "file",
+      "to": "director"
+    },
+    {
+      "from": "cli",
+      "kind": "file",
+      "to": "ai-rpg"
+    },
+    {
+      "from": "cli",
+      "kind": "file",
+      "to": "director"
+    },
+    {
+      "from": "examples",
+      "kind": "file",
+      "to": "ai-rpg"
+    },
+    {
+      "from": "examples",
+      "kind": "file",
+      "to": "director"
+    },
+    {
+      "from": "scripts",
+      "kind": "file",
+      "to": "director"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "kind": "file",
+      "to": "ai-rpg"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "kind": "file",
+      "to": "director"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "kind": "file",
+      "to": "examples"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "kind": "file",
+      "to": "scripts"
+    }
+  ],
+  "engine": "1.29.0",
+  "generatedFrom": {
+    "commit": "90a3e95868f7df42e42b2890f1fabc5e2ad0764f",
+    "tracked": 141
+  },
+  "landings": [
+    {
+      "readers": [
+        {
+          "by": "scripts/smoke.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "ART.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/smoke.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "LICENSE",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/smoke.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "README.md",
+      "writers": []
+    },
+    {
+      "readers": [],
+      "target": "dist",
+      "tracked": false,
+      "writers": [
+        {
+          "by": "scripts/build.js",
+          "confidence": "ast"
+        }
+      ]
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        },
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "test/portable.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "examples/lamp.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/engine.js",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/cli.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "examples/landing.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "examples/rehearse.js",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "examples/rehearsal.html",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/bake-ridge.js",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-wind.js",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wind.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "examples/ridge.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        },
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "test/portable.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "examples/tick.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/cli.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/director.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/director.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "examples/visit.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "HANDBOOK.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "README.es.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "README.fr.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "README.hi.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "README.it.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "README.ja.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "README.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "README.pt-BR.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "README.zh.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "docs/resonance.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "godot/last_post/README.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "godot/sounding_house/README.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "site/src/content/docs/handbook/getting-started.md",
+          "call": "--path",
+          "confidence": "text"
+        },
+        {
+          "by": "site/src/content/docs/handbook/reference.md",
+          "call": "--path",
+          "confidence": "text"
+        }
+      ],
+      "target": "godot",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/finish.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "godot/finish",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/smoke.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/finish.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "godot/finish/manifest.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/smoke.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "godot/finish/wood.png",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/finish.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "godot/lamp.gd",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "HANDBOOK.md",
+          "call": "--out",
+          "confidence": "text"
+        },
+        {
+          "by": "godot/lamp.gd",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "site/src/content/docs/handbook/getting-started.md",
+          "call": "--out",
+          "confidence": "text"
+        },
+        {
+          "by": "test/portable.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "godot/lamp.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/verify.gd",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-godot.js",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/cli.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/director.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/director.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "godot/landing.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/last_post/grass.gd",
+          "call": "preload",
+          "confidence": "ast"
+        }
+      ],
+      "target": "godot/last_post/blades.gdshader",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/last_post/range.gd",
+          "call": "preload",
+          "confidence": "ast"
+        }
+      ],
+      "target": "godot/last_post/clouds.gdshader",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/last_post/range.gd",
+          "call": "preload",
+          "confidence": "ast"
+        }
+      ],
+      "target": "godot/last_post/distance.gdshader",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/last_post/main.gd",
+          "call": "preload",
+          "confidence": "ast"
+        }
+      ],
+      "target": "godot/last_post/sky.gdshader",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/last_post/fixtures.gd",
+          "call": "preload",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/finish.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "godot/last_post/timber.gdshader",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/last_post/signal.gd",
+          "call": "preload",
+          "confidence": "ast"
+        }
+      ],
+      "target": "godot/last_post/weave.gdshader",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/last_post/main.gd",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "godot/verify_wind.gd",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/bake-ridge.js",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-wind.js",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "godot/ridge.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/sounding_house/forge.gd",
+          "call": "preload",
+          "confidence": "ast"
+        }
+      ],
+      "target": "godot/sounding_house/glow.gdshader",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/smoke.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "godot/sounding_house/main.tscn",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/sounding_house/bell.gd",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "godot/sounding_house/main.gd",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-foundry.js",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/suspension.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "godot/sounding_house/rig.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/sounding_house/forge.gd",
+          "call": "preload",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/finish.test.js",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "godot/sounding_house/wash.gdshader",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "scripts/check-artifact.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/smoke.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "package-lock.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
+          "by": "scripts/build.js",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/build.js",
+          "call": "readdirSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "packages/ai-rpg",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "package-lock.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
+          "by": "scripts/build.js",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/build.js",
+          "call": "readdirSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "packages/cli",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/cli.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/portable.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/cli/main.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "package-lock.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
+          "by": "scripts/build.js",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/build.js",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/portable.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/director",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "scripts/verified-archive.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/astro.config.mjs",
+          "call": "content-collection",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/content/docs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/astro.config.mjs",
+          "call": "autogenerate",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "godot/sounding_house/README.md",
+          "call": "--test",
+          "confidence": "text"
+        }
+      ],
+      "target": "test/suspension.test.js",
+      "writers": []
+    }
+  ],
+  "manifests": [
+    {
+      "name": "@charter-worlds/living-scenes",
+      "path": "package.json",
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "0.1.0"
+    },
+    {
+      "name": "@living-scenes/ai-rpg",
+      "path": "packages/ai-rpg/package.json",
+      "private": true,
+      "role": "member",
+      "roleFrom": "workspaces in package.json",
+      "version": "0.0.0"
+    },
+    {
+      "name": "@living-scenes/cli",
+      "path": "packages/cli/package.json",
+      "private": true,
+      "role": "member",
+      "roleFrom": "workspaces in package.json",
+      "version": "0.0.0"
+    },
+    {
+      "name": "@living-scenes/director",
+      "path": "packages/director/package.json",
+      "private": true,
+      "role": "member",
+      "roleFrom": "workspaces in package.json",
+      "version": "0.0.0"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Verify, job verify, step 4: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
+  "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "zod",
+      "purl": "pkg:npm/zod",
+      "range": "4.6.7",
+      "version": "4.6.7",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@ai-rpg-engine/core",
+      "purl": "pkg:npm/%40ai-rpg-engine/core",
+      "range": "4.3.0",
+      "version": "4.3.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@ai-rpg-engine/modules",
+      "purl": "pkg:npm/%40ai-rpg-engine/modules",
+      "range": "4.3.0",
+      "version": "4.3.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "peerDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@ai-rpg-engine/modules",
+      "purl": "pkg:npm/%40ai-rpg-engine/modules",
+      "range": "4.3.0",
+      "version": "4.3.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/ai-rpg/package.json",
+      "name": "@ai-rpg-engine/modules",
+      "purl": "pkg:npm/%40ai-rpg-engine/modules",
+      "range": "4.3.0",
+      "version": "4.3.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "kindFrom": "the lockfile links it from the tree",
+      "manifest": "packages/ai-rpg/package.json",
+      "name": "@living-scenes/director",
+      "purl": "pkg:npm/%40living-scenes/director",
+      "range": "0.0.0",
+      "unknown": "package-lock.json links @living-scenes/director from packages/director",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/ai-rpg/package.json",
+      "name": "zod",
+      "purl": "pkg:npm/zod",
+      "range": "4.6.7",
+      "version": "4.6.7",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "kindFrom": "the lockfile links it from the tree",
+      "manifest": "packages/cli/package.json",
+      "name": "@living-scenes/director",
+      "purl": "pkg:npm/%40living-scenes/director",
+      "range": "0.0.0",
+      "unknown": "package-lock.json links @living-scenes/director from packages/director",
+      "version": null
+    },
+    {
+      "field": "peerDependencies",
+      "kind": "workspace",
+      "kindFrom": "the lockfile links it from the tree",
+      "manifest": "packages/cli/package.json",
+      "name": "@living-scenes/ai-rpg",
+      "purl": "pkg:npm/%40living-scenes/ai-rpg",
+      "range": "0.0.0",
+      "unknown": "package-lock.json links @living-scenes/ai-rpg from packages/ai-rpg",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/director/package.json",
+      "name": "zod",
+      "purl": "pkg:npm/zod",
+      "range": "4.6.7",
+      "version": "4.6.7",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.0",
+      "version": "0.42.11",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.4.3",
+      "version": "2.4.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.5",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.3.1",
+      "version": "7.5.8",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.5",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [],
+  "submodules": [],
+  "symlinks": [],
+  "testFiles": 9,
+  "testsNotRun": [
+    "tools/test_fit_motion.py"
+  ],
+  "unassigned": [],
+  "workspaces": [
+    "packages/ai-rpg",
+    "packages/cli",
+    "packages/director"
+  ]
+}

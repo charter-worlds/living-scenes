@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "id": "stairwell",
+  "zone": "foundry",
+  "fields": [{ "id": "draught", "period": 3.6, "wavelength": 8 }],
+  "layers": [{ "id": "lamp", "field": "draught", "at": [0, 0], "kind": "sway", "amplitude": 9 }]
+}

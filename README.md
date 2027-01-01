@@ -1,94 +1,52 @@
-# Living Scenes
+<p align="center">
+  <a href="README.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh.md">中文</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
+</p>
 
-The last public ferry left at dusk. A line still pulls against a post. Somewhere below the wall a hull knocks against the steps. The timetable has a second set of crossings, all at the change of shift at the infirmary.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mcp-tool-shop-org/brand/main/logos/living-scenes/readme.png" width="400" alt="Living Scenes">
+</p>
 
-This private toolkit rehearses small details like these in a fixed-camera game. Give it the facts of a visit and it selects the visible props, environmental cues, actions and performances. The host game owns time, knowledge, movement and consequences.
+<p align="center">
+  <a href="https://github.com/charter-worlds/living-scenes/actions/workflows/ci.yml"><img src="https://github.com/charter-worlds/living-scenes/actions/workflows/ci.yml/badge.svg" alt="Verify"></a>
+  <a href="https://codecov.io/gh/charter-worlds/living-scenes"><img src="https://codecov.io/gh/charter-worlds/living-scenes/graph/badge.svg" alt="Coverage"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-457268" alt="MIT code"></a>
+  <a href="ART.md"><img src="https://img.shields.io/badge/art-CC_BY_4.0-9f5f30" alt="CC BY 4.0 art"></a>
+  <a href="https://charter-worlds.github.io/living-scenes/"><img src="https://img.shields.io/badge/visit-handbook-1e434c" alt="Website"></a>
+</p>
 
-## Try the night landing
+**Living Scenes** gives Godot props a common clock. Rehearse a scene, pause it mid-action and inspect it from any angle.
 
-Use Node 24.2 or newer and npm with workspaces. The headless check also needs Godot 4, tested with 4.7. Set `GODOT_BIN` to your console executable if it is outside PATH.
+A gust reaches the grass, then the signal flag, then a weather vane. Seek to the same moment from another camera and the vane is still where you left it. Play Last Post with `godot --path godot res://last_post/main.tscn`. Press T to pause between the flag and the vane.
+
+![Last Post at three quarters of a second, before the vane moves](docs/last-post.png)
+
+## Use it
+
+Open the `godot/project.godot` file and press F5 for The Sounding House. Godot 4.7 runs the examples directly. For the npm release use Node.js 24.2 or newer on Windows, macOS or Linux.
+
+```sh
+npm install @charter-worlds/living-scenes@0.1.0
+npx living-scenes node_modules/@charter-worlds/living-scenes/examples/lamp.json node_modules/@charter-worlds/living-scenes/examples/tick.json --out lamp.json
+```
+
+The compiler writes a motion packet. Copy `godot/addons/living_scenes` into your project and bind the packet to your own pivot. The optional `--world` input needs `@ai-rpg-engine/modules@4.3.0`.
+
+## From source
 
 ```sh
 npm ci --ignore-scripts
-npm run preview
+npm run verify
+npm run check:scenes
 ```
 
-Open `preview.html` locally. The builder creates a new file and refuses to overwrite an existing one. Supply another filename with `npm run preview -- take-two.html`. The preview opens in an anchor view without media. **Open plate** loads a local 16∶9 background video, or place your own `water.mp4` beside the HTML. [The registration points](examples/rehearse.js) use a 1600 × 900 canvas. Adjust them for other artwork. No video ships with this project.
+See the [operator guide](HANDBOOK.md) for scene controls and the host clock, troubleshooting and recovery. Version 0.1.x is supported.
 
-1. Leave heat at **Pursued**. Change what the boatman remembers. The watchman's orders stay the same. The boatman's response changes.
-2. Brief the porter. Lower heat to **Noticed** and watch him go back to work.
-3. Focus the canvas and use the arrows and Enter, or tap the rope and timetable. **Show actions** reveals the targets. Clear **Boat alongside** while inspecting the rope. The line, the cue, the focus and the action should leave together.
-4. Try **Explore** with the controls hidden. Pause holds the scene. Reduce motion keeps the captions and actions available.
+## Security and trust
 
-The browser rehearses 36 visits precomputed with AI RPG Engine. The cast appears as text describing the requested performances. The hull knock is captioned. The rehearsal has no actor art, sound assets, pathfinding or campaign save. The browser file contains **all** alternatives for comparison. Ship only the chosen packet to a game client.
+The CLI reads the scene, visit and any optional local snapshot. It prints JSON or replaces the named output file. The host owns game state and decides which nodes can move. The tools require ordinary file access. They run offline without telemetry and do not request credentials. Use trusted projects and inputs. See [security](SECURITY.md).
 
-## Who gets to react?
+## License
 
-[The room](examples/landing.json) lists rules in priority order. First match wins. `when` requires every named flag to be present and equal, including explicit false values. Missing facts never grant permission. The room also names the idle clip for each person.
+[MIT](LICENSE) for code and [CC BY 4.0](ART.md) for art. Credit Charter Worlds and note any changes.
 
-| What the host supplies | What can change the performance |
-| --- | --- |
-| Absent from the visit | No performance |
-| Stranger or unspecified awareness | Idle work only |
-| Familiar | The person's trust, fear, greed, loyalty and applicable circumstances |
-| Briefed | The same evidence plus the current heat band |
-
-[The engine adapter](packages/ai-rpg/index.js) reads the engine's own heat key, thresholds and pure relationship calculation. It neither ticks the world nor creates missing cognition. At the pinned version the watch notices the captain at 10 and pursues him at 25. An earlier kindness can lose its effect as memory ages. In the attack example the boatman has a pre-existing fear of 50 as well as a recent attack. A single attack need not frighten every person into backing away.
-
-```js
-import { fromEngine } from "@living-scenes/ai-rpg";
-
-const packet = fromEngine(scene, engine.world, {
-  present: ["boatman", "watchman", "porter"],
-  knowledge: { boatman: "briefed", watchman: "briefed" },
-  flags: { moored: true, stairs_open: true },
-});
-```
-
-Without `present`, the adapter considers all authored roles in the player's zone. Supply the current cast when a zone spans several rooms. An empty list clears the cast. Absent entities, the player, entities in another zone and those with depleted HP are excluded. Civilians can omit HP. The host determines who witnessed an event, who was briefed and who is on duty. It can revoke access at any time. Send another packet after a relevant change.
-
-## Build and check a packet
-
-```sh
-node examples/engine.js
-node packages/cli/main.js examples/landing.json examples/visit.json
-npm run demo
-npm run coverage
-npm run check:godot
-```
-
-The first command uses an actual engine world. The second uses the portable [visit fixture](examples/visit.json). `demo` regenerates [the Godot fixture](godot/landing.json). The tests verify both paths, including changes after a world tick. The Godot check mounts real nodes, plays test clips and compares the sampled transforms with the JavaScript director.
-
-```text
-living-scenes SCENE VISIT [--world SNAPSHOT] [--forge PROJECT] [--rooms MANIFEST] [--out PATH]
-```
-
-- Use `--world` with an engine world object and a visit containing the adapter options above. Without it the visit contains a tick, flags and per-person observations. Both paths validate their input and emit a single director packet. `--out` replaces an output file. Keep source inputs separate.
-- `--rooms` checks action targets against the matching Charter room's `hotspots[].interactableId`. It cannot determine sight lines or physical reach.
-- `--forge` collects matching World Forge ambient layers by zone with original metadata and `needsBinding`. These are authoring records. Bind them to art and omit this flag when preparing gameplay packets. Suggested layer types require review.
-- [The schema](packages/director/schema.js) defines the accepted scene IDs and ranges. Use unique lowercase IDs. Coordinates, radius and wavelength share room units. Period and lag are seconds. Heading is in degrees and phase is in cycles. A gust travels along its heading. Shelter damps the response. Sway rotates in degrees around the authored pivot, bob offsets vertical position, and glow scales RGB while retaining alpha.
-
-## Mount in Godot
-
-Copy `godot/addons/living_scenes` into the host project. Put each moving prop on its own Node2D pivot. Let the host toggle visibility when an object leaves and reserve separate AnimationPlayers for the cast. [The headless scene](godot/verify.gd) exercises the full contract.
-
-```gdscript
-var stage = preload("res://addons/living_scenes/stage.gd").new()
-add_child(stage)
-var bindings = {
-    "reeds": $Reeds, "rope": $Line, "lantern": $Lamp,
-    "skiff": $Boat, "boatman": $Boatman/AnimationPlayer
-}
-if not stage.mount(packet, bindings, scene_seconds):
-    push_error("Could not bind this visit")
-```
-
-Mount a compiled, trusted packet. Pass the host clock on each update to preserve phase. Missing active props, missing bound clips and older ticks for the same room reject the mount. Call `unmount()` when changing timelines or returning to an earlier save. A seek is silent and reconstructs transforms relative to the original pivots. `paused` holds the environmental clock. `reduced_motion` restores prop positions on the next sample. The host controls character playback and audio.
-
-| Signal | Host responsibility |
-| --- | --- |
-| `performance_requested(actor_id, clip)` | Observe the change or dispatch it to an unbound actor. Bound players start automatically. |
-| `cue_reached(cue_id, position, caption, audible)` | Show the caption and optionally play a spatial sound if audible. |
-| `action_requested(hotspot, verb, tick)` | Validate the intent against the current world before executing it. |
-
-Call `focus_at(position, reachable)` in room coordinates with only visible and reachable hotspot IDs. Use the returned label for one prompt. `request(verb, position, reachable)` rechecks focus with a fresh allowlist. Nearby targets retain focus within six room units of the closest distance to avoid flicker. No scene action directly mutates a save.
+<p align="center">Built by <a href="https://mcp-tool-shop.github.io/">MCP Tool Shop</a></p>

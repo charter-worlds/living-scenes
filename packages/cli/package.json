@@ -5,10 +5,17 @@
   "type": "module",
   "exports": "./main.js",
   "dependencies": {
-    "@living-scenes/director": "0.0.0",
-    "@living-scenes/ai-rpg": "0.0.0"
+    "@living-scenes/director": "0.0.0"
   },
   "bin": {
     "living-scenes": "./main.js"
+  },
+  "peerDependencies": {
+    "@living-scenes/ai-rpg": "0.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@living-scenes/ai-rpg": {
+      "optional": true
+    }
   }
 }

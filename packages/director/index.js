@@ -74,3 +74,5 @@ export function forgeLayers(project, zone) {
     suggestedKind: new Map([["glow", "glow"], ["dust", "sway"], ["fog", "bob"]]).get(layer.type) ?? null,
   }));
 }
+export { Wind, bakeWind, windSample } from "./wind.js";
+export { Suspension, suspendedPose } from "./suspension.js";

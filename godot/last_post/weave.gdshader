@@ -1,0 +1,34 @@
+shader_type spatial;
+render_mode cull_disabled;
+void fragment(){
+    float u=UV.x;
+    float v=UV.y;
+    float end=1.-.245*(1.-2.*abs(v-.5));
+    if (u>end) discard;
+    vec3 dy=normalize(dFdy(VERTEX));
+    vec3 dx=normalize(dFdx(VERTEX));
+    vec3 n=normalize(cross(dx,dy));
+    if(n.z<0.) n=-n;
+    NORMAL=n;
+    float rim=min(min(v,1.-v),min(u,end-u)*2.);
+    vec3 ink=vec3(.64,.075,.038);
+    vec3 gold=vec3(.96,.61,.16);
+    vec3 ivory=vec3(.99,.88,.63);
+    vec3 ground=ink;
+    if(rim<.050)ground=vec3(.29,.06,.045);
+    if(abs(rim-.067)<.012)ground=gold;
+    if(u<.055)ground=vec3(.95,.77,.42);
+    vec2 q=vec2((u-.38)*2.27,v-.50);
+    float r=length(q);
+    float ray=abs(fract(atan(q.y,q.x)*1.27324+.5)-.5);
+    if(r<.21+(.36-.21)*pow(1.-ray*2.,2.))ground=gold;
+    if(r<.199)ground=ink;
+    if(r<.163)ground=ivory;
+    if(r<.104)ground=ink;
+    if(r<.041)ground=gold;
+    if(u>.58 && abs(v-.5)<.058 && abs(u-.64)*2.3+abs(v-.5)<.069)ground=gold;
+    float grain=sin(u*133.)*sin(v*96.);
+    ALBEDO=ground*(.96+.04*grain+.045*cos(u*21.));
+    ROUGHNESS=.94;
+    EMISSION=ground*.31*(.84+.22*cos(u*14.)+.12*sin(u*23.));
+}

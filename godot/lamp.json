@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "stairwell",
+  "tick": 0,
+  "layers": [
+    {
+      "id": "lamp", "at": [0, 0], "kind": "sway", "amplitude": 9, "shelter": 0, "period": 3.6, "phase": 0
+    }
+  ],
+  "cues": [],
+  "actions": [],
+  "people": []
+}

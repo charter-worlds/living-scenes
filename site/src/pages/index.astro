@@ -1,0 +1,168 @@
+---
+import '../styles/showcase.css'
+import {config} from '../site-config'
+const repo=config.repoUrl
+const base=import.meta.env.BASE_URL.replace(/\/$/, "")+"/"
+const file=(name:string)=>base+"media/"+name
+const guide=base+config.handbookUrl
+const command="godot --path godot res://last_post/main.tscn\ngodot --path godot res://sounding_house/main.tscn\ngodot --path godot res://lamp.tscn"
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Living Scenes · Charter Worlds</title>
+  <meta name="description" content={config.description}/>
+  <meta property="og:title" content="Living Scenes · Charter Worlds"/>
+  <meta property="og:image" content={new URL(file("travel.png"),Astro.site).href}/>
+  <link rel="icon" href={file("icon.png")}/>
+</head>
+<body class="ridge">
+<header>
+  <a href={base} class="brand">
+    <img width="38" height="38" src={file("icon.png")} alt=""/>Charter Worlds
+  </a>
+  <nav aria-label="Main"><a class="examples" href={config.hero.primaryCta.href}>Examples</a><a href={base+config.hero.secondaryCta.href}>Handbook</a><a href={repo}>GitHub ↗</a></nav>
+</header>
+<main>
+  <section aria-labelledby="title">
+    <div class="bar hero">
+      <div>
+        <div class="eyebrow">Environmental motion &nbsp; / &nbsp; Godot 4.7</div>
+        <h1 id="title">Living Scenes</h1>
+        <p>Watch one gust cross the grass, reach the flag and turn the vane.</p>
+      </div>
+      <div class="choice" role="group" aria-label="Gust timing">
+        <button data-take="before" aria-pressed="false">All at once</button>
+        <button data-take="after" aria-pressed="true">Traveling gust</button>
+      </div>
+    </div>
+    <div class="viewer" data-mode="after">
+      <div class="media">
+        {["travel","simultaneous"].map(take=>
+          <video muted playsinline preload="auto" id={take} poster={file(take+".png")} aria-label={take==="travel"?"Wind crosses the grass, flag and vane in sequence":"All three objects move together"}>
+            <source src={file(take+".mp4")} type="video/mp4" />
+            <source src={file(take+".webm")} type="video/webm" />
+          </video>)}
+        <span id="caption" class="tag">Last Post &nbsp; / &nbsp; Traveling gust</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="play" id="play">Play</button>
+      <input id="time" type="range" min="0" max="4.8" step="0.01" value="0.75" aria-label="Seconds into the gust"/>
+      <output id="clock" class="clock" for="time" aria-live="off">0.75 s</output>
+      <button class="jump" id="jump">Pause at 0.75 s</button>
+    </div>
+    <p id="fallback" hidden>Playback unavailable. Open the <a href={file("travel.mp4")}>traveling gust</a> or the <a href={file("simultaneous.mp4")}>control</a>.</p>
+    <p class="note">At 0.75 seconds the pennant has caught the wind. The vane is still waiting. Switch to the all-at-once control to see what changes.</p>
+  </section>
+  <section class="section">
+    <div>
+      <span class="eyebrow">From the project folder</span>
+      <h2>Give the wind a direction.</h2>
+      <p>Open the Godot project or run a scene directly. The examples include their motion data and artwork. No server, model or account is required.</p>
+      <div class="links"><a class="gold" href={guide+"getting-started/"}>Move a first prop →</a><a href={repo}>Get the source ↗</a></div>
+    </div>
+    <pre><code>{command}</code></pre>
+  </section>
+  <section class="cards" id="examples" aria-label="Living Scenes examples">
+      <article>
+        <img loading="lazy" src={file("travel.png")} alt="Last Post in Godot"/>
+        <span class="no">01 &nbsp; / &nbsp; Scene</span>
+        <h3>Last Post</h3>
+        <p>A single gust travels eight meters in one second. Reverse the camera without changing the wind.</p>
+        <a href={guide+"reference/#wind"}>Inspect the wind ↗</a>
+      </article>
+      <article>
+        <img loading="lazy" src={file("hall.png")} alt="The Sounding House in Godot"/>
+        <span class="no">02 &nbsp; / &nbsp; Scene</span>
+        <h3>The Sounding House</h3>
+        <p>Let the ram strike the flood bell, then brace the rail. Listen for the reflection that never comes.</p>
+        <a href={guide+"reference/#bell"}>Try the two outcomes ↗</a>
+      </article>
+      <article>
+        <img loading="lazy" src={file("lamp.png")} alt="One lamp in Godot"/>
+        <span class="no">03 &nbsp; / &nbsp; Scene</span>
+        <h3>One lamp</h3>
+        <p>A hanging light sways from its hook. Release the pivot and recover the exact rest pose.</p>
+        <a href={guide+"getting-started/"}>Make a prop move ↗</a>
+      </article>
+  </section>
+</main>
+<footer><span>Charter Worlds &nbsp; / &nbsp; Living Scenes &nbsp; 0.1.0</span>
+  <nav aria-label="More"><a href={guide}>Handbook</a><a href={repo+"/blob/main/ART.md"}>Art credits</a><a href={repo+"/blob/main/LICENSE"}>MIT code</a></nav>
+</footer>
+<script>
+const root=document.querySelector('.viewer')
+const play=document.querySelector('#play')
+const time=document.querySelector('#time')
+const clock=document.querySelector('#clock')
+const takes=[document.querySelector('#travel'),document.querySelector('#simultaneous')]
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const buttons=[...document.querySelectorAll('[data-take]')]
+const caption=document.querySelector('#caption')
+const length=4.8
+let playing=false,requested=.75,epoch=0
+const label=t=>{
+  time.value=t
+  clock.textContent=t.toFixed(2)+' s'
+  time.setAttribute('aria-valuetext',t.toFixed(2)+' seconds')
+}
+function seek(t){
+  requested=t
+  for(const v of takes)if(v.readyState>=1)v.currentTime=Math.min(t,length-1/30)
+  label(t)
+}
+function stop(){
+  epoch++
+  playing=false
+  play.textContent='Play'
+  for(const v of takes)v.pause()
+}
+async function start(){
+  const id=++epoch
+  if(requested>=length-.04)seek(0)
+  try {
+    await Promise.all(takes.map(v=>v.play()))
+    if(epoch!==id)return
+    playing=true
+    play.textContent='Pause'
+    requestAnimationFrame(tick)
+  } catch {
+    if(epoch===id)stop()
+  }
+}
+function tick(){
+  if(!playing)return
+  const [master,other]=takes
+  const t=master.currentTime
+  requested=t
+  label(t)
+  if(master.ended){stop();seek(length);return}
+  if(!other.seeking&&Math.abs(t-other.currentTime)>.055)other.currentTime=t
+  requestAnimationFrame(tick)
+}
+function choose(btn){
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b===btn))
+  const alt=btn.dataset.take==='before'
+  root.dataset.mode=alt?'before':'after'
+  caption.textContent=alt?'Control  /  Together':'Last Post  /  Traveling gust'
+  if(!playing)seek(requested)
+  else if(Math.abs(takes[0].currentTime-takes[1].currentTime)>.03)takes[1].currentTime=takes[0].currentTime
+}
+buttons.forEach(b=>b.addEventListener('click',()=>choose(b)))
+play.addEventListener('click',()=>playing?stop():start())
+time.addEventListener('input',()=>{stop();seek(Number(time.value))})
+document.querySelector('#jump').addEventListener('click',()=>{stop();seek(.75)})
+for(const v of takes){
+  v.muted=true
+  v.addEventListener('loadedmetadata',()=>{if(!playing)seek(requested)},{once:true})
+  v.addEventListener('error',()=>{stop();document.querySelector('#fallback').hidden=false})
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+reduced.addEventListener('change',()=>{if(reduced.matches)stop()})
+seek(.75)
+</script>
+</body>
+</html>

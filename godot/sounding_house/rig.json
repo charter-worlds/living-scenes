@@ -1,0 +1,6 @@
+{
+  "format": "suspension/1",
+  "outer": { "peakDegrees": 8, "radiansPerSecond": 1.98, "decay": 0.49 },
+  "inner": { "peakDegrees": -6, "radiansPerSecond": 3.75, "decay": 0.81 },
+  "reflectionMeters": 68.6
+}
