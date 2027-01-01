@@ -38,3 +38,23 @@ test("actual CLI, engine snapshot, room manifest and ambient import", t=>{
   assert.throws(()=>run(path,input,"--rooms",fixture("gap",{rooms:[{...room,hotspots:[]}]})),/steps, board/);
   assert.throws(()=>run(path,local,"--world",world,"--out",world),/overwrite/);
 });
+
+test("only a missing module produces the optional-adapter hint", () => {
+  // Run the real workspace entry point under two different loader failures.
+  for (const code of ["ERR_MODULE_NOT_FOUND","ERR_INVALID_MODULE_SPECIFIER"]) {
+    const hook = "data:text/javascript," + encodeURIComponent(`
+      import { registerHooks } from "node:module";
+      registerHooks({resolve(specifier, context, next) {
+        if (specifier === "@living-scenes/ai-rpg")
+          throw Object.assign(new Error("bad adapter specifier"), {code:"${code}"});
+        return next(specifier, context);
+      }});
+    `);
+    assert.throws(() => execFileSync(process.execPath,
+      ["--import",hook,"packages/cli/main.js",path,input,"--world","missing.json"],
+      {encoding:"utf8",timeout:10000,windowsHide:true,stdio:["ignore","pipe","pipe"]}),
+      err => err.status === 1 && (code === "ERR_MODULE_NOT_FOUND"
+        ? err.stderr.includes("--world needs @living-scenes/ai-rpg")
+        : err.stderr.trim() === "living-scenes: bad adapter specifier"));
+  }
+});

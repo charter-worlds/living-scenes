@@ -59,6 +59,7 @@ func _exit_tree() -> void:
 	unmount()
 
 ## Only accepts compiled director output. Missing bindings fail before changing a live room.
+## Each pivot can have one transform layer (bob or sway) and independent glow.
 func mount(packet: Dictionary, targets: Dictionary, at_seconds: float = 0.0) -> bool:
 	if packet.get("schema") != 1 or not is_finite(at_seconds) or at_seconds < 0.0:
 		return false
@@ -68,6 +69,7 @@ func mount(packet: Dictionary, targets: Dictionary, at_seconds: float = 0.0) -> 
 	var same_room: bool = packet.id == _stage.get("id")
 	if same_room and packet.tick < _stage.tick:
 		return false
+	var moving := {}
 	for layer in packet.layers:
 		var anchor = targets.get(layer.id)
 		if not is_instance_valid(anchor) or not (anchor is Node2D or anchor is Node3D):
@@ -76,6 +78,10 @@ func mount(packet: Dictionary, targets: Dictionary, at_seconds: float = 0.0) -> 
 			return false
 		if layer.period <= 0.0 or layer.kind not in ["sway","glow","bob"]:
 			return false
+		if layer.kind != "glow":
+			if moving.has(anchor):
+				return false
+			moving[anchor] = true
 	for cue in packet.cues:
 		if cue.period <= 0.0:
 			return false
@@ -123,11 +129,13 @@ func seek(seconds: float) -> void:
 		if reduced_motion:
 			amount = 0.0
 		if target is Node3D:
+			if layer.kind == "glow":
+				target.light_energy = rest[1] * (1.0 + amount)
+				continue
 			var pose: Transform3D = rest[0]
 			match layer.kind:
 				"sway": pose.basis = pose.basis.rotated(pose.basis.z.normalized(), deg_to_rad(amount))
 				"bob": pose.origin.y += amount
-				"glow": target.light_energy = rest[1] * (1.0 + amount)
 			target.transform = pose
 			continue
 		var flat: Transform2D = rest[0]
@@ -140,6 +148,11 @@ func seek(seconds: float) -> void:
 				target.self_modulate = Color(color.r * (1 + amount), color.g * (1 + amount), color.b * (1 + amount), color.a)
 
 func _process(delta: float) -> void:
+	advance(delta)
+
+## For manual playback, disable automatic processing and advance once per step.
+## Unlike seek(), this emits cues crossed by a positive step, unless paused.
+func advance(delta: float) -> void:
 	if _stage.is_empty() or paused or not is_finite(delta) or delta <= 0.0:
 		return
 	var before := _clock

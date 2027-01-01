@@ -79,6 +79,7 @@ func exercise() -> void:
 	check(requests[0][0]=="steps" and requests[0][2]==packet.tick, "hotspot and tick")
 	dir.reduced_motion = false
 	dir.seek(2)
+	test_rejected_room(dir, packet, targets, player)
 	var gone := packet.duplicate(true)
 	gone.tick += 1
 	gone.layers = []
@@ -103,10 +104,130 @@ func exercise() -> void:
 	check(not player.is_playing(), "stop clip when leaving")
 	check(dir.focus_at(p,reachable).is_empty(), "empty after exit")
 	test_spatial(dir, packet)
+	test_nested_pivots(dir, packet)
+	test_host_clock(packet)
 	test_motion()
 	test_bind()
 	print("Living Scenes Godot ", checks, " checks, ", failures.size(), " failures")
 	quit(0 if failures.is_empty() else 1)
+
+func test_rejected_room(dir, packet: Dictionary, targets: Dictionary, player: AnimationPlayer) -> void:
+	var next := packet.duplicate(true)
+	next.id = "other-room"
+	next.tick += 1
+	next.people = []
+	next.actions = []
+	next.cues = []
+	var conflict := targets.duplicate()
+	var rope_before: Transform2D = targets.rope.transform
+	var boat_before: Transform2D = targets.skiff.transform
+	var cue_count := cues.size()
+	var request_count := requests.size()
+	conflict.reeds = targets.rope
+	check(not dir.mount(next, conflict), "reject two sway layers on one pivot")
+	conflict.reeds = targets.reeds
+	conflict.skiff = targets.rope
+	check(not dir.mount(next, conflict, 0.0), "reject two 2D transform layers on one pivot")
+	check(targets.rope.transform == rope_before and targets.skiff.transform == boat_before,
+		"rejected room keeps both live transforms")
+	check(player.is_playing() and player.assigned_animation == "hide_ticket",
+		"rejected room retains owned performance")
+	check(dir.request("descend", Vector2(491,271), ["steps","board"])
+		and requests.size() == request_count + 1 and requests.back()[2] == packet.tick,
+		"rejected room retains action, focus and tick")
+	dir.advance(1.3)
+	check(cues.size() == cue_count + 1 and cues.back()[0] == "timber" and targets.skiff.transform != boat_before,
+		"old room continues from 2 seconds with its cue and original pivot")
+
+func test_nested_pivots(dir, packet: Dictionary) -> void:
+	var scene := packet.duplicate(true)
+	scene.people = []
+	scene.layers = scene.layers.filter(func(layer): return layer.id != "reeds")
+	# Sample glow after bob so a brightness write cannot reset the parent's lift.
+	scene.layers.reverse()
+	var lift := OmniLight3D.new()
+	var roll := Node3D.new()
+	root.add_child(lift)
+	lift.add_child(roll)
+	lift.position = Vector3(2,3,4)
+	roll.position = Vector3(1,0,0)
+	var home := lift.transform
+	var local := roll.transform
+	var energy := lift.light_energy
+	var targets := {"skiff": lift, "lantern": lift, "rope": roll}
+	check(dir.mount(scene, targets, 1.31), "mount bob and glow with child sway")
+	var pose := roll.global_transform
+	check(lift.position.y != home.origin.y and lift.light_energy != energy,
+		"independent glow preserves 3D bob")
+	check(pose.origin.is_equal_approx(lift.position + local.origin) and pose.basis != local.basis,
+		"child inherits lift and adds sway")
+	var conflict := targets.duplicate()
+	conflict.rope = lift
+	check(not dir.mount(scene, conflict) and roll.global_transform == pose,
+		"reject shared 3D pivot without disturbing nested pose")
+	dir.seek(5.0)
+	dir.seek(1.31)
+	check(roll.global_transform.is_equal_approx(pose), "nested pose survives scrub")
+	dir.unmount()
+	check(lift.transform == home and roll.transform == local and lift.light_energy == energy,
+		"restore nested transforms and energy")
+	lift.free()
+
+func test_host_clock(packet: Dictionary) -> void:
+	var scene := packet.duplicate(true)
+	scene.people = []
+	scene.layers = scene.layers.filter(func(layer): return layer.id == "skiff")
+	scene.cues[0].period = 1.0
+	scene.cues[0].phase = 0.0
+	var automatic := Stage.new()
+	var manual := Stage.new()
+	var a := Node2D.new()
+	var b := Node2D.new()
+	root.add_child(automatic)
+	root.add_child(manual)
+	manual.set_process(false)
+	automatic.add_child(a)
+	manual.add_child(b)
+	var auto_cues := []
+	var manual_cues := []
+	automatic.cue_reached.connect(func(id,pos,text,audible): auto_cues.append([id,pos,text,audible]))
+	manual.cue_reached.connect(func(id,pos,text,audible): manual_cues.append([id,pos,text,audible]))
+	check(automatic.mount(scene, {"skiff": a}) and manual.mount(scene, {"skiff": b}), "mount clock pair")
+	# Drive the automatic callback synchronously so both paths see identical deltas.
+	automatic._process(0.75)
+	manual.advance(0.75)
+	var held := a.transform
+	automatic.paused = true
+	manual.paused = true
+	automatic._process(2.5)
+	manual.advance(2.5)
+	check(a.transform == held and b.transform == held and auto_cues.is_empty() and manual_cues.is_empty(),
+		"pause holds both clocks without catch-up")
+	automatic.paused = false
+	manual.paused = false
+	for invalid in [0.0, -1.0, NAN, INF]:
+		manual.advance(invalid)
+	check(b.transform == held and manual_cues.is_empty(), "invalid manual steps are inert")
+	automatic._process(0.25)
+	manual.advance(0.25)
+	check(a.transform == b.transform and auto_cues == manual_cues and manual_cues.size() == 1
+		and manual_cues[0][3], "same pose and audible cue on the boundary")
+	automatic.seek(12.5)
+	manual.seek(12.5)
+	var forward := a.transform
+	check(forward == b.transform and manual_cues.size() == 1, "manual seek skips intervening periods")
+	automatic.seek(0.5)
+	manual.seek(0.5)
+	check(a.transform == b.transform and b.transform != forward and auto_cues == manual_cues and manual_cues.size() == 1,
+		"forward and backward seek are silent")
+	automatic.muted = true
+	manual.muted = true
+	automatic._process(3.5)
+	manual.advance(3.5)
+	check(a.transform == b.transform and auto_cues == manual_cues and manual_cues.size() == 2
+		and not manual_cues[1][3], "same single muted caption across several periods")
+	automatic.free()
+	manual.free()
 
 func test_spatial(dir, packet: Dictionary) -> void:
 	var scene := packet.duplicate(true)
