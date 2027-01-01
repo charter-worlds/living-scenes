@@ -1,6 +1,9 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://finish/grain.gdshaderinc"
 varying vec3 p;
+uniform int fitting;
+varying vec3 rest;
 varying vec3 along;
 float random2(vec2 pos) {
     vec3 h=fract(pos.xyx*vec3(.1031,.103,.0973));
@@ -18,6 +21,7 @@ float contact(vec2 delta,vec2 bounds,float fade) {
 }
 void vertex(){
     p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+    rest=VERTEX;
     along=NORMAL;
 }
 void fragment(){
@@ -47,6 +51,14 @@ void fragment(){
     if(p.y>.426 && p.y<.433){
         shade*=1.-.46*contact(p.xz-vec2(8.24,-.70),vec2(.055),.095);
     }
+    float rough=.86;
+    if(coated) {
+        int family=(c.r>c.g*1.22 && c.b<c.g && p.x>4.91)?1:0;
+        if(fitting==1) family=c.r>c.g*1.2?1:3;
+        if(fitting==2) family=c.r>c.g*1.14 || c.g>c.r*1.08?2:3;
+        if(family>1) {rough=.49; METALLIC=.39;}
+        c=finish_color(c,rest,along,family,rough);
+    }
     ALBEDO=c*shade;
-    ROUGHNESS=.86;
+    ROUGHNESS=rough;
 }

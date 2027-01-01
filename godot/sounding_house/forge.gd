@@ -26,6 +26,7 @@ func cast_to(host, label, style=0, distinct=false):
 		var m=ShaderMaterial.new()
 		m.shader=preload("res://sounding_house/wash.gdshader")
 		m.set_shader_parameter("finish",style)
+		if style in [0,1,4]:preload("res://finish/surface.gd").apply(m)
 		n.material_override=m
 		if not distinct:finishes[style]=m
 	else:n.material_override=finishes[style]

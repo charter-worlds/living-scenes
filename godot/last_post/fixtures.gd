@@ -51,7 +51,7 @@ func mast(parent):
 		b.rod(loc-Y*.12,loc+Y*.16,.078,BRASS)
 	for i in 4:
 		b.box(p+Vector3(.0,.89+i*.092,.152),Vector3(.11,.016,.034),RIM)
-	b.commit(parent,"Halyard and signal mast")
+	b.commit(parent,"Halyard and signal mast").material_override=wood(1)
 
 func compass(parent):
 	var p=X*10.
@@ -91,7 +91,7 @@ func compass(parent):
 				b.rod(left+Z*(i-2)*.056+Y*(.22 if i%2==0 else 0.),left+Z*(i-1)*.056+Y*(0. if i%2==0 else .22),.014,BRASS,6)
 	var pin=p+Y*2.632+Vector3(.198,0,.119)
 	b.rod(pin,pin+Y*.161,.028,RIM,8)
-	b.commit(parent,"Fixed bearing and stops")
+	b.commit(parent,"Fixed bearing and stops").material_override=wood(2)
 	var vane=Node3D.new()
 	vane.name="West pointer"
 	parent.add_child(vane)
@@ -117,7 +117,7 @@ func compass(parent):
 		var c=-X*.84
 		b.quad(a-Z*.024,a+Z*.024,tip+Z*.024,tip-Z*.024,RIM)
 		b.quad(tip-Z*.024,tip+Z*.024,c+Z*.024,c-Z*.024,BRASS)
-	b.commit(vane,"Copper feathers")
+	b.commit(vane,"Copper feathers").material_override=wood(2)
 	return vane
 
 func pier(parent):
@@ -230,7 +230,9 @@ func finish_station(parent):
 	var bench=b.commit(parent,"Notches on the dispatch bench")
 	bench.material_override=wood()
 
-func wood():
+func wood(fitting:=0):
 	var m=ShaderMaterial.new()
 	m.shader=preload("res://last_post/timber.gdshader")
+	preload("res://finish/surface.gd").apply(m)
+	m.set_shader_parameter("fitting",fitting)
 	return m

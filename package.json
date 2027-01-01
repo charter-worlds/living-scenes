@@ -1,13 +1,54 @@
 {
-  "name": "living-scenes",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@charter-worlds/living-scenes",
+  "version": "0.1.0",
+  "description": "Direct wind, props and sound cues in Godot with repeatable, seekable motion and three playable scenes.",
+  "author": "Charter Worlds",
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/charter-worlds/living-scenes.git"
+  },
+  "homepage": "https://charter-worlds.github.io/living-scenes/",
+  "bugs": {
+    "url": "https://github.com/charter-worlds/living-scenes/issues"
+  },
+  "keywords": [
+    "godot",
+    "gamedev",
+    "scene",
+    "godot4",
+    "wind",
+    "animation",
+    "sound-design"
+  ],
   "type": "module",
   "engines": {
     "node": ">=24.2.0"
   },
-  "workspaces": [
-    "packages/*"
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "bin": {
+    "living-scenes": "dist/cli/main.js"
+  },
+  "exports": {
+    ".": "./dist/director/index.js",
+    "./ai-rpg": "./dist/ai-rpg/index.js"
+  },
+  "files": [
+    "LICENSE",
+    "ART.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "HANDBOOK.md",
+    "docs",
+    "godot",
+    "!godot/.godot",
+    "!**/*.uid",
+    "!**/*.import",
+    "dist",
+    "examples/*.json"
   ],
   "scripts": {
     "test": "node --test --test-concurrency=1 test/*.test.js",
@@ -18,7 +59,25 @@
     "check:wind": "node scripts/verify-wind.js",
     "preview": "node examples/rehearse.js",
     "check:foundry": "node scripts/verify-foundry.js",
-    "check:scenes": "npm run check:godot && npm run check:wind && npm run check:foundry"
+    "check:scenes": "npm run check:godot && npm run check:wind && npm run check:foundry",
+    "build": "node scripts/build.js",
+    "prepack": "npm run build",
+    "verify": "npm run build && npm test && node dist/cli/main.js examples/lamp.json examples/tick.json && npm run smoke",
+    "smoke": "npm run build && node scripts/smoke.mjs"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@ai-rpg-engine/modules": "4.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@ai-rpg-engine/modules": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@ai-rpg-engine/core": "4.3.0",

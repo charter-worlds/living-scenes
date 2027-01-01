@@ -17,7 +17,6 @@ function run(args, expected) {
   assert.match(log, expected);
   return log;
 }
-run(["--script", "res://verify_resonance.gd"], /Resonance checks [1-9]\d*, failures 0/);
 run(["res://lamp.tscn", "--", "--test"], /Lamp PASS/);
 const output = run(["res://sounding_house/main.tscn", "--", "--test"], /Foundry .* PASS/);
 const samples = JSON.parse(output.match(/^SUSPENSION (.*)$/m)[1]);

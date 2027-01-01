@@ -1,0 +1,674 @@
+{
+  "authorship": {
+    "parts": [],
+    "places": []
+  },
+  "boundaries": [
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": ".github",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "cli",
+          "examples",
+          "test"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "ai-rpg",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "cli",
+      "qualifyingSourceCommits": 2,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "ai-rpg",
+          "cli",
+          "examples",
+          "scripts",
+          "test"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "director",
+      "qualifyingSourceCommits": 3,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "docs",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "test"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "examples",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "godot",
+      "qualifyingSourceCommits": 6,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "root",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "scripts",
+      "qualifyingSourceCommits": 4,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "site",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "test",
+      "qualifyingSourceCommits": 4,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "tools",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    }
+  ],
+  "churn": {
+    "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
+    "files": [
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": ".gitattributes"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": ".gitignore"
+      },
+      {
+        "commits": 3,
+        "lines": 142,
+        "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/host-clock.md"
+      },
+      {
+        "commits": 1,
+        "lines": 60,
+        "path": "docs/resonance.md"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "examples/engine.js"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "examples/lamp.json"
+      },
+      {
+        "commits": 1,
+        "lines": 178,
+        "path": "examples/landing.json"
+      },
+      {
+        "commits": 1,
+        "lines": 198,
+        "path": "examples/outer-harbor.json"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "examples/outer-visit.json"
+      },
+      {
+        "commits": 1,
+        "lines": 321,
+        "path": "examples/rehearsal.html"
+      },
+      {
+        "commits": 1,
+        "lines": 43,
+        "path": "examples/rehearse.js"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "examples/ridge.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "examples/tick.json"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "examples/visit.json"
+      },
+      {
+        "commits": 1,
+        "lines": 63,
+        "path": "godot/addons/living_scenes/mesh_binding.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "godot/addons/living_scenes/motion.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 51,
+        "path": "godot/addons/living_scenes/resonance.gd"
+      },
+      {
+        "commits": 3,
+        "lines": 217,
+        "path": "godot/addons/living_scenes/stage.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 35,
+        "path": "godot/addons/living_scenes/suspension.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 130,
+        "path": "godot/addons/living_scenes/wind.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 59,
+        "path": "godot/lamp.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "godot/lamp.json"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "godot/lamp.tscn"
+      },
+      {
+        "commits": 1,
+        "lines": 103,
+        "path": "godot/landing.json"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "godot/last_post/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "godot/last_post/blades.gdshader"
+      },
+      {
+        "commits": 1,
+        "lines": 104,
+        "path": "godot/last_post/build.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "godot/last_post/clouds.gdshader"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "godot/last_post/distance.gdshader"
+      },
+      {
+        "commits": 1,
+        "lines": 236,
+        "path": "godot/last_post/fixtures.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 75,
+        "path": "godot/last_post/grass.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 285,
+        "path": "godot/last_post/main.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "godot/last_post/main.tscn"
+      },
+      {
+        "commits": 1,
+        "lines": 47,
+        "path": "godot/last_post/panel.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 94,
+        "path": "godot/last_post/range.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": "godot/last_post/signal.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "godot/last_post/sky.gdshader"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "godot/last_post/timber.gdshader"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "godot/last_post/weave.gdshader"
+      },
+      {
+        "commits": 3,
+        "lines": 17,
+        "path": "godot/project.godot"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "godot/ridge.json"
+      },
+      {
+        "commits": 1,
+        "lines": 46,
+        "path": "godot/sounding_house/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 214,
+        "path": "godot/sounding_house/acoustics.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 175,
+        "path": "godot/sounding_house/bell.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 111,
+        "path": "godot/sounding_house/forge.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "godot/sounding_house/glow.gdshader"
+      },
+      {
+        "commits": 1,
+        "lines": 354,
+        "path": "godot/sounding_house/hall.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 408,
+        "path": "godot/sounding_house/main.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "godot/sounding_house/main.tscn"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "godot/sounding_house/plate.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "godot/sounding_house/rig.json"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "godot/sounding_house/wash.gdshader"
+      },
+      {
+        "commits": 4,
+        "lines": 345,
+        "path": "godot/verify.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 94,
+        "path": "godot/verify_resonance.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "godot/verify_wind.gd"
+      },
+      {
+        "commits": 2,
+        "lines": 152,
+        "path": "package-lock.json"
+      },
+      {
+        "commits": 3,
+        "lines": 29,
+        "path": "package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 47,
+        "path": "packages/ai-rpg/index.js"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "packages/ai-rpg/package.json"
+      },
+      {
+        "commits": 2,
+        "lines": 61,
+        "path": "packages/cli/main.js"
+      },
+      {
+        "commits": 2,
+        "lines": 25,
+        "path": "packages/cli/package.json"
+      },
+      {
+        "commits": 3,
+        "lines": 78,
+        "path": "packages/director/index.js"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "packages/director/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 78,
+        "path": "packages/director/schema.js"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "packages/director/suspension.js"
+      },
+      {
+        "commits": 1,
+        "lines": 87,
+        "path": "packages/director/wind.js"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "scripts/bake-ridge.js"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "scripts/verify-foundry.js"
+      },
+      {
+        "commits": 2,
+        "lines": 49,
+        "path": "scripts/verify-godot.js"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "scripts/verify-wind.js"
+      },
+      {
+        "commits": 2,
+        "lines": 60,
+        "path": "test/cli.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 153,
+        "path": "test/director.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "test/portable.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "test/rehearse.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "test/suspension.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 55,
+        "path": "test/wind.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 53,
+        "path": "tools/SCENE-MOTION.md"
+      },
+      {
+        "commits": 1,
+        "lines": 298,
+        "path": "tools/fit_motion.py"
+      },
+      {
+        "commits": 1,
+        "lines": 121,
+        "path": "tools/test_fit_motion.py"
+      }
+    ]
+  },
+  "confidence": {
+    "level": "low",
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+  },
+  "generatedAt": "2027-01-01T10:59:17.677Z",
+  "generatedFrom": {
+    "commit": "23d3f4a55b2d4e7b2b4f4ed1798c5a833bb6efa9"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
+  },
+  "pairs": [],
+  "parameters": {
+    "appliedChangesetLimit": 34.75,
+    "changeset": 50,
+    "changesetFraction": 0.25,
+    "cohesionDrop": 0.2,
+    "couplingPopulation": "source",
+    "fallenShared": 3,
+    "floor": "fallen",
+    "floorHeld": false,
+    "floorTrigger": "both",
+    "headDate": "2027-01-01T04:05:35-05:00",
+    "inScopeFiles": 139,
+    "pinnedStart": null,
+    "priorFloor": null,
+    "qualifyingCommits": 6,
+    "qualifyingMinimum": 30,
+    "revisions": 5,
+    "shared": 10,
+    "sharedFloorUsed": 3,
+    "since": "2026-07-05T09:05:35.000Z",
+    "sourceExtensions": [
+      ".js",
+      ".mjs",
+      ".cjs",
+      ".jsx",
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts",
+      ".py",
+      ".rs",
+      ".gd"
+    ],
+    "sourceFileReach": 20,
+    "sourceFileRise": 25,
+    "sourceFilesReachingStrongFloor": 0,
+    "strength": 0.5,
+    "windowDays": 180
+  },
+  "strengthDefinition": "strength is the shared qualifying commits divided by either. either is the number of qualifying commits that touch either file."
+}

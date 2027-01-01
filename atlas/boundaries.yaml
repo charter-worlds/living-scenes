@@ -1,0 +1,50 @@
+summary: "Direct wind, props and sound cues in Godot with repeatable, seekable motion and three playable scenes."
+boundaries:
+  - name: .github
+    globs:
+      - .github/**
+    role: config
+  - name: ai-rpg
+    globs:
+      - packages/ai-rpg/**
+    role: code
+  - name: cli
+    globs:
+      - packages/cli/**
+    role: code
+  - name: director
+    globs:
+      - packages/director/**
+    role: code
+  - name: docs
+    globs:
+      - docs/**
+    role: data
+  - name: examples
+    globs:
+      - examples/**
+    role: code
+  - name: godot
+    globs:
+      - godot/**
+    role: code
+  - name: root
+    globs:
+      - "*"
+    role: config
+  - name: scripts
+    globs:
+      - scripts/**
+    role: code
+  - name: site
+    globs:
+      - site/**
+    role: site
+  - name: test
+    globs:
+      - test/**
+    role: test
+  - name: tools
+    globs:
+      - tools/**
+    role: code

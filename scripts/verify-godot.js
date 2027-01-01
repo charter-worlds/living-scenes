@@ -31,3 +31,12 @@ for (const [samples, time] of views) {
   }
   console.log("Director / Godot parity", layers.length, "anchors at", time, "s");
 }
+
+const resonance = spawnSync(exe, [...args.slice(0,-1),"res://verify_resonance.gd"], {
+  encoding:"utf8", stdio:["ignore","pipe","pipe"],timeout:30000,windowsHide:true
+});
+const transcript = resonance.stdout+resonance.stderr;
+process.stdout.write(transcript);
+assert.equal(resonance.status,0);
+assert.doesNotMatch(transcript,/ERROR:|^FAIL /m);
+assert.match(transcript,/^Resonance checks [1-9]\d*, failures 0\s*$/m);

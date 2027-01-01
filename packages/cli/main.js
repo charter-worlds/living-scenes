@@ -48,6 +48,11 @@ async function main() {
   try { renameSync(tmp, target); } finally { rmSync(tmp, { force: true }); }
 }
 try { await main(); } catch (e) {
-  console.error("living-scenes:", e.message);
-  process.exitCode = 1;
+  const runtime=["EACCES","EPERM","EROFS","ENOSPC"].includes(e.code);
+  const message=e.code==="ENOENT"?"A required input is missing":
+    e.syscall?"File operation failed":e.name==="ZodError"?"Scene or visit has invalid fields":
+    e instanceof SyntaxError?"Invalid JSON":e.message;
+  console.error("living-scenes:", runtime?"SCENE_RUNTIME":"SCENE_INPUT", message);
+  console.error("Hint:",runtime?"Check output permissions and disk space.":"Check the scene and visit. Run living-scenes --help for arguments.");
+  process.exitCode = runtime?2:1;
 }

@@ -29,9 +29,15 @@ var tilt:=.306
 
 func _ready():
 	var args=OS.get_cmdline_user_args()
-	for item in ["test","ridge","shots"]:
+	for item in ["test","ridge","shots","compare"]:
 		if "--"+item in args:mode=item
 	var packet=JSON.parse_string(FileAccess.get_file_as_string("res://ridge.json"))
+	# Control condition changes only the arrival time. Geometry stays put.
+	if mode=="compare" and "--simultaneous" in args:
+		for site in packet.sites:
+			site.at=packet.origin
+			site.arrival=0
+		packet.cues=[]
 	if not wind.mount(packet,{"bank":"grass","signal":"cloth","arrow":"vane"}):
 		push_error("Rebuild ridge.json before opening the ridge")
 		set_process(false)
@@ -94,7 +100,11 @@ func _ready():
 	view(0)
 	wind.play_start()
 	render_pose()
-	if mode=="test":
+	if mode=="compare":
+		set_process(false)
+		panel.visible=false
+		call_deferred("comparison")
+	elif mode=="test":
 		set_process(false)
 		call_deferred("verify")
 	elif mode=="shots":
@@ -283,3 +293,19 @@ func verify():
 	check(flat==flag.edge and vane.rotation.y==0. and Array(grass.values).max()==0.,"reduced motion")
 	print("Ridge check ", "FAIL" if failed else "PASS",", peak tip travel ",high-low," m, stop ",rad_to_deg(maximum)," degrees. Camera reversal and silent seek verified.")
 	get_tree().quit(1 if failed else 0)
+
+func comparison():
+	var out=OS.get_environment("LIVING_CAPTURE")
+	if out.is_empty() or not DirAccess.dir_exists_absolute(out):
+		push_error("Set LIVING_CAPTURE to an empty output directory")
+		get_tree().quit(1)
+		return
+	for i in 144:
+		var dest=out.path_join("ridge-%03d.png"%i)
+		jump(i/30.)
+		await RenderingServer.frame_post_draw
+		if FileAccess.file_exists(dest) or get_viewport().get_texture().get_image().save_png(dest)!=OK:
+			get_tree().quit(1)
+			return
+	print("Ridge comparison complete, 144 frames")
+	get_tree().quit()

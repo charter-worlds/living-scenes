@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+#include "res://finish/grain.gdshaderinc"
 varying vec3 p;
 varying vec3 model;
 varying vec3 n;
@@ -81,6 +82,11 @@ void fragment() {
 		if(p.z< -1. && p.z> -7.3)mottle*=.49+.51*smoothstep(.09,.44,rail);
 		mottle*=.55+.29*smoothstep(.01,.14,min(abs(fract((uv.x+1.)*.5)-.5),abs(fract((uv.y+1.)*.5)-.5)));
 		rough=.58+.25*marks;
+	}
+	if(coated && (finish==0 || finish==1 || finish==4)) {
+		int family=finish==1 ? (c.r>c.g*1.08 ? 2:3) : 0;
+		if(finish==0 && c.r>c.g*1.35 && c.g>c.b*1.15) family=1;
+		c=finish_color(c,model,n,family,rough);
 	}
 	float mist=smoothstep(1.,35.,-p.y);
 	e+=vec3(.025,.080,.12)*mist;

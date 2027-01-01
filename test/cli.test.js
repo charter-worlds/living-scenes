@@ -55,6 +55,6 @@ test("only a missing module produces the optional-adapter hint", () => {
       {encoding:"utf8",timeout:10000,windowsHide:true,stdio:["ignore","pipe","pipe"]}),
       err => err.status === 1 && (code === "ERR_MODULE_NOT_FOUND"
         ? err.stderr.includes("--world needs @living-scenes/ai-rpg")
-        : err.stderr.trim() === "living-scenes: bad adapter specifier"));
+        : /^living-scenes: SCENE_INPUT bad adapter specifier\r?\nHint:/.test(err.stderr)));
   }
 });
