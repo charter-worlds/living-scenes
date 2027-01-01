@@ -18,7 +18,7 @@
         },
         {
           "hash": "f4d63a9f1a0a1633d70decfbb635dda656f9753cb1d7c0a59dfabb7e30ed2e6f",
-          "path": ".github/workflows/publish.yml"
+          "path": ".github/workflows/release.yml"
         }
       ],
       "globs": [
@@ -2602,7 +2602,7 @@
         }
       ],
       "elsewhere": [],
-      "file": ".github/workflows/publish.yml",
+      "file": ".github/workflows/release.yml",
       "gated": [
         {
           "jobs": [
@@ -2954,7 +2954,7 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "23d3f4a55b2d4e7b2b4f4ed1798c5a833bb6efa9",
+    "commit": "1faff8ac0e1be00c2ff3333d7af291e0e39b4518",
     "tracked": 138
   },
   "landings": [
@@ -3009,7 +3009,7 @@
           "confidence": "config"
         },
         {
-          "by": ".github/workflows/publish.yml",
+          "by": ".github/workflows/release.yml",
           "confidence": "config"
         },
         {
@@ -3079,7 +3079,7 @@
           "confidence": "config"
         },
         {
-          "by": ".github/workflows/publish.yml",
+          "by": ".github/workflows/release.yml",
           "confidence": "config"
         },
         {
@@ -3472,7 +3472,7 @@
     {
       "readers": [
         {
-          "by": ".github/workflows/publish.yml",
+          "by": ".github/workflows/release.yml",
           "confidence": "config"
         },
         {

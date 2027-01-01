@@ -1,6 +1,6 @@
 # living-scenes: how it works
 
-Mapped at 2027-01-01 from commit 23d3f4a by Atlas 1.29.0.
+Mapped at 2027-01-01 from commit 1faff8a by Atlas 1.29.0.
 
 ## What this is
 
@@ -8,9 +8,14 @@ Direct wind, props and sound cues in Godot with repeatable, seekable motion and 
 
 12 parts, in GDScript (24 files), JavaScript (22 files), Astro (3 files), CSS (3 files), Python (2 files), TypeScript (2 files), HTML (1 file) and shell (1 file). Work enters through 6 doors; the busiest is Verify, which reaches 6 parts. It publishes to npm. It deploys a site to GitHub Pages. People run living-scenes. People import @charter-worlds/living-scenes. People run the game.
 
-## What changed since the last map
+## What changed since 2027-01-01 (23d3f4a)
 
-This is the first map.
+- Publish (.github/workflows/publish.yml) is no longer a door.
+- Publish (.github/workflows/release.yml) is a new door. It starts by hand. It runs scripts/build.js, scripts/smoke.mjs and test/.
+- examples/lamp.json is now also read by .github/workflows/release.yml.
+- examples/tick.json is now also read by .github/workflows/release.yml.
+- package.json is now also read by .github/workflows/release.yml.
+- 1 file moved, across 1 part.
 
 ## What comes in
 
@@ -98,6 +103,6 @@ Read those in order to follow one run of the game end to end. This path follows 
 - 4 writes and 4 reads go to a path their caller passes, not to this repository.
 - 1 write and 3 reads go to a temporary directory, not to this repository.
 - 8 commands are built at run time and not followed, 1 of them in tests.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
