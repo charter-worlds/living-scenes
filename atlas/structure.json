@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "0ea2357748b55ac3425310936e8f995ef98697773b085d19394acc2d0d6aca35",
+          "hash": "d6e268319f187b1a32e376bae73da6164905491a38d1bfdd22f084945b9f4db6",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -17,7 +17,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "e5ede46fe978d738660cb89f27bb867a8c0ef0a5a9cad66a048abd5b7ae32ff4",
+          "hash": "9cc468af91cdc4f2ea76044cf767e760f9b9a0e24781c9cf328130330ba2908e",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -1312,7 +1312,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 1,
+      "dynamicReads": 3,
       "dynamicSpawns": 11,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 1,
@@ -1355,14 +1355,17 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 41
+              "line": 42
             },
             {
               "kind": "throw",
-              "line": 44
+              "line": 45
             }
           ],
-          "hash": "b8703edf499b8ba821a08260c842a7bf9bae422d15fd613d5802eadc706f81bc",
+          "hash": "1032511387765af6ab9830e3a757b7923fdff60c78e547aa271b0320d3a47c84",
+          "importsFiles": [
+            "scripts/verified-archive.mjs"
+          ],
           "path": "scripts/check-artifact.mjs"
         },
         {
@@ -1371,6 +1374,30 @@
           "hash": "c39d9e688afb2af6c4bd99ab1452b21fefbfdd96875faa879b2c33eff10ef7a4",
           "path": "scripts/smoke.mjs",
           "sequences": []
+        },
+        {
+          "exports": [
+            "verifiedArchive"
+          ],
+          "failurePaths": [
+            {
+              "in": "verifiedArchive",
+              "kind": "throw",
+              "line": 8
+            },
+            {
+              "in": "verifiedArchive",
+              "kind": "throw",
+              "line": 12
+            },
+            {
+              "in": "verifiedArchive",
+              "kind": "throw",
+              "line": 15
+            }
+          ],
+          "hash": "ae08bcf6e2ad4cdab585f59955dc831ad1343c83751ba26909dd2d50fe403a9a",
+          "path": "scripts/verified-archive.mjs"
         },
         {
           "failurePaths": [
@@ -1491,6 +1518,13 @@
       "origin": "authored",
       "outsidePlaces": [
         {
+          "reads": 0,
+          "where": [
+            "caller"
+          ],
+          "writes": 1
+        },
+        {
           "reads": 5,
           "where": [
             "temp"
@@ -1499,9 +1533,12 @@
         }
       ],
       "outsideReads": 5,
-      "outsideWrites": 2,
+      "outsideWrites": 3,
       "role": "code",
-      "testedBy": 0,
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -1983,6 +2020,14 @@
           "testFramework": "node --test"
         },
         {
+          "hash": "c09554f6c5d08dd2c6e0f51082d90e708a3429e9613dfaa151c8461dfc66b3fc",
+          "importsFiles": [
+            "scripts/verified-archive.mjs"
+          ],
+          "path": "test/verified-archive.test.js",
+          "testFramework": "node --test"
+        },
+        {
           "hash": "82bfb38a07a35c768d1b59e11e80f68790d88f61c854c17882e81692fad6464a",
           "importNames": [
             {
@@ -2299,7 +2344,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "site",
@@ -2309,7 +2354,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "ai-rpg",
@@ -2394,7 +2439,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 7,
+          "files": 8,
           "job": "verify",
           "runner": "node --test",
           "step": "5",
@@ -2405,7 +2450,7 @@
         },
         {
           "coverage": true,
-          "files": 7,
+          "files": 8,
           "job": "verify",
           "runner": "node --test",
           "step": "6",
@@ -2635,9 +2680,10 @@
           "dir": "",
           "job": "publish",
           "programs": [
+            "node",
             "npm"
           ],
-          "step": "7"
+          "step": "Verify the reviewed archive and publish that file"
         }
       ],
       "elsewhere": [],
@@ -2650,7 +2696,7 @@
           "pushes": false,
           "sends": [
             "publishesTo:npm",
-            "packages:{\"dir\":\"\",\"name\":\"@charter-worlds/living-scenes\",\"registry\":\"npm\"}"
+            "packages:{\"chosenBy\":\"run\",\"registry\":\"npm\"}"
           ],
           "stages": [],
           "when": {
@@ -2706,6 +2752,10 @@
         {
           "job": "publish",
           "path": "package.json"
+        },
+        {
+          "job": "publish",
+          "path": "scripts/verified-archive.mjs"
         }
       ],
       "name": "Publish",
@@ -2718,12 +2768,12 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "ai-rpg",
@@ -2821,7 +2871,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 7,
+          "files": 8,
           "job": "publish",
           "runner": "node --test",
           "step": "4",
@@ -2917,6 +2967,7 @@
       "stages": [],
       "triggers": [],
       "unplaced": "dist/director/index.js",
+      "unpublished": true,
       "uses": [],
       "usesWorkflowToken": false
     },
@@ -3001,12 +3052,18 @@
       "fromTests": true,
       "kind": "file",
       "to": "examples"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "kind": "file",
+      "to": "scripts"
     }
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "44bf58c6e1466e209069ac3d1c42b1e5366cf9d7",
-    "tracked": 139
+    "commit": "90a3e95868f7df42e42b2890f1fabc5e2ad0764f",
+    "tracked": 141
   },
   "landings": [
     {
@@ -3630,6 +3687,16 @@
     {
       "readers": [
         {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "scripts/verified-archive.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -3859,22 +3926,10 @@
     }
   ],
   "packageFacts": 1,
-  "packagesPublished": [
-    {
-      "doors": [
-        "Publish"
-      ],
-      "how": "named by the publish",
-      "manifest": "package.json",
-      "name": "@charter-worlds/living-scenes",
-      "purl": "pkg:npm/%40charter-worlds/living-scenes",
-      "repository": "https://github.com/charter-worlds/living-scenes",
-      "version": "0.1.0"
-    }
-  ],
+  "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 8,
+  "testFiles": 9,
   "testsNotRun": [
     "tools/test_fit_motion.py"
   ],
