@@ -1,0 +1,41 @@
+{
+  "origin": [
+    2,
+    0
+  ],
+  "speed": 8,
+  "heading": 0,
+  "bearingChange": 22,
+  "strength": 1,
+  "duration": 2.15,
+  "sites": [
+    {
+      "id": "bank",
+      "kind": "grass",
+      "at": [
+        2,
+        0
+      ],
+      "caption": "Grass rustles along the ridge"
+    },
+    {
+      "id": "signal",
+      "kind": "cloth",
+      "at": [
+        6,
+        0
+      ],
+      "caption": "The pennant snaps"
+    },
+    {
+      "id": "arrow",
+      "kind": "vane",
+      "at": [
+        10,
+        0
+      ],
+      "stop": 16,
+      "caption": "The brass stop clicks"
+    }
+  ]
+}
