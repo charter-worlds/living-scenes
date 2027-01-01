@@ -102,5 +102,55 @@ func exercise() -> void:
 	dir.unmount()
 	check(not player.is_playing(), "stop clip when leaving")
 	check(dir.focus_at(p,reachable).is_empty(), "empty after exit")
+	test_spatial(dir, packet)
 	print("Living Scenes Godot ", checks, " checks, ", failures.size(), " failures")
 	quit(0 if failures.is_empty() else 1)
+
+func test_spatial(dir, packet: Dictionary) -> void:
+	var scene := packet.duplicate(true)
+	scene.people = []
+	var anchors := {}
+	for layer in scene.layers:
+		var n: Node3D = OmniLight3D.new() if layer.kind == "glow" else Node3D.new()
+		root.add_child(n)
+		n.position = Vector3(2,3,4)
+		n.rotation.y = 0.4
+		n.scale = Vector3(2,1,1)
+		anchors[layer.id] = n
+	anchors.lantern.light_energy = 2.5
+	var rest: Transform3D = anchors.rope.transform
+	check(dir.mount(scene, anchors, 1.31), "3D packet")
+	var t: Transform3D = anchors.rope.transform
+	var y: Vector3 = anchors.skiff.position
+	var energy: float = anchors.lantern.light_energy
+	check(y.x == 2 and y.z == 4 and y.y != 3, "bob in parent Y")
+	check(t.origin == rest.origin and t.basis != rest.basis and t.basis.z.is_equal_approx(rest.basis.z) and t.basis.get_scale().is_equal_approx(rest.basis.get_scale()), "sway around local Z, preserve anchor and scale")
+	check(energy > 0 and energy != 2.5, "modulate bound light")
+	var samples := {}
+	for layer in scene.layers:
+		var n: Node3D = anchors[layer.id]
+		var roll := rad_to_deg(rest.basis.x.signed_angle_to(n.basis.x,rest.basis.z.normalized()))
+		samples[layer.id] = [roll,n.position.y-3., n.light_energy/2.5-1. if n is Light3D else 0.]
+	print("SPATIAL ", JSON.stringify(samples))
+	var bad := anchors.duplicate()
+	bad.lantern = anchors.skiff
+	check(not dir.mount(scene, bad) and anchors.rope.transform == t, "3D glow needs a light, atomic mount")
+	dir.seek(51.25)
+	dir.seek(1.31)
+	check(anchors.rope.transform == t and anchors.skiff.position == y and anchors.lantern.light_energy == energy, "absolute seek")
+	dir.motion_scale = .5
+	dir.seek(1.31)
+	check(anchors.skiff.position.is_equal_approx(rest.origin.lerp(y,.5)), "host environmental intensity")
+	dir.motion_scale = INF
+	check(dir.motion_scale == .5, "ignore nonfinite scale")
+	dir.motion_scale = 2.
+	check(dir.motion_scale == 1., "clamp scale")
+	dir.reduced_motion = true
+	dir.seek(5.0)
+	check(anchors.rope.transform == rest and anchors.skiff.position == rest.origin and anchors.lantern.light_energy == 2.5, "reduce motion")
+	dir.reduced_motion = false
+	dir.seek(1.0)
+	anchors.skiff.free()
+	dir.seek(2.0)
+	dir.unmount()
+	check(anchors.rope.transform == rest and anchors.lantern.light_energy == 2.5, "unmount after anchor deletion")

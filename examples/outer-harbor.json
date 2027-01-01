@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "id": "outer-harbor",
+  "zone": "roads",
+  "fields": [
+    {
+      "id": "swell",
+      "period": 4.4,
+      "wavelength": 22,
+      "heading": 67,
+      "phase": 0.21
+    },
+    {
+      "id": "westerly",
+      "period": 5.6,
+      "wavelength": 32,
+      "heading": 16
+    }
+  ],
+  "layers": [
+    {
+      "id": "pilot",
+      "kind": "bob",
+      "at": [
+        -10,
+        1.2
+      ],
+      "field": "swell",
+      "amplitude": 0.1237,
+      "lag": 0
+    },
+    {
+      "id": "pilot-roll",
+      "kind": "sway",
+      "at": [
+        -10,
+        1.2
+      ],
+      "field": "swell",
+      "amplitude": 1.9892,
+      "lag": 0.55
+    },
+    {
+      "id": "pilot-signal",
+      "kind": "sway",
+      "at": [
+        -10,
+        1.2
+      ],
+      "field": "westerly",
+      "amplitude": 11,
+      "lag": 0.25
+    },
+    {
+      "id": "pilot-lamp",
+      "kind": "glow",
+      "at": [
+        -10,
+        1.2
+      ],
+      "field": "westerly",
+      "amplitude": 0.23,
+      "lag": 0.07
+    },
+    {
+      "id": "cutter",
+      "kind": "bob",
+      "at": [
+        15,
+        -12
+      ],
+      "field": "swell",
+      "amplitude": 0.1027,
+      "lag": 0
+    },
+    {
+      "id": "cutter-roll",
+      "kind": "sway",
+      "at": [
+        15,
+        -12
+      ],
+      "field": "swell",
+      "amplitude": 1.6518,
+      "lag": 0.55
+    },
+    {
+      "id": "cutter-signal",
+      "kind": "sway",
+      "at": [
+        15,
+        -12
+      ],
+      "field": "westerly",
+      "amplitude": 11,
+      "lag": 0.25
+    },
+    {
+      "id": "cutter-lamp",
+      "kind": "glow",
+      "at": [
+        15,
+        -12
+      ],
+      "field": "westerly",
+      "amplitude": 0.23,
+      "lag": 0.07
+    },
+    {
+      "id": "ketch",
+      "kind": "bob",
+      "at": [
+        48,
+        24
+      ],
+      "field": "swell",
+      "amplitude": 0.1278,
+      "lag": 0
+    },
+    {
+      "id": "ketch-roll",
+      "kind": "sway",
+      "at": [
+        48,
+        24
+      ],
+      "field": "swell",
+      "amplitude": 2.0556,
+      "lag": 0.55
+    },
+    {
+      "id": "ketch-signal",
+      "kind": "sway",
+      "at": [
+        48,
+        24
+      ],
+      "field": "westerly",
+      "amplitude": 11,
+      "lag": 0.25
+    },
+    {
+      "id": "ketch-lamp",
+      "kind": "glow",
+      "at": [
+        48,
+        24
+      ],
+      "field": "westerly",
+      "amplitude": 0.23,
+      "lag": 0.07
+    },
+    {
+      "id": "trader",
+      "kind": "bob",
+      "at": [
+        27,
+        43
+      ],
+      "field": "swell",
+      "amplitude": 0.1009,
+      "lag": 0
+    },
+    {
+      "id": "trader-roll",
+      "kind": "sway",
+      "at": [
+        27,
+        43
+      ],
+      "field": "swell",
+      "amplitude": 1.6228,
+      "lag": 0.55
+    },
+    {
+      "id": "trader-signal",
+      "kind": "sway",
+      "at": [
+        27,
+        43
+      ],
+      "field": "westerly",
+      "amplitude": 11,
+      "lag": 0.25
+    },
+    {
+      "id": "trader-lamp",
+      "kind": "glow",
+      "at": [
+        27,
+        43
+      ],
+      "field": "westerly",
+      "amplitude": 0.23,
+      "lag": 0.07
+    }
+  ]
+}

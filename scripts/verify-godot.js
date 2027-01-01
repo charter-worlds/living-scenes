@@ -15,14 +15,19 @@ process.stdout.write(log);
 assert.equal(result.status, 0);
 assert.doesNotMatch(log, /(?:ERROR:|^FAIL )/m);
 assert.match(log, /^Living Scenes Godot [1-9]\d* checks, 0 failures\s*$/m);
-const samples = JSON.parse(log.match(/^SAMPLES (.*)$/m)[1]);
+const views = [
+  [JSON.parse(log.match(/^SAMPLES (.*)$/m)[1]), 1.25],
+  [JSON.parse(log.match(/^SPATIAL (.*)$/m)[1]), 1.31],
+];
 const {layers} = JSON.parse(readFileSync("godot/landing.json", "utf8"));
-assert.equal(Object.keys(samples).length, layers.length);
-for (const layer of layers) {
-  const axis = ["sway","bob","glow"].indexOf(layer.kind);
-  const expected = sample(layer, 1.25);
-  for (let i = 0; i < 3; i++) {
-    assert.ok(Math.abs(samples[layer.id][i] - (i === axis ? expected : 0)) < 0.0001, layer.id);
+for (const [samples, time] of views) {
+  assert.equal(Object.keys(samples).length, layers.length);
+  for (const layer of layers) {
+    const axis = ["sway","bob","glow"].indexOf(layer.kind);
+    const expected = sample(layer, time);
+    for (let i = 0; i < 3; i++) {
+      assert.ok(Math.abs(samples[layer.id][i] - (i === axis ? expected : 0)) < 0.0001, layer.id);
+    }
   }
+  console.log("Director / Godot parity", layers.length, "anchors at", time, "s");
 }
-console.log("Director / Godot parity", layers.length, "anchors at 1.25 s");

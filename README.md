@@ -70,7 +70,7 @@ living-scenes SCENE VISIT [--world SNAPSHOT] [--forge PROJECT] [--rooms MANIFEST
 
 ## Mount in Godot
 
-Copy `godot/addons/living_scenes` into the host project. Put each moving prop on its own Node2D pivot. Let the host toggle visibility when an object leaves and reserve separate AnimationPlayers for the cast. [The headless scene](godot/verify.gd) exercises the full contract.
+Copy `godot/addons/living_scenes` into the host project. Put each moving prop on its own Node2D or Node3D pivot. Let the host toggle visibility when an object leaves and reserve separate AnimationPlayers for the cast. [The headless scene](godot/verify.gd) exercises the full contract.
 
 ```gdscript
 var stage = preload("res://addons/living_scenes/stage.gd").new()
@@ -84,6 +84,24 @@ if not stage.mount(packet, bindings, scene_seconds):
 ```
 
 Mount a compiled, trusted packet. Pass the host clock on each update to preserve phase. Missing active props, missing bound clips and older ticks for the same room reject the mount. Call `unmount()` when changing timelines or returning to an earlier save. A seek is silent and reconstructs transforms relative to the original pivots. `paused` holds the environmental clock. `reduced_motion` restores prop positions on the next sample. The host controls character playback and audio.
+
+### A harbor in 3D
+
+[Four moorings](examples/outer-harbor.json) share one swell and one gust. At each mooring a parent moves up and down, its hull rolls, a pennant swings and a cabin lamp changes brightness. Give each effect its own pivot. Use the same distance unit for wavelength and ground positions. For the example, use meters and write ground coordinates as `[x, z]`.
+
+```sh
+node packages/cli/main.js examples/outer-harbor.json examples/outer-visit.json --out outer-harbor.json
+```
+
+| Layer | 2D target | 3D target |
+| --- | --- | --- |
+| bob | Add to parent-space Y in canvas units | Add to parent-space Y in world units |
+| sway | Rotate in degrees about the pivot | Rotate in degrees about the original local Z axis |
+| glow | Multiply the original RGB tint | Multiply the original energy of a Light3D |
+
+The host can set `stage.motion_scale` from zero to one to vary wind strength. Set `stage.set_process(false)` when the host owns playback. Drive water, cloth and `stage.seek(seconds)` from one clock for repeatable scrubbing. Seeking emits no timed cues. Keep interaction coordinates in the host’s 2D room plane.
+
+### Signals
 
 | Signal | Host responsibility |
 | --- | --- |
