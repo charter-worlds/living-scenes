@@ -22,5 +22,21 @@ test("reject unsafe numbers and surplus fields", () => {
   for (const patch of [{reflectionMeters: -1}, {reflectionMeters: Infinity}, {audio: true},
     {outer:{...rig.outer,peakDegrees:31}}, {inner:{...rig.inner,decay:0}}])
     assert.throws(() => suspendedPose({...rig,...patch}, 0));
+  assert.throws(() => suspendedPose(null, 0));
   assert.throws(() => suspendedPose(rig, NaN));
+  assert.throws(() => suspendedPose(rig, Infinity));
+  assert.throws(() => suspendedPose(rig, "0.5"));
+});
+test("cached rig revalidates when mutated in place", () => {
+  const mutable = structuredClone(rig);
+  const t = 0.4;
+  const first = suspendedPose(mutable, t);
+  assert.deepEqual(suspendedPose(mutable, t), first);
+  mutable.outer.peakDegrees = 4;
+  const half = suspendedPose(mutable, t);
+  assert.ok(Math.abs(half.outer - first.outer / 2) < 1e-12);
+  mutable.reflectionMeters = 34.3;
+  assert.ok(Math.abs(suspendedPose(mutable, t).returnDelay - 0.1) < 1e-12);
+  mutable.outer.peakDegrees = 31;
+  assert.throws(() => suspendedPose(mutable, t));
 });

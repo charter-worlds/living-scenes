@@ -3,14 +3,19 @@ extends RefCounted
 ## The scene owns geometry, navigation and sound assets.
 signal cue(id: String, caption: String, audible: bool)
 
+const _CUE_EPS := 1.0e-8
+
 var reduced_motion := false
 var muted := false
 var seconds := 0.
 var _tracks := {}
 var _rate := 0.
 var _axis := Vector2.RIGHT
+var _along := Vector3.RIGHT
+var _side := Vector3.BACK
 var _speed := 1.
 var _cues := []
+var _calm_cache := {}
 
 static func _number(value) -> bool:
 	return (value is float or value is int) and is_finite(value)
@@ -64,10 +69,13 @@ func mount(packet, allowed: Dictionary) -> bool:
 		seen[c.id]=true
 		last=c.at
 	_axis=axis
+	_along=Vector3(axis.x,0.,axis.y)
+	_side=Vector3(-axis.y,0.,axis.x)
 	_speed=packet.speed
 	_rate=packet.hz
 	_tracks=next
 	_cues=packet.cues.duplicate(true)
+	_calm_cache.clear()
 	seconds=0.
 	return true
 
@@ -86,9 +94,14 @@ func advance(dt: float) -> void:
 	_cross(before)
 
 func _cross(before: float) -> void:
+	var start := before + _CUE_EPS
+	var end := seconds + _CUE_EPS
 	for c in _cues:
-		if before<c.at and c.at<=seconds:
-			cue.emit(c.id,c.caption,not muted)
+		var at: float = c.at
+		if at > end:
+			break
+		if start < at:
+			cue.emit(c.id, c.caption, not muted)
 
 func position_of(id: String) -> Vector2:
 	return _tracks[id].at
@@ -108,23 +121,63 @@ func sample(id: String, lag:=0.) -> float:
 	var i:=floori(f)
 	return lerpf(data[i],data[i+1],f-i)
 
+func _calm_pennant(width: float, strips: int) -> PackedVector3Array:
+	var key := "%s:%d" % [width, strips]
+	if _calm_cache.has(key):
+		return _calm_cache[key]
+	var points := PackedVector3Array()
+	points.resize(strips + 1)
+	points[0] = Vector3.ZERO
+	var step := width / strips
+	var inv_strips := 1.0 / strips
+	var cur := Vector3.ZERO
+	for i in strips:
+		var u: float = (i + 0.5) * inv_strips
+		var sag: float = -0.54 - 0.28 * u + 0.09 * cos(u * TAU)
+		var twist: float = 0.39 * cos(u * 8.0) - 0.28
+		var horizontal := _along * cos(twist) + _side * sin(twist)
+		cur += step * (horizontal * cos(sag) + Vector3.UP * sin(sag))
+		points[i + 1] = cur
+	_calm_cache[key] = points
+	return points
+
 ## Build the top edge by walking unit tangents. Extrude each section vertically
 ## to keep both fibre lengths constant, including at a free swallowtail.
 func pennant(id: String, width: float, strips: int) -> PackedVector3Array:
-	var points:=PackedVector3Array([Vector3.ZERO])
-	if width<=0 or not is_finite(width) or strips<1 or strips>512 or not _tracks.has(id):return points
-	var along:=Vector3(_axis.x,0.,_axis.y)
-	var side:=Vector3(-_axis.y,0.,_axis.x)
-	var step:=width/strips
+	if width <= 0 or not is_finite(width) or strips < 1 or strips > 512 or not _tracks.has(id):
+		return PackedVector3Array([Vector3.ZERO])
+	if reduced_motion:
+		return _calm_pennant(width, strips)
+	var track: Dictionary = _tracks[id]
+	var start: float = track.start
+	var data: PackedFloat64Array = track.data
+	var max_idx: int = data.size() - 1
+	var age: float = seconds - start
+	if age <= 0.0 or (age - width / 5.8) * _rate >= max_idx:
+		return _calm_pennant(width, strips)
+	var points := PackedVector3Array()
+	points.resize(strips + 1)
+	points[0] = Vector3.ZERO
+	var step := width / strips
+	var inv_strips := 1.0 / strips
+	var lag_scale := width / 5.8
+	var cur := Vector3.ZERO
 	for i in strips:
-		var u:float=(i+.5)/strips
-		var age:float=seconds-_tracks[id].start
-		var local:=age-width*u/5.8
-		var power:=sample(id,width*u/5.8)
-		var sag:float=-.54-.28*u+.09*cos(u*TAU)
-		var twist:float=.39*cos(u*8.)-.28
-		var angle:=lerpf(sag,.12+.38*sin(local*12.+.5)*(.24+.76*u),power)
-		var yaw:=lerpf(twist,.69*sin(local*12.+1.8)*(.36+.64*u),power)
-		var horizontal:=along*cos(yaw)+side*sin(yaw)
-		points.append(points[-1]+step*(horizontal*cos(angle)+Vector3.UP*sin(angle)))
+		var u: float = (i + 0.5) * inv_strips
+		var local := age - lag_scale * u
+		var f: float = local * _rate
+		var power := 0.0
+		if f > 0.0 and f < max_idx:
+			var idx := floori(f)
+			power = lerpf(data[idx], data[idx + 1], f - idx)
+		var sag: float = -0.54 - 0.28 * u + 0.09 * cos(u * TAU)
+		var twist: float = 0.39 * cos(u * 8.0) - 0.28
+		var angle := sag
+		var yaw := twist
+		if power != 0.0:
+			angle = lerpf(sag, 0.12 + 0.38 * sin(local * 12.0 + 0.5) * (0.24 + 0.76 * u), power)
+			yaw = lerpf(twist, 0.69 * sin(local * 12.0 + 1.8) * (0.36 + 0.64 * u), power)
+		var horizontal := _along * cos(yaw) + _side * sin(yaw)
+		cur += step * (horizontal * cos(angle) + Vector3.UP * sin(angle))
+		points[i + 1] = cur
 	return points

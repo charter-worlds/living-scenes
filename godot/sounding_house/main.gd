@@ -165,8 +165,9 @@ func sightline(ray):
 		halo.visible=not (enabled and d.dot(ray)>.83 and d.cross(ray).length()<radius+.28)
 
 func display():
-	hall.tick(0. if still else age)
-	bell.tick(0. if still else age)
+	var ambient_time=age if mode=="film" else time
+	hall.tick(0. if still else ambient_time)
+	bell.tick(0. if still else ambient_time)
 	bell.sample(time,brace,still)
 	var load_turn=smoothstep(.075,1.41,time)
 	var pay_out=smoothstep(1.41,3.34,time)
@@ -182,6 +183,7 @@ func display():
 func jump(t):
 	audio.halt()
 	playing=false
+	if mode!="film":audio.pause(true)
 	time=clampf(t,0.,Bell.RUN)
 	age=time
 	display()
@@ -190,8 +192,10 @@ func choose(shield):
 	brace=shield
 	audio.halt()
 	time=0.
+	age=0.
 	display()
 	playing=true
+	audio.pause(false)
 
 func toggle():
 	if time>=Bell.RUN:jump(0.)
@@ -202,6 +206,7 @@ func advance(dt):
 	var before=time
 	time=minf(time+dt,Bell.RUN)
 	if absf(time-Bell.CONTACT)<.00000001:time=Bell.CONTACT
+	if mode!="film":age=time
 	display()
 	audio.advance(before,time,brace)
 	if time>=Bell.RUN:playing=false
@@ -210,9 +215,7 @@ func _process(dt):
 	if mode=="film":
 		film()
 		return
-	if not still:age+=dt
 	if playing:advance(dt)
-	elif not still:hall.tick(age)
 
 func film():
 	# Use the same scene and event clock as interactive playback.
@@ -403,6 +406,37 @@ func verify():
 	expect(audio.returned,"Return caption")
 	jump(1.7)
 	expect(not audio.returned,"False echo on seek")
+	# Runtime _process pause/resume/replay parity against direct seek.
+	var saved_mode=mode
+	mode=""
+	key(KEY_A)
+	expect(age==0. and time==0. and not audio.air.stream_paused,"Replay resets ambient clock and unpauses ambience")
+	for i in 60:
+		_process(1./60.)
+	key(KEY_SPACE)
+	expect(not playing and audio.air.stream_paused,"Pause freezes playback and ambience")
+	var paused_time=time
+	var paused_fire=hall.fires[0][0].light_energy
+	var paused_mote=hall.motes[0][0].position
+	var paused_hall_age=hall.finishes[2].get_shader_parameter("age")
+	var paused_bell_age=bell.finishes[3].get_shader_parameter("age")
+	for i in 30:
+		_process(0.1)
+	expect(time==paused_time and hall.fires[0][0].light_energy==paused_fire and hall.motes[0][0].position==paused_mote,"Paused _process holds ambient lights and motes")
+	expect(hall.finishes[2].get_shader_parameter("age")==paused_hall_age and bell.finishes[3].get_shader_parameter("age")==paused_bell_age,"Paused _process holds hall and bell shaders")
+	key(KEY_SPACE)
+	expect(playing and not audio.air.stream_paused,"Resume unpauses playback and ambience")
+	for i in 30:
+		_process(1./60.)
+	var resumed_time=time
+	var resumed_fire=hall.fires[0][0].light_energy
+	var resumed_mote=hall.motes[0][0].position
+	var resumed_hall_age=hall.finishes[2].get_shader_parameter("age")
+	var resumed_bell_age=bell.finishes[3].get_shader_parameter("age")
+	jump(resumed_time)
+	expect(is_equal_approx(hall.fires[0][0].light_energy,resumed_fire) and hall.motes[0][0].position.is_equal_approx(resumed_mote),"Paused/resumed ambient matches direct seek")
+	expect(is_equal_approx(hall.finishes[2].get_shader_parameter("age"),resumed_hall_age) and is_equal_approx(bell.finishes[3].get_shader_parameter("age"),resumed_bell_age),"Hall and bell shaders match direct seek")
+	mode=saved_mode
 	audio.silence(true)
 	print("Foundry ",checks," checks, peak ",max_travel," m, ","FAIL" if failed else "PASS")
 	get_tree().quit(1 if failed else 0)

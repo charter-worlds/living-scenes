@@ -1,5 +1,6 @@
 extends RefCounted
 ## Two damped rotations in local space. Sample independently of playback.
+## Bind pose uses a horizontal local X axle; negative rotation about X swings -Y toward +Z.
 var _rig := {}
 
 static func _within(v, lo, hi) -> bool:

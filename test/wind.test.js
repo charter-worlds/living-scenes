@@ -53,3 +53,11 @@ test("reject lost bindings, invalid motion and commands masquerading as weather"
   assert.throws(()=>windSample(packet,"arrow",NaN));
   assert.throws(()=>windSample(packet,"bank",1,-2));
 });
+test("windSample cached site index stays accurate across repeated lookups",()=>{
+  const copy = structuredClone(packet);
+  assert.equal(windSample(copy,"signal",.75),windSample(packet,"signal",.75));
+  assert.equal(windSample(copy,"bank",.75),windSample(packet,"bank",.75));
+  copy.sites.pop();
+  assert.throws(()=>windSample(copy,"arrow",.75));
+  assert.equal(windSample(copy,"bank",.75),windSample(packet,"bank",.75));
+});

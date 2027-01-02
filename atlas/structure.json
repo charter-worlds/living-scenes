@@ -9,16 +9,28 @@
       "externals": 0,
       "files": [
         {
-          "hash": "d6e268319f187b1a32e376bae73da6164905491a38d1bfdd22f084945b9f4db6",
+          "hash": "1462a9734d8797be6081fbe6ae8da7455fa3f676b3ec1cbbe62a31d7c382039f",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "27f7840017fb15df13c28063b1dd89be778673e3161467b942993bd7b7b127a3",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "0a0cadd55ba88aa206b4a4944a144605670b3ad7755c1bcb38ab07b41d96e95b",
+          "hash": "8c3b0c2d4ae02be9a4edcfd90e0123edb718c93815c277db64d7675ddfc0d9d1",
+          "path": ".github/workflows/codeql.yml"
+        },
+        {
+          "hash": "dc4b64875053fbc8ec37dbb6c841d26ef7fe05b52c14ed5c457695ccc45690b2",
           "path": ".github/workflows/pages.yml"
         },
         {
           "hash": "9cc468af91cdc4f2ea76044cf767e760f9b9a0e24781c9cf328130330ba2908e",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "05cac0b7889fa201a8b0ff9a9b3fac1ca8767ccd58ce83031fbc918b4a8cd264",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -52,15 +64,15 @@
             {
               "in": "fromEngine",
               "kind": "throw",
-              "line": 25
+              "line": 26
             },
             {
               "in": "fromEngine",
               "kind": "throw",
-              "line": 28
+              "line": 30
             }
           ],
-          "hash": "3888606a56b61ec23fd6b2122720301e455bcb8e15edd962d2d90aa944d799fb",
+          "hash": "e4ac3510a49b2a9453a276107c9381a7029d3b7ef4cc9bb210414fe58e7682f4",
           "importNames": [
             {
               "form": "import",
@@ -100,7 +112,7 @@
               "line": 4,
               "names": [
                 {
-                  "name": "Scene"
+                  "name": "parseScene"
                 },
                 {
                   "name": "direct"
@@ -200,7 +212,7 @@
               "line": 50
             }
           ],
-          "hash": "a25e7b88d2004b2666140024e912c3849cfc902b1bce6f3355d2c6f3ae26d2a9",
+          "hash": "982e83b2655f118d65c0ed7b15e1f8b5430392d403f77d2eaf92f83677e94f4e",
           "importNames": [
             {
               "form": "import",
@@ -210,7 +222,7 @@
                   "name": "direct"
                 },
                 {
-                  "name": "Scene"
+                  "name": "parseScene"
                 },
                 {
                   "name": "auditRoom"
@@ -299,36 +311,37 @@
             "direct",
             "focus",
             "forgeLayers",
+            "parseScene",
             "sample"
           ],
           "failurePaths": [
             {
               "in": "direct",
               "kind": "throw",
-              "line": 23
+              "line": 33
             },
             {
               "in": "effects",
               "kind": "throw",
-              "line": 31
+              "line": 51
             },
             {
               "in": "sample",
               "kind": "throw",
-              "line": 45
+              "line": 65
             },
             {
               "in": "auditRoom",
               "kind": "throw",
-              "line": 64
+              "line": 96
             },
             {
               "in": "forgeLayers",
               "kind": "throw",
-              "line": 71
+              "line": 103
             }
           ],
-          "hash": "1e1ca69fca994312c00c72b8bfdd2989518971ffe31c0809097ba1d8c2982a09",
+          "hash": "893cc3eb0b72eb72f58f01c2623440ad5748ec36908d672fd48c32f1f81bfa8b",
           "importOrder": [
             "packages/director/schema.js",
             "packages/director/wind.js",
@@ -346,7 +359,7 @@
           "path": "packages/director/package.json"
         },
         {
-          "hash": "a72d242c488c00f26a6b09e517bff8f07202bcd84a95222f4ff2ddd222ccca6b",
+          "hash": "3f0e224e5072524dc4fc3b2e49d7e65409ad7098c1fb4450ab800fcbf152cde6",
           "importNames": [
             {
               "form": "import",
@@ -373,7 +386,14 @@
           "exports": [
             "suspendedPose"
           ],
-          "hash": "d8266b71b10443f21dd5fc5b332a40789f6290950235f1cb6993970a6c94ec2c",
+          "failurePaths": [
+            {
+              "in": "suspendedPose",
+              "kind": "throw",
+              "line": 62
+            }
+          ],
+          "hash": "5dab6dd5d85bf0299c87430fab6b6ca274a89752b30ee0d67c90da3c3d18ae47",
           "importNames": [
             {
               "form": "import",
@@ -410,15 +430,15 @@
             {
               "in": "windSample",
               "kind": "throw",
-              "line": 80
+              "line": 91
             },
             {
               "in": "windSample",
               "kind": "throw",
-              "line": 82
+              "line": 93
             }
           ],
-          "hash": "5ddec180cb1adf86e3803b4c0c27d46dd25591a11f21d34a783210bccc511ffe",
+          "hash": "d913d4adc1fc4bb7e7d0bc4525a3a8d2642cda16cbfc38f34f0f329f09f74db9",
           "importNames": [
             {
               "form": "import",
@@ -453,14 +473,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 1,
+          "reads": 5,
           "where": [
             "caller"
           ],
           "writes": 0
         }
       ],
-      "outsideReads": 1,
+      "outsideReads": 5,
       "role": "code",
       "testRunners": [
         "node --test"
@@ -767,7 +787,7 @@
             "seek",
             "unmount"
           ],
-          "hash": "b92882fdd80442bfb55b43b3d271dc10e8de56a54ab1463d7d52db243b7243fc",
+          "hash": "9ef4a73dac8abb6ed460f5cd51cf6b2691f3e272bd90a7f0cf789f28eda079e1",
           "path": "godot/addons/living_scenes/stage.gd"
         },
         {
@@ -776,7 +796,7 @@
             "return_delay",
             "sample"
           ],
-          "hash": "7434d8754fde540c06eebcd4cb2e62c76b02a94b27a6ce60f194bc8f75d12fe2",
+          "hash": "b92024755640e944d858736445556f13760c1446e1598db97d89bf6f73112773",
           "path": "godot/addons/living_scenes/suspension.gd"
         },
         {
@@ -791,7 +811,7 @@
             "sample",
             "seek"
           ],
-          "hash": "073e97b964636ee64444fa949917137ded0e1e29dfa829a1709c454a64da1f84",
+          "hash": "fb18d10832f4815779d3ee9618d4996f0459978968430e94537d63a488b47d1d",
           "path": "godot/addons/living_scenes/wind.gd"
         },
         {
@@ -929,7 +949,7 @@
             "verify",
             "view"
           ],
-          "hash": "b768c482aa315d71ac546609673cdf2d96dac23db5f42a9851dff6910fa78e8b",
+          "hash": "c117ea3b3739f63eb0ca692b9c3582b50275f3f376f971eb22b7b75ff28f87e4",
           "importOrder": [
             "godot/addons/living_scenes/wind.gd",
             "godot/last_post/fixtures.gd",
@@ -1026,7 +1046,7 @@
             "wave",
             "winch"
           ],
-          "hash": "54379a21f26d94c3b28c34d07ecb74206396300465effa912d346f360d4db65a",
+          "hash": "d1548c859a798e2bd20cb1806d1ff0f297fb080c56abf2322394b5f3974e7530",
           "importsFiles": [
             "godot/addons/living_scenes/resonance.gd"
           ],
@@ -1115,7 +1135,7 @@
             "verify",
             "view"
           ],
-          "hash": "9de0f3eb7bb0f08aba269df14e3410c4d5ec87ad5e527d7a7deb9ea0ea56e32d",
+          "hash": "a086a5c7c08be6b40a1ee5bc7eb764004fe353bd68809a6c377735902d70fc48",
           "importOrder": [
             "godot/sounding_house/hall.gd",
             "godot/sounding_house/bell.gd",
@@ -1163,11 +1183,12 @@
             "test_bind",
             "test_host_clock",
             "test_motion",
+            "test_multi_rate_cues",
             "test_nested_pivots",
             "test_rejected_room",
             "test_spatial"
           ],
-          "hash": "f92c40bcf826368d68e10833122f38e8924011d84ad05fd27f2662bb9cc66c24",
+          "hash": "55f83157d15db0692782c67e55e0b24c0540094a885145de5e46bc63d5f8d9ea",
           "importOrder": [
             "godot/addons/living_scenes/stage.gd",
             "godot/addons/living_scenes/motion.gd",
@@ -1194,7 +1215,7 @@
           "exports": [
             "expect"
           ],
-          "hash": "980bf06b8add75d0184e4607c0f9ff565e9c64b6493d56931c8dbb941e33ad89",
+          "hash": "2bf79c9359f10ee31d8257d9ad92ba9dd445b01913056356ea5a67d5902a0cf2",
           "importsFiles": [
             "godot/addons/living_scenes/wind.gd"
           ],
@@ -1288,6 +1309,10 @@
           "path": "SHIP_GATE.md"
         },
         {
+          "hash": "91a2f490382bc505acc6e46e28b9ba924f677d0fc412604596d3c269029ac13a",
+          "path": "codecov.yml"
+        },
+        {
           "hash": "2a4cab8c63d14a7905052b277de69e5bec57643e69443219a346b3e8cb573f05",
           "path": "package-lock.json"
         },
@@ -1312,7 +1337,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 3,
+      "dynamicReads": 4,
       "dynamicSpawns": 11,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 1,
@@ -1469,6 +1494,13 @@
           "path": "scripts/verify-godot.js"
         },
         {
+          "entry": "collect",
+          "entryRule": 1,
+          "hash": "7f01012f4a7fda947f4f6c96a596b6664a356abc194aeff9ed446c01d51716ea",
+          "path": "scripts/verify-site.mjs",
+          "sequences": []
+        },
+        {
           "failurePaths": [
             {
               "kind": "throw",
@@ -1525,6 +1557,28 @@
           "writes": 1
         },
         {
+          "reads": 1,
+          "where": [
+            "caller",
+            "cwd:site/"
+          ],
+          "writes": 0
+        },
+        {
+          "reads": 2,
+          "where": [
+            "cwd:examples/"
+          ],
+          "writes": 0
+        },
+        {
+          "reads": 7,
+          "where": [
+            "cwd:site/"
+          ],
+          "writes": 0
+        },
+        {
           "reads": 5,
           "where": [
             "temp"
@@ -1532,7 +1586,7 @@
           "writes": 2
         }
       ],
-      "outsideReads": 5,
+      "outsideReads": 15,
       "outsideWrites": 3,
       "role": "code",
       "testRunners": [
@@ -1865,7 +1919,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "8179d378d9ecf0ed21a84c715847145a69069f2962f4f1e38d85f8bfb13627dd",
+          "hash": "fd3aa9a6c4d38ed0eb3f4efeb59b17e22d7331662183982a7fa341745e9f3594",
           "importNames": [
             {
               "form": "import",
@@ -1873,6 +1927,9 @@
               "names": [
                 {
                   "name": "direct"
+                },
+                {
+                  "name": "parseScene"
                 },
                 {
                   "name": "Scene"
@@ -1991,7 +2048,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "686e77cf7264aae01b274113e8a7c90924390629847edaf2534025f476119394",
+          "hash": "3b749f02e1f9a96c6235a2a887e7732d2960e39b058d91fc36a121719ad8867d",
           "importNames": [
             {
               "form": "import",
@@ -2028,7 +2085,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "82bfb38a07a35c768d1b59e11e80f68790d88f61c854c17882e81692fad6464a",
+          "hash": "08f8f93031ed12dfef1aa524391c52de5c1be0e58584f3c57939e2d2a8fa6440",
           "importNames": [
             {
               "form": "import",
@@ -2219,7 +2276,7 @@
       "commands": [
         {
           "dir": "",
-          "job": "verify",
+          "job": "verify-ubuntu",
           "programs": [
             "npm"
           ],
@@ -2227,7 +2284,7 @@
         },
         {
           "dir": "",
-          "job": "verify",
+          "job": "verify-ubuntu",
           "programs": [
             "npm"
           ],
@@ -2235,7 +2292,7 @@
         },
         {
           "dir": "site",
-          "job": "verify",
+          "job": "verify-ubuntu",
           "programs": [
             "npm"
           ],
@@ -2243,15 +2300,15 @@
         },
         {
           "dir": "",
-          "job": "verify",
+          "job": "verify-ubuntu",
           "programs": [
-            "npm"
+            "node"
           ],
           "step": "5"
         },
         {
           "dir": "",
-          "job": "verify",
+          "job": "verify-ubuntu",
           "programs": [
             "npm"
           ],
@@ -2259,19 +2316,51 @@
         },
         {
           "dir": "",
-          "job": "verify",
+          "job": "verify-ubuntu",
           "programs": [
-            "npx"
+            "npm"
           ],
           "step": "7"
         },
         {
           "dir": "",
-          "job": "verify",
+          "job": "verify-ubuntu",
+          "programs": [
+            "npx"
+          ],
+          "step": "8"
+        },
+        {
+          "dir": "",
+          "job": "verify-ubuntu",
           "programs": [
             "npm"
           ],
-          "step": "8"
+          "step": "9"
+        },
+        {
+          "dir": "",
+          "job": "verify-matrix",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        },
+        {
+          "dir": "",
+          "job": "verify-matrix",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "echo"
+          ],
+          "step": "Require all verification jobs to succeed"
         }
       ],
       "elsewhere": [],
@@ -2279,7 +2368,7 @@
       "jobs": [
         {
           "basis": "declared",
-          "name": "verify",
+          "name": "verify-ubuntu",
           "runsOn": [
             {
               "labels": [
@@ -2308,6 +2397,59 @@
         },
         {
           "basis": "declared",
+          "name": "verify-matrix",
+          "runsOn": [
+            {
+              "labels": [
+                "macos-latest"
+              ],
+              "platform": {
+                "cpu": "arm64",
+                "os": "darwin"
+              }
+            },
+            {
+              "labels": [
+                "windows-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "os": "win32"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "${{ matrix.node-version }}"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "verify",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
           "name": "coverage",
           "runsOn": [
             {
@@ -2326,11 +2468,19 @@
       "landings": [],
       "mentions": [
         {
-          "job": "verify",
+          "job": "verify-matrix",
           "path": "examples/lamp.json"
         },
         {
-          "job": "verify",
+          "job": "verify-ubuntu",
+          "path": "examples/lamp.json"
+        },
+        {
+          "job": "verify-matrix",
+          "path": "examples/tick.json"
+        },
+        {
+          "job": "verify-ubuntu",
           "path": "examples/tick.json"
         }
       ],
@@ -2344,7 +2494,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "site",
@@ -2387,22 +2537,37 @@
       "readers": [],
       "runs": [
         {
-          "job": "verify",
+          "job": "verify-matrix",
           "path": "scripts/build.js",
           "runKind": "executes"
         },
         {
-          "job": "verify",
+          "job": "verify-ubuntu",
+          "path": "scripts/build.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify-ubuntu",
           "path": "scripts/check-artifact.mjs",
           "runKind": "executes"
         },
         {
-          "job": "verify",
+          "job": "verify-matrix",
           "path": "scripts/smoke.mjs",
           "runKind": "executes"
         },
         {
-          "job": "verify",
+          "job": "verify-ubuntu",
+          "path": "scripts/smoke.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify-ubuntu",
+          "path": "scripts/verify-site.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify-ubuntu",
           "matched": true,
           "path": "site/astro.config.mjs",
           "runKind": "executes",
@@ -2410,7 +2575,7 @@
         },
         {
           "directory": true,
-          "job": "verify",
+          "job": "verify-ubuntu",
           "matched": true,
           "path": "site/src/",
           "runKind": "executes",
@@ -2418,13 +2583,20 @@
         },
         {
           "directory": true,
-          "job": "verify",
+          "job": "verify-matrix",
+          "matched": true,
+          "path": "test/",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "verify-ubuntu",
           "matched": true,
           "path": "test/",
           "runKind": "executes"
         }
       ],
-      "runsCount": 6,
+      "runsCount": 7,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2440,9 +2612,9 @@
       "tests": [
         {
           "files": 8,
-          "job": "verify",
+          "job": "verify-ubuntu",
           "runner": "node --test",
-          "step": "5",
+          "step": "6",
           "through": [
             "npm run verify",
             "npm test"
@@ -2451,11 +2623,21 @@
         {
           "coverage": true,
           "files": 8,
-          "job": "verify",
+          "job": "verify-ubuntu",
           "runner": "node --test",
-          "step": "6",
+          "step": "7",
           "through": [
             "npm run coverage"
+          ]
+        },
+        {
+          "files": 8,
+          "job": "verify-matrix",
+          "runner": "node --test",
+          "step": "3",
+          "through": [
+            "npm run verify",
+            "npm test"
           ]
         }
       ],
@@ -2481,6 +2663,82 @@
     },
     {
       "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/codeql.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analyze",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "CodeQL",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push"
+        },
+        {
+          "cron": "37 6 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "github/codeql-action/analyze",
+        "github/codeql-action/init"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
       "commands": [
         {
           "dir": "site",
@@ -2489,6 +2747,14 @@
             "npm"
           ],
           "step": "2"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "node"
+          ],
+          "step": "Verify built HTML, handbook routes, and internal links"
         }
       ],
       "elsewhere": [],
@@ -2572,6 +2838,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "site",
           "depth": 0,
           "files": 7
@@ -2579,6 +2850,16 @@
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "build",
+          "path": "scripts/verify-site.mjs",
+          "runKind": "executes",
+          "when": {
+            "branches": [
+              "main"
+            ]
+          }
+        },
         {
           "job": "build",
           "matched": true,
@@ -2605,7 +2886,7 @@
           }
         }
       ],
-      "runsCount": 2,
+      "runsCount": 3,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2896,6 +3177,75 @@
       "usesWorkflowToken": false
     },
     {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 17 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
       "app": "game",
       "checksCount": 0,
       "commands": [],
@@ -3060,10 +3410,10 @@
       "to": "scripts"
     }
   ],
-  "engine": "1.29.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "90a3e95868f7df42e42b2890f1fabc5e2ad0764f",
-    "tracked": 141
+    "commit": "7f1b25a128c159dadfbd22780b394a53f225cab8",
+    "tracked": 146
   },
   "landings": [
     {
@@ -3765,7 +4115,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Verify, job verify, step 4: npm ci in site",
+      "roleFrom": "door Verify, job verify-ubuntu, step 4: npm ci in site",
       "version": "0.0.1"
     }
   ],

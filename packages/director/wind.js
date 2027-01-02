@@ -75,10 +75,21 @@ export function bakeWind(input) {
     sites, cues:cues.sort((a,b)=>a.at-b.at)};
 }
 
+const siteIndexCache = new WeakMap();
+
+function siteLookup(packet, id) {
+  let index = siteIndexCache.get(packet);
+  if (!index || index.size !== packet.sites.length) {
+    index = new Map(packet.sites.map(s => [s.id, s]));
+    siteIndexCache.set(packet, index);
+  }
+  return index.get(id);
+}
+
 export function windSample(packet,id,seconds,lag=0) {
   if (!Number.isFinite(seconds) || !Number.isFinite(lag) || lag<0)
     throw Error("Expected a finite time and nonnegative delay");
-  const site=packet.sites.find(s=>s.id===id);
+  const site=siteLookup(packet,id);
   if (!site) throw Error("Unknown wind site " + id);
   const f=(seconds-site.arrival-lag)*packet.hz;
   if (f<=0 || f>=site.samples.length-1) return 0;

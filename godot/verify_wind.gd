@@ -27,12 +27,39 @@ func _initialize():
 	expect(wind.sample("bank",wind.delay_for(Vector2(4,0)))==wind.sample("signal"),"distance lag")
 	expect(wind.delay_for(Vector2(0,2))==0.,"across front")
 	expect(wind.position_of("signal")==Vector2(6,0),"site")
-	for rate in [30,60,120]:
-		wind.seek(0.)
-		for i in rate*2:wind.advance(1./rate)
+	var rate_cues:=[]
+	for rate in [30,60,120,144]:
+		sounds.clear()
+		wind.play_start()
+		var dt:=1.0/float(rate)
+		for i in rate*2:wind.advance(dt)
 		expect(is_equal_approx(wind.sample("arrow"),deg_to_rad(16.)),"shaft stop")
+		rate_cues.append(sounds.duplicate())
 		wind.seek(.75)
 		expect(wind.pennant("signal",2.6,32)==shape,"rewind")
+	for c in rate_cues:
+		expect(c==rate_cues[0],"multi-rate wind cue parity")
+	# Check rational cue timestamps across 30, 60, 120, and 144 Hz.
+	var rational=clip.duplicate(true)
+	rational.cues=[
+		{"id":"bank","at":0.5,"caption":"Bank"},
+		{"id":"signal","at":1.0,"caption":"Signal"},
+		{"id":"arrow","at":1.5,"caption":"Arrow"},
+	]
+	var rwind=Wind.new()
+	expect(rwind.mount(rational,allow),"mount rational cue clip")
+	var rfired:=[]
+	rwind.cue.connect(func(id,_caption,_audible):rfired.append(id))
+	var rcounts:=[]
+	for rate in [30,60,120,144]:
+		rfired.clear()
+		rwind.play_start()
+		var dt:=1.0/float(rate)
+		for i in int(round(1.5*rate)):
+			rwind.advance(dt)
+		rcounts.append(rfired.duplicate())
+	for c in rcounts:
+		expect(c==["bank","signal","arrow"],"rational wind cues at 1.5s match across rates")
 	var length_error:=0.
 	for frame in 301:
 		wind.seek(frame/60.)

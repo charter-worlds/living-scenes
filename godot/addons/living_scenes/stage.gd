@@ -5,6 +5,29 @@ signal performance_requested(actor_id: String, clip: String)
 signal cue_reached(cue_id: String, position: Vector2, caption: String, audible: bool)
 signal action_requested(hotspot: String, verb: String, tick: int)
 
+const _CUE_EPS := 1.0e-8
+const _KIND_SWAY := 0
+const _KIND_BOB := 1
+const _KIND_GLOW := 2
+
+class _CompiledLayer:
+	var target: Node
+	var is_3d: bool
+	var kind: int
+	var rest_transform
+	var rest_brightness
+	var axis_z: Vector3
+	var omega: float
+	var phase_rad: float
+	var gain: float
+
+class _CompiledCue:
+	var id: String
+	var at: Vector2
+	var caption: String
+	var period: float
+	var phase: float
+
 var reduced_motion := false
 ## Optional shared environmental intensity. Never scales performance, cues or actions.
 var motion_scale := 1.0:
@@ -16,9 +39,14 @@ var paused := false
 var _stage: Dictionary = {}
 var _targets: Dictionary = {}
 var _rest: Dictionary = {}
+var _compiled_layers: Array = []
+var _compiled_cues: Array = []
 var _playing: Dictionary = {}
 var _focus := ""
 var _clock := 0.0
+
+static func _cue_index(seconds: float, period: float, phase: float) -> int:
+	return int(floor((seconds + _CUE_EPS) / period + phase))
 
 func _point(entry: Dictionary) -> Vector2:
 	return Vector2(entry.at[0], entry.at[1])
@@ -52,6 +80,8 @@ func unmount() -> void:
 	_playing.clear()
 	_stage.clear()
 	_targets.clear()
+	_compiled_layers.clear()
+	_compiled_cues.clear()
 	_focus = ""
 	_clock = 0.0
 
@@ -98,10 +128,33 @@ func mount(packet: Dictionary, targets: Dictionary, at_seconds: float = 0.0) -> 
 	_targets = targets.duplicate()
 	_stage = packet.duplicate(true)
 	_focus = ""
+	_compiled_layers.clear()
 	for layer in _stage.layers:
 		var target = _targets[layer.id]
+		var is_3d: bool = target is Node3D
 		var brightness = target.self_modulate if target is Node2D else (target.light_energy if target is Light3D else null)
 		_rest[layer.id] = [target.transform, brightness]
+		var compiled := _CompiledLayer.new()
+		compiled.target = target
+		compiled.is_3d = is_3d
+		compiled.kind = _KIND_SWAY if layer.kind == "sway" else (_KIND_BOB if layer.kind == "bob" else _KIND_GLOW)
+		compiled.rest_transform = target.transform
+		compiled.rest_brightness = brightness
+		if is_3d and compiled.kind == _KIND_SWAY:
+			compiled.axis_z = target.transform.basis.z.normalized()
+		compiled.omega = TAU / float(layer.period)
+		compiled.phase_rad = TAU * float(layer.phase)
+		compiled.gain = (1.0 - float(layer.shelter)) * float(layer.amplitude)
+		_compiled_layers.append(compiled)
+	_compiled_cues.clear()
+	for cue in _stage.cues:
+		var compiled_cue := _CompiledCue.new()
+		compiled_cue.id = cue.id
+		compiled_cue.at = _point(cue)
+		compiled_cue.caption = cue.caption
+		compiled_cue.period = float(cue.period)
+		compiled_cue.phase = float(cue.phase)
+		_compiled_cues.append(compiled_cue)
 	seek(at_seconds)
 	var previous := _playing
 	_playing = {}
@@ -119,33 +172,46 @@ func seek(seconds: float) -> void:
 	if not is_finite(seconds) or seconds < 0.0:
 		return
 	_clock = seconds
-	for layer in _stage.get("layers", []):
-		var target = _targets[layer.id]
+	var active_scale := 0.0 if reduced_motion else motion_scale
+	for layer in _compiled_layers:
+		var target: Node = layer.target
 		if not is_instance_valid(target):
 			continue
-		var rest: Array = _rest[layer.id]
-		var turn: float = TAU * (seconds / layer.period + layer.phase)
-		var amount: float = motion_scale * (1.0 - layer.shelter) * layer.amplitude * (0.8 * sin(turn) + 0.2 * sin(2.0 * turn))
-		if reduced_motion:
-			amount = 0.0
-		if target is Node3D:
-			if layer.kind == "glow":
-				target.light_energy = rest[1] * (1.0 + amount)
+		var scale: float = active_scale * layer.gain
+		if scale == 0.0:
+			if layer.is_3d:
+				if layer.kind == _KIND_GLOW:
+					target.light_energy = layer.rest_brightness
+				else:
+					target.transform = layer.rest_transform
+			else:
+				if layer.kind == _KIND_GLOW:
+					target.self_modulate = layer.rest_brightness
+				else:
+					target.transform = layer.rest_transform
+			continue
+		var turn: float = seconds * layer.omega + layer.phase_rad
+		var amount: float = scale * (0.8 * sin(turn) + 0.2 * sin(2.0 * turn))
+		if layer.is_3d:
+			if layer.kind == _KIND_GLOW:
+				target.light_energy = layer.rest_brightness * (1.0 + amount)
 				continue
-			var pose: Transform3D = rest[0]
-			match layer.kind:
-				"sway": pose.basis = pose.basis.rotated(pose.basis.z.normalized(), deg_to_rad(amount))
-				"bob": pose.origin.y += amount
+			var pose: Transform3D = layer.rest_transform
+			if layer.kind == _KIND_SWAY:
+				pose.basis = pose.basis.rotated(layer.axis_z, deg_to_rad(amount))
+			else:
+				pose.origin.y += amount
 			target.transform = pose
 			continue
-		var flat: Transform2D = rest[0]
-		match layer.kind:
-			"sway":
-				target.transform = Transform2D(flat.x.rotated(deg_to_rad(amount)), flat.y.rotated(deg_to_rad(amount)), flat.origin)
-			"bob": target.position = flat.origin + Vector2(0, amount)
-			"glow":
-				var color: Color = rest[1]
-				target.self_modulate = Color(color.r * (1 + amount), color.g * (1 + amount), color.b * (1 + amount), color.a)
+		var flat: Transform2D = layer.rest_transform
+		if layer.kind == _KIND_SWAY:
+			var rad := deg_to_rad(amount)
+			target.transform = Transform2D(flat.x.rotated(rad), flat.y.rotated(rad), flat.origin)
+		elif layer.kind == _KIND_BOB:
+			target.position = flat.origin + Vector2(0, amount)
+		else:
+			var color: Color = layer.rest_brightness
+			target.self_modulate = Color(color.r * (1.0 + amount), color.g * (1.0 + amount), color.b * (1.0 + amount), color.a)
 
 func _process(delta: float) -> void:
 	advance(delta)
@@ -157,10 +223,10 @@ func advance(delta: float) -> void:
 		return
 	var before := _clock
 	seek(_clock + delta)
-	for cue in _stage.cues:
+	for cue in _compiled_cues:
 		# Bound catch-up to one per cue even after a slow frame.
-		if floor(before / cue.period + cue.phase) < floor(_clock / cue.period + cue.phase):
-			cue_reached.emit(cue.id, _point(cue), cue.caption, not muted)
+		if _cue_index(before, cue.period, cue.phase) < _cue_index(_clock, cue.period, cue.phase):
+			cue_reached.emit(cue.id, cue.at, cue.caption, not muted)
 
 ## Allowlist only targets the host confirms in sight AND reachable. Ties follow authored order.
 func focus_at(position: Vector2, reachable: Array) -> Dictionary:

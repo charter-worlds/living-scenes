@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, renameSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { direct, Scene, auditRoom, forgeLayers } from "@living-scenes/director";
+import { direct, parseScene, auditRoom, forgeLayers } from "@living-scenes/director";
 
 const read = file => JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
 const usage = "living-scenes SCENE VISIT [--world SNAPSHOT] [--forge PROJECT] [--rooms MANIFEST] [--out PATH]";
@@ -24,7 +24,7 @@ async function main() {
   });
   if (v.help) return console.log(usage);
   if (positionals.length !== 2) throw Error(usage);
-  const scene = Scene.parse(read(positionals[0]));
+  const scene = parseScene(read(positionals[0]));
   const visit = read(positionals[1]);
   if (v.rooms) {
     const room = read(v.rooms).rooms.find(r => r.id === scene.id);

@@ -1,6 +1,15 @@
 import { Scene, Visit } from "./schema.js";
 export { Scene, Visit };
 
+const parsedScenes = new WeakSet();
+
+export function parseScene(scene) {
+  if (scene && typeof scene === "object" && parsedScenes.has(scene)) return scene;
+  const parsed = Scene.parse(scene);
+  parsedScenes.add(parsed);
+  return parsed;
+}
+
 const allow = (requirements, flags) =>
   Object.entries(requirements).every(([key, value]) => Object.hasOwn(flags, key) && flags[key] === value);
 
@@ -17,16 +26,27 @@ function performance(role, person, flags) {
 
 // Strip all hidden flags, proposed alternatives and NPC beliefs before transmission.
 export function direct(scene, visit) {
-  const s = Scene.parse(scene);
+  const s = parseScene(scene);
   const { flags, people, tick } = Visit.parse(visit);
+  const peopleIds = new Set(s.people.map(p => p.id));
   for (const id of Object.keys(people)) {
-    if (!s.people.some(p => p.id === id)) throw Error("Unknown scene person " + id);
+    if (!peopleIds.has(id)) throw Error("Unknown scene person " + id);
+  }
+  const fieldById = new Map();
+  for (const f of s.fields) {
+    const theta = f.heading * Math.PI / 180;
+    fieldById.set(f.id, {
+      period: f.period,
+      phase: f.phase,
+      wavelength: f.wavelength,
+      cos: Math.cos(theta),
+      sin: Math.sin(theta),
+    });
   }
   const active = items => items.filter(i => allow(i.when, flags)).map(({when, ...rest}) => rest);
   const effects = items => active(items).map(({field, lag, ...item}) => {
-    const f = s.fields.find(v => v.id === field);
-    const theta = f.heading * Math.PI / 180;
-    const travel = item.at[0] * Math.cos(theta) + item.at[1] * Math.sin(theta);
+    const f = fieldById.get(field);
+    const travel = item.at[0] * f.cos + item.at[1] * f.sin;
     const offset = f.phase - lag / f.period - travel / f.wavelength;
     if (!Number.isFinite(offset)) throw Error("Invalid wave offset " + item.id);
     return { ...item, period: f.period, phase: offset - Math.floor(offset) };
@@ -50,20 +70,32 @@ export function sample(layer, seconds, reduced = false) {
 
 // The caller supplies line of sight and reachability. No nearby action bypasses a wall.
 export function focus(actions, [x, y], reachable, previous = "") {
-  const distances = actions.filter(a => reachable.has(a.target))
-    .map(a => ({ a, d: Math.hypot(a.at[0] - x, a.at[1] - y) }))
-    .filter(r => r.d <= r.a.radius)
-    .sort((a, b) => a.d - b.d);
-  const held = distances.find(r => r.a.id === previous);
-  if (held && held.d <= distances[0].d + 6) return held.a;
-  return distances[0]?.a ?? null;
+  let best = null;
+  let bestDist = Infinity;
+  let held = null;
+  let heldDist = Infinity;
+  for (const a of actions) {
+    if (!reachable.has(a.target)) continue;
+    const d = Math.hypot(a.at[0] - x, a.at[1] - y);
+    if (d > a.radius) continue;
+    if (d < bestDist) {
+      bestDist = d;
+      best = a;
+    }
+    if (a.id === previous) {
+      held = a;
+      heldDist = d;
+    }
+  }
+  if (held && heldDist <= bestDist + 6) return held;
+  return best;
 }
 
 export function auditRoom(scene, room) {
-  const s = Scene.parse(scene);
+  const s = parseScene(scene);
   if (room.id !== s.id || !Array.isArray(room.hotspots)) throw Error("Mismatched Charter room");
-  return s.actions.filter(a => !room.hotspots.some(h => h.interactableId === a.target))
-    .map(a => a.target);
+  const hotspotIds = new Set(room.hotspots.map(h => h.interactableId));
+  return s.actions.filter(a => !hotspotIds.has(a.target)).map(a => a.target);
 }
 
 // Preserve source IDs and all layer data until an artist binds the zone to actual art.

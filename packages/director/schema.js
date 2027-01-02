@@ -57,11 +57,12 @@ export const Scene = z.strictObject({
   layers: list(layer), cues: list(cue), actions: list(action), people: list(role),
 }).superRefine((s, ctx) => {
   const ids = new Set();
+  const fieldIds = new Set(s.fields.map(f => f.id));
   const issue = message => ctx.addIssue({ code: "custom", message });
   for (const item of [...s.fields, ...s.layers, ...s.cues, ...s.actions, ...s.people]) {
     if (ids.has(item.id)) issue("Duplicate id " + item.id);
     ids.add(item.id);
-    if ("field" in item && !s.fields.some(f => f.id === item.field))
+    if ("field" in item && !fieldIds.has(item.field))
       issue("Missing field " + item.field);
     if (item.kind === "glow" && Math.abs(item.amplitude) > 1)
       issue("Glow amplitude must fit in ±1");
