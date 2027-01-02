@@ -1,7 +1,7 @@
 import { deriveNpcRelationshipPure, HEAT_KEY, HEAT_WAKE_THRESHOLD,
   HEAT_ESCALATION_THRESHOLD } from "@ai-rpg-engine/modules";
 import { z } from "zod";
-import { Scene, direct } from "@living-scenes/director";
+import { parseScene, direct } from "@living-scenes/director";
 
 function severity(value) {
   if (!Number.isFinite(value) || value < 0) throw Error("Invalid engine heat");
@@ -20,16 +20,18 @@ const hostVisit = z.strictObject({
 
 export function fromEngine(scene, world, visit = {}) {
   const { knowledge, flags, present } = hostVisit.parse(visit);
-  const s = Scene.parse(scene);
+  const s = parseScene(scene);
+  const peopleIds = new Set(s.people.map(p => p.id));
   for (const id of [...Object.keys(knowledge), ...(present ?? [])]) {
-    if (!s.people.some(p => p.id === id)) throw Error("Unknown observer " + id);
+    if (!peopleIds.has(id)) throw Error("Unknown observer " + id);
   }
+  const presentSet = present ? new Set(present) : null;
   const player = world.entities[world.playerId];
   if (!player || player.zoneId !== s.zone) throw Error("Player outside scene zone");
   const people = {};
   for (const { id } of s.people) {
     // The host may narrow a whole zone to just this room, shift or camera.
-    if (present && !present.includes(id)) continue;
+    if (presentSet && !presentSet.has(id)) continue;
     if (!Object.hasOwn(world.entities, id) || id === player.id) continue;
     const entity = world.entities[id];
     if (entity.zoneId !== s.zone) continue;

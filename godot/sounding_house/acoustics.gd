@@ -152,9 +152,11 @@ func emitter(at,db):
 	return n
 
 var ambience=true
+var _paused=false
 
 func build(bell,sump,with_ambience=true):
 	ambience=with_ambience
+	_paused=false
 	rng.seed=677
 	packet=bell
 	lip=bell.lip
@@ -178,16 +180,20 @@ func silence(v):
 	muted=v
 	if muted:
 		for source in [air,direct,deep,release]:source.stop()
-	elif ambience:air.play()
+	elif ambience:
+		air.play()
+		air.stream_paused=_paused
 
 func pause(v):
-	for source in [direct,deep,release]:source.stream_paused=v
+	_paused=v
+	for source in [air,direct,deep,release]:source.stream_paused=v
 
 func halt():
 	returned=false
 	clock.cancel()
-	pause(false)
-	for source in [direct,deep,release]:source.stop()
+	for source in [direct,deep,release]:
+		source.stream_paused=false
+		source.stop()
 
 func dispatch(batch):
 	for e in batch:

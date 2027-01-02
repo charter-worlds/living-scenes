@@ -5,6 +5,7 @@ const Fixtures=preload("res://last_post/fixtures.gd")
 const RangeArt=preload("res://last_post/range.gd")
 const Screen=preload("res://last_post/panel.gd")
 const LENGTH=4.8
+const WRAP_EPS=1.0e-8
 var wind=Wind.new()
 var flag=preload("res://last_post/signal.gd").new()
 var grass=preload("res://last_post/grass.gd").new()
@@ -161,6 +162,20 @@ func jump(t:float):
 	wind.seek(clampf(t,0.,LENGTH))
 	render_pose()
 
+func _step_loop(dt: float) -> void:
+	if dt <= 0.0 or not is_finite(dt):
+		return
+	var remaining := dt
+	while remaining > 0.0:
+		var to_end := LENGTH - wind.seconds
+		if remaining + WRAP_EPS < to_end:
+			wind.advance(remaining)
+			break
+		if to_end > 0.0:
+			wind.advance(to_end)
+		remaining = maxf(0.0, remaining - to_end)
+		wind.play_start()
+
 func _process(dt):
 	if mode=="ridge":
 		var idx=mini(frame/144,5)
@@ -171,8 +186,7 @@ func _process(dt):
 		frame+=1
 		if frame==864:get_tree().quit()
 	elif playing:
-		if wind.seconds+dt>=LENGTH:wind.play_start()
-		else:wind.advance(dt)
+		_step_loop(dt)
 	else:return
 	render_pose()
 
@@ -291,6 +305,24 @@ func verify():
 	var flat=flag.edge.duplicate()
 	jump(1.62)
 	check(flat==flag.edge and vane.rotation.y==0. and Array(grass.values).max()==0.,"reduced motion")
+	reduced=false
+	wind.reduced_motion=false
+	var rate_cues:=[]
+	var saved_mode=mode
+	mode=""
+	for rate in [30,60,120,144]:
+		count=0
+		playing=true
+		wind.play_start()
+		var steps:int=rate*48+int(rate/2)
+		var dt:=1.0/float(rate)
+		for i in steps:
+			_process(dt)
+		check(absf(wind.seconds-0.5)<1.0e-5,"loop wrap overshoot at %d Hz" % rate)
+		rate_cues.append(count)
+	mode=saved_mode
+	for c in rate_cues:
+		check(c==rate_cues[0],"multi-rate loop cue parity")
 	print("Ridge check ", "FAIL" if failed else "PASS",", peak tip travel ",high-low," m, stop ",rad_to_deg(maximum)," degrees. Camera reversal and silent seek verified.")
 	get_tree().quit(1 if failed else 0)
 

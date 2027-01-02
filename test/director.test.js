@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { direct, Scene, focus, sample, auditRoom, forgeLayers } from "@living-scenes/director";
+import { direct, parseScene, Scene, focus, sample, auditRoom, forgeLayers } from "@living-scenes/director";
 import { fromEngine } from "@living-scenes/ai-rpg";
 import { HEAT_WAKE_THRESHOLD as wake, HEAT_ESCALATION_THRESHOLD as escalate,
   HEAT_KEY, getCognition, addMemory, deriveNpcRelationshipPure, runWorldTick } from "@ai-rpg-engine/modules";
@@ -150,4 +150,13 @@ test("a zone can contain multiple rooms and off-duty or incapacitated observers"
   assert.deepEqual(here(["watchman","porter"]),["watchman"]);
   delete world.globals[HEAT_KEY];
   assert.equal(actor(fromEngine(scene,world,visit),"watchman"),"check_ledger");
+});
+
+test("parseScene reuses validated scenes across director, room audit and engine adapter", () => {
+  const parsed = parseScene(scene);
+  assert.strictEqual(parseScene(parsed), parsed);
+  assert.deepEqual(direct(parsed, fixture), view);
+  assert.deepEqual(auditRoom(parsed, { id: scene.id, hotspots: [{ interactableId: "steps" }] }), ["board"]);
+  assert.deepEqual(fromEngine(parsed, landing().world, visit).people, view.people);
+  assert.throws(() => parseScene(null));
 });

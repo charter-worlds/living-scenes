@@ -13,19 +13,56 @@ export const Suspension = z.strictObject({
   reflectionMeters: z.number().min(0).max(343)
 });
 
-function displacement({peakDegrees, radiansPerSecond: w, decay: k}, t) {
+const compiledCache = new WeakMap();
+
+function compileHinge({ peakDegrees, radiansPerSecond: w, decay: k }) {
   const peak = Math.atan(w / k) / w;
-  return peakDegrees * Math.PI / 180 * Math.exp(k * (peak - t)) *
-    Math.sin(w * t) / Math.sin(w * peak);
+  return { peakDegrees, w, k, peak, scale: peakDegrees * Math.PI / 180 / Math.sin(w * peak) };
+}
+
+function matches(packet, cached) {
+  const { outer, inner } = packet;
+  return packet.format === "suspension/1" &&
+    packet.reflectionMeters === cached.reflectionMeters &&
+    outer === cached.outerRef && inner === cached.innerRef &&
+    outer.peakDegrees === cached.outer.peakDegrees &&
+    outer.radiansPerSecond === cached.outer.w &&
+    outer.decay === cached.outer.k &&
+    inner.peakDegrees === cached.inner.peakDegrees &&
+    inner.radiansPerSecond === cached.inner.w &&
+    inner.decay === cached.inner.k;
+}
+
+function resolveRig(packet) {
+  if (packet && typeof packet === "object") {
+    const cached = compiledCache.get(packet);
+    if (cached && matches(packet, cached)) return cached;
+  }
+  const rig = Suspension.parse(packet);
+  const compiled = {
+    outerRef: packet.outer,
+    innerRef: packet.inner,
+    reflectionMeters: rig.reflectionMeters,
+    outer: compileHinge(rig.outer),
+    inner: compileHinge(rig.inner),
+    returnDelay: rig.reflectionMeters / 343,
+  };
+  compiledCache.set(packet, compiled);
+  return compiled;
+}
+
+function displacement(h, t) {
+  return h.scale * Math.exp(h.k * (h.peak - t)) * Math.sin(h.w * t);
 }
 
 // Sample elapsed seconds since contact. The host owns the outcome and clock.
 export function suspendedPose(packet, seconds) {
-  const rig = Suspension.parse(packet);
-  const t = z.number().finite().parse(seconds);
+  const rig = resolveRig(packet);
+  if (typeof seconds !== "number" || !Number.isFinite(seconds))
+    throw new TypeError("Expected a finite time");
   return {
-    outer: t <= 0 || t > 1000 ? 0 : displacement(rig.outer, t),
-    inner: t <= 0 || t > 1000 ? 0 : displacement(rig.inner, t),
-    returnDelay: rig.reflectionMeters / 343
+    outer: seconds <= 0 || seconds > 1000 ? 0 : displacement(rig.outer, seconds),
+    inner: seconds <= 0 || seconds > 1000 ? 0 : displacement(rig.inner, seconds),
+    returnDelay: rig.returnDelay
   };
 }

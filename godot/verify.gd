@@ -106,6 +106,7 @@ func exercise() -> void:
 	test_spatial(dir, packet)
 	test_nested_pivots(dir, packet)
 	test_host_clock(packet)
+	test_multi_rate_cues(packet)
 	test_motion()
 	test_bind()
 	print("Living Scenes Godot ", checks, " checks, ", failures.size(), " failures")
@@ -228,6 +229,37 @@ func test_host_clock(packet: Dictionary) -> void:
 		and not manual_cues[1][3], "same single muted caption across several periods")
 	automatic.free()
 	manual.free()
+
+func test_multi_rate_cues(packet: Dictionary) -> void:
+	var cases := [
+		{"period": 0.5, "phase": 0.0, "duration": 2.0},
+		{"period": 1.0, "phase": 0.0, "duration": 3.0},
+		{"period": 1.2, "phase": 0.25, "duration": 3.6},
+		{"period": 1.5, "phase": 0.5, "duration": 4.5},
+		{"period": 2.4, "phase": 0.0, "duration": 4.8},
+	]
+	for spec in cases:
+		var counts := []
+		for rate in [30, 60, 120, 144]:
+			var scene := packet.duplicate(true)
+			scene.people = []
+			scene.layers = []
+			scene.actions = []
+			scene.cues = [{"id": "pulse", "at": [0, 0], "caption": "Pulse", "period": spec.period, "phase": spec.phase}]
+			var stage := Stage.new()
+			root.add_child(stage)
+			stage.set_process(false)
+			var fired := []
+			stage.cue_reached.connect(func(id, _pos, _text, _audible): fired.append(id))
+			check(stage.mount(scene, {}, 0.0), "mount multi-rate stage")
+			var steps := int(round(spec.duration * rate))
+			var dt := 1.0 / float(rate)
+			for i in steps:
+				stage.advance(dt)
+			counts.append(fired.size())
+			stage.free()
+		for c in counts:
+			check(c == counts[0], "Stage multi-rate cue parity for period %s" % spec.period)
 
 func test_spatial(dir, packet: Dictionary) -> void:
 	var scene := packet.duplicate(true)
